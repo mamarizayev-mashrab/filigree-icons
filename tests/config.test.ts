@@ -52,6 +52,22 @@ describe('normalizeConfig', () => {
     expect(inCode).toEqual(inPkg);
   });
 
+  it('CHANGELOG.md has a section for the package.json version (used as release notes)', () => {
+    const headings = readFileSync('CHANGELOG.md', 'utf8')
+      .split('\n')
+      .filter((line) => line.startsWith('## '))
+      .map((line) => line.slice(3).trim());
+    expect(headings).toContain(pkg.version);
+  });
+
+  it('marketplace metadata: PNG icon, https repository, at most 30 keywords, matching @types/vscode', () => {
+    expect(pkg.icon).toMatch(/\.png$/);
+    expect(pkg.repository.url).toMatch(/^https:\/\//);
+    expect(pkg.keywords.length).toBeLessThanOrEqual(30);
+    const strip = (v: string) => v.replace(/^[~^]/, '');
+    expect(strip(pkg.devDependencies['@types/vscode'])).toBe(strip(pkg.engines.vscode));
+  });
+
   it('hash is stable and distinct', () => {
     expect(hash('a')).toBe(hash('a'));
     expect(hash('a')).not.toBe(hash('b'));

@@ -1,0 +1,135 @@
+name: Publish
+
+# Runs when a version tag is pushed, e.g. `git tag v0.2.0 && git push origin v0.2.0`.
+# The tag must match the `version` in package.json and have a CHANGELOG.md section.
+#
+# Store publishing is opt-in per store via repository variables (Settings → Secrets and variables
+# → Actions → Variables), so a release works before the store accounts are set up:
+#   MARKETPLACE_PUBLISH = true   → VS Marketplace via trusted publishing (OIDC, no token)
+#   OPENVSX_PUBLISH     = true   → Open VSX via trusted publishing, or the OVSX_PAT secret if set
+on:
+  push:
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Tag matches package.json version
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match package.json version $version"
+            exit 1
+          fi
+
+      - name: Release notes from CHANGELOG.md
+        run: npx tsx src/scripts/releaseNotes.ts "$GITHUB_REF_NAME" > release-notes.md
+
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npm test
+
+      - name: Package
+        run: npx vsce package --out piksel-icon-theme.vsix
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: release
+          path: |
+            piksel-icon-theme.vsix
+            release-notes.md
+
+  github-release:
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: release
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" piksel-icon-theme.vsix \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "$GITHUB_REF_NAME" \
+            --notes-file release-notes.md
+
+  marketplace:
+    needs: package
+    if: vars.MARKETPLACE_PUBLISH == 'true'
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: release
+
+      - name: Publish to VS Marketplace (trusted publishing)
+        run: npx vsce publish --oidc --packagePath piksel-icon-theme.vsix
+
+  openvsx:
+    needs: package
+    if: vars.OPENVSX_PUBLISH == 'true'
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: release
+
+      # With the OVSX_PAT secret set (needed for the very first release) the token is used;
+      # without it ovsx exchanges the workflow's OIDC token (trusted publishing).
+      - name: Publish to Open VSX
+        env:
+          OVSX_PAT: ${{ secrets.OVSX_PAT }}
+        run: |
+          if [ -n "$OVSX_PAT" ]; then
+            npx ovsx publish piksel-icon-theme.vsix
+          else
+            npx ovsx publish piksel-icon-theme.vsix --trusted-publishing
+          fi

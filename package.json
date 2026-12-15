@@ -21,6 +21,7 @@
   "categories": [
     "Themes"
   ],
+  "pricing": "Free",
   "keywords": [
     "icons",
     "icon-theme",
@@ -324,6 +325,7 @@
     "@vscode/test-electron": "^3.1.0",
     "@vscode/vsce": "^4.1.1",
     "esbuild": "^0.28.2",
+    "ovsx": "^1.5.0",
     "tsx": "^4.23.16",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"

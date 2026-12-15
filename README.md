@@ -100,7 +100,7 @@ npm run test:e2e   # end-to-end test inside VS Code (isolated profile)
 npm run preview    # preview.html — all icons on dark and light backgrounds
 ```
 
-Press `F5` in VS Code to try the theme in an Extension Development Host.
+Press `F5` in VS Code to try the theme in an Extension Development Host. Releases: see [docs/PUBLISHING.md](https://github.com/mamarizayev-mashrab/piksel-icon-theme/blob/main/docs/PUBLISHING.md).
 
 - Icons are designed as ASCII pixel art in `src/design/` and rendered to SVG by `npm run draw`.
 - File, folder and language associations live in `src/core/icons/`. Config files use name patterns (`src/core/patterns.ts`): one entry like `{ eslint: 'cosmiconfig' }` covers `.eslintrc`, `.eslintrc.json`, `eslint.config.js` and more.

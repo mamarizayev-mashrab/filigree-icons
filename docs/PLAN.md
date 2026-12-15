@@ -90,10 +90,11 @@ Extinsion/
 
 ### Phase 4: publishing
 
-- [ ] Logo (PNG, 128×128 or larger), README (PNG images served over https), CHANGELOG, LICENSE
+- [x] Logo (PNG, 128×128 or larger), README (PNG images served over https), CHANGELOG, LICENSE
 - [ ] Create a Marketplace publisher → upload v1 manually
 - [ ] Open VSX: account, agreement, namespace, v1 with a token
-- [ ] GitHub Actions release workflow: `vsce publish --oidc` + Open VSX trusted publishing
+- [x] GitHub Actions release workflow: `vsce publish --oidc` + Open VSX trusted publishing (`publish.yml`, see [PUBLISHING.md](./PUBLISHING.md))
+- [ ] First tag `v0.2.0` → GitHub Release with the `.vsix`
 
 ### Phase 5: growth
 
