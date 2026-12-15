@@ -2472,42 +2472,4 @@ export const folders: FolderIcon[] = [
     symbol: 'si:unrealengine',
     folderNames: ['unreal', 'ue4', 'ue5', 'intermediate', 'saved', 'deriveddatacache'],
   },
-
-  // --- Icon packs: override default folder names ---
-  {
-    name: 'folder-react-components',
-    color: '#00acc1',
-    symbol: 'si:react',
-    folderNames: ['components', 'component'],
-    enabledFor: ['react'],
-  },
-  {
-    name: 'folder-redux',
-    color: '#7e57c2',
-    symbol: 'si:redux',
-    folderNames: ['redux', 'store', 'slices', 'reducers'],
-    enabledFor: ['react'],
-  },
-  {
-    name: 'folder-vue-components',
-    color: '#43a047',
-    symbol: 'si:vuedotjs',
-    folderNames: ['components', 'component'],
-    enabledFor: ['vue'],
-  },
-  {
-    name: 'folder-vue-store',
-    color: '#ffb300',
-    symbol: 'si:pinia',
-    folderNames: ['store', 'stores', 'pinia', 'vuex'],
-    enabledFor: ['vue'],
-  },
-  { name: 'folder-angular', color: '#e53935', symbol: 'si:angular', folderNames: ['app'], enabledFor: ['angular'] },
-  {
-    name: 'folder-nest-modules',
-    color: '#ec407a',
-    symbol: 'si:nestjs',
-    folderNames: ['modules'],
-    enabledFor: ['nest'],
-  },
 ];

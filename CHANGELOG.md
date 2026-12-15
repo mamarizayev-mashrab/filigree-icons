@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0
+
+- Full-color logos (Devicon) for 220+ popular languages and tools: Python, Java, Go, Kotlin, Docker, Vite, Firebase, Kubernetes and more. Colors too dark for dark themes are lightened automatically; the original colors are used on light themes.
+- 10 new icon packs: Next.js, Nuxt, SvelteKit, Astro, Django, Rails, Laravel, Spring, Flutter, Redux (14 in all). Pack icons for each framework's file roles (pages, layouts, routes, middleware, models, migrations, ...).
+- Redux icons are also part of the React pack.
+- Light-theme variants are listed from the icons that exist, so custom colors and logos always stay in sync.
+
 ## 0.3.0
 
 - New look: clean, flat vector icons designed for 16 px, replacing the pixel-art style.

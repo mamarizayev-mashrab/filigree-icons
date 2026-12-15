@@ -1,4 +1,5 @@
 import { readdirSync, readFileSync } from 'node:fs';
+import { Resvg } from '@resvg/resvg-js';
 import { describe, expect, it } from 'vitest';
 import { normalizeConfig, svgOptions } from '../src/core/config';
 import { findConfigProblems, generateManifest } from '../src/core/generateManifest';
@@ -48,11 +49,23 @@ describe('icon packs', () => {
     expect(m.iconDefinitions['angular-component']).toBeUndefined();
   });
 
-  it('react: components and store folders are overridden', () => {
+  it('react: components folder is overridden', () => {
     const m = withPacks(['react']);
     expect(m.folderNames['components']).toBe('folder-react-components');
+    expect(m.folderNames['store']).toBe('folder-redux'); // react projects mostly use Redux, so the react pack includes it
+    expect(m.fileExtensions['slice.ts']).toBe('redux');
+  });
+
+  it('redux: store folder and slices are overridden', () => {
+    const m = withPacks(['redux']);
     expect(m.folderNamesExpanded['__store__']).toBe('folder-redux-open');
     expect(m.fileExtensions['slice.ts']).toBe('redux');
+  });
+
+  it('next and svelte: route files are exact file names', () => {
+    expect(withPacks(['next']).fileNames['page.tsx']).toBe('next-page');
+    expect(withPacks(['svelte']).fileNames['+page.server.ts']).toBe('sveltekit-page-server');
+    expect(withPacks([]).fileNames['page.tsx']).toBeUndefined();
   });
 
   it('angular and nest share common icons', () => {
@@ -148,6 +161,18 @@ describe('runtime customization', () => {
 });
 
 describe('images', () => {
+  it('every shipped SVG is valid for a strict renderer (resvg)', () => {
+    const bad: string[] = [];
+    for (const f of readdirSync('icons')) {
+      try {
+        new Resvg(readFileSync(`icons/${f}`, 'utf8'), { font: { loadSystemFonts: false } });
+      } catch {
+        bad.push(f);
+      }
+    }
+    expect(bad).toEqual([]);
+  }, 60_000);
+
   it('PNGs in images/ exist and icon.png is 128×128', () => {
     const icon = readFileSync('images/icon.png');
     expect(icon.readUInt32BE(16)).toBe(128);

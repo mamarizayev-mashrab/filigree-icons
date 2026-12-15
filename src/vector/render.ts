@@ -11,7 +11,7 @@ import { FOLDER_CLOSED, FOLDER_OPEN_BACK, FOLDER_OPEN_FRONT } from './folder';
 /** Glyph geometry: `viewBox` = [minX, minY, width, height], `body` = inner SVG markup. */
 export type Glyph = { viewBox: [number, number, number, number]; body: string; padded?: boolean };
 
-export type IconKind = 'file' | 'mono' | 'folder' | 'folder-open';
+export type IconKind = 'file' | 'mono' | 'logo' | 'folder' | 'folder-open';
 
 /** Transform that places a glyph into a square box of the canvas (keeps the aspect ratio, centers it). */
 const glyphTransform = (glyph: Glyph, x: number, y: number, size: number): string => {
@@ -49,6 +49,7 @@ const folderSymbol = (color: string) => (luminance(color) > 0.22 ? darken(color,
 export const paletteOf = (kind: IconKind, color: string): string[] => {
   switch (kind) {
     case 'file':
+    case 'logo':
       return [color];
     case 'mono':
       return [color, textOn(color)];
@@ -64,6 +65,20 @@ export const renderFile = (glyph: Glyph, color: string): string => {
   const box = fileBox(glyph);
   return root('file', color, placeGlyph(glyph, box.x, box.y, box.size, color));
 };
+
+/** Every color an SVG paints with (`fill`, `stroke` and gradient `stop-color`). */
+const PAINT = /(fill|stroke|stop-color)="(#[0-9a-f]{6})"/g;
+
+/** Replaces every paint color of an SVG. */
+export const mapPaint = (svg: string, f: (color: string) => string): string =>
+  svg.replace(PAINT, (_, attr: string, c: string) => `${attr}="${f(c)}"`);
+
+/**
+ * Multi-color logo file icon (brand colors kept). `main` is the logo's dominant color:
+ * a clone or custom color turns the logo into a one-color silhouette of it.
+ */
+export const renderLogo = (glyph: Glyph, main: string): string =>
+  root('logo', main, `<g transform="${glyphTransform(glyph, 1, 1, 14)}">${glyph.body}</g>`);
 
 /** Monogram file icon: a rounded tile with text cut in a contrasting color. `text` is already a 16-grid path. */
 export const renderMonogram = (textPath: string, color: string): string =>
@@ -108,6 +123,10 @@ export const readIconMeta = (svg: string): { kind: IconKind; color: string } | u
 export const recolorSvg = (svg: string, color: string): string => {
   const meta = readIconMeta(svg);
   if (!meta || meta.color === color) return svg;
+  if (meta.kind === 'logo') {
+    // A logo in one new color: every paint becomes that color, it is a plain file icon from now on
+    return mapPaint(svg, () => color).replace(/data-kind="logo" data-color="#[0-9a-f]{6}"/, `data-kind="file" data-color="${color}"`);
+  }
   const from = paletteOf(meta.kind, meta.color);
   const to = paletteOf(meta.kind, color);
   const map = new Map(from.map((c, i) => [c, to[i]]));

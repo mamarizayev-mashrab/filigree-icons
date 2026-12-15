@@ -10,7 +10,7 @@ import { existsSync } from 'node:fs';
 import { mkdir, readdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { type Config, hash, isDefaultSvgOptions, svgOptions } from '../core/config';
-import { iconPathPrefix, manifestFileName } from '../core/constants';
+import { iconPathPrefix, lightSuffix, manifestFileName } from '../core/constants';
 import { generateManifest } from '../core/generateManifest';
 import { customizeIcons } from './customize';
 
@@ -69,7 +69,9 @@ export const writeTheme = async (extensionRoot: string, config: Config): Promise
     customIcons = new Set((await readdir(target)).map((f) => f.replace(/\.svg$/, '')));
   }
 
-  const manifest = generateManifest({ config, iconBase, customIcons });
+  const names = (await readdir(join(extensionRoot, 'icons'))).map((f) => f.replace(/\.svg$/, ''));
+  const lightVariants = new Set([...names, ...(customIcons ?? [])].filter((n) => n.endsWith(lightSuffix)));
+  const manifest = generateManifest({ config, iconBase, customIcons, lightVariants });
   const json = JSON.stringify(manifest) + '\n';
   const manifestPath = join(distDir, manifestFileName);
   const current = existsSync(manifestPath) ? await readFile(manifestPath, 'utf8') : '';

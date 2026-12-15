@@ -1,11 +1,16 @@
 /** Builds the `dist/piksel-icon-theme.json` manifest from the icon lists. */
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { manifestFileName } from '../core/constants';
+import { lightSuffix, manifestFileName } from '../core/constants';
 import { generateManifest } from '../core/generateManifest';
 
 const distDir = join(process.cwd(), 'dist');
-const manifest = generateManifest();
+const lightVariants = new Set(
+  (await readdir(join(process.cwd(), 'icons')))
+    .map((f) => f.replace(/\.svg$/, ''))
+    .filter((n) => n.endsWith(lightSuffix)),
+);
+const manifest = generateManifest({ lightVariants });
 
 await mkdir(distDir, { recursive: true });
 await writeFile(join(distDir, manifestFileName), JSON.stringify(manifest) + '\n', 'utf8');

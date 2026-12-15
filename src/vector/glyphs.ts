@@ -4,13 +4,11 @@
  * Not bundled into the extension: the shipped SVGs already contain the geometry.
  */
 import { readFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import opentype, { type Font } from 'opentype.js';
 import type { GlyphRef } from '../core/models';
 import type { Glyph } from './render';
 
-const require = createRequire(join(process.cwd(), 'package.json'));
 const pkgDir = (name: string) => join(process.cwd(), 'node_modules', name);
 
 const SYMBOLS = join(pkgDir('@material-symbols/svg-400'), 'rounded');
@@ -76,9 +74,49 @@ export const loadGlyph = (ref: GlyphRef): Glyph => {
   }
 };
 
-/** Simple Icons brand color (`#rrggbb`) for a slug, if known. */
-export const brandColor = (slug: string): string | undefined => {
-  const icons = require('simple-icons') as Record<string, { slug: string; hex: string }>;
-  for (const icon of Object.values(icons)) if (icon.slug === slug) return `#${icon.hex.toLowerCase()}`;
-  return undefined;
+const LOGOS = join(process.cwd(), 'vendor', 'devicon');
+
+const NAMED: Record<string, string> = { white: '#ffffff', black: '#000000', red: '#ff0000', blue: '#0000ff' };
+
+/** `#ABC`, `#AABBCC`, `white` → `#aabbcc`; other values (none, url(...)) unchanged. */
+const normalizeColor = (v: string): string => {
+  const c = v.trim().toLowerCase();
+  if (NAMED[c]) return NAMED[c];
+  if (/^#[0-9a-f]{3}$/.test(c)) return `#${[...c.slice(1)].map((x) => x + x).join('')}`;
+  return c;
+};
+
+/**
+ * A full-color logo from `vendor/devicon/<file>.svg`, made uniform: `style` declarations become
+ * attributes, colors are lowercase `#rrggbb`, and unpainted shapes get the SVG default (black)
+ * explicitly, so contrast fixes can see every color. `main` is the most used non-gray color.
+ */
+export const loadLogo = (file: string): { glyph: Glyph; main: string } => {
+  let svg = readFileSync(join(LOGOS, `${file}.svg`), 'utf8')
+    .replace(/<\?xml[^>]*>|<!--[\s\S]*?-->/g, '')
+    // Self-contained SVG 2: `xlink:href` → `href`, no other namespaced attributes
+    .replace(/\bxlink:href=/g, 'href=')
+    .replace(/\s(?:xmlns:\w+|xml:\w+|\w+:[\w-]+)="[^"]*"/g, '')
+    .replace(/ style="([^"]*)"/g, (_, css: string) =>
+      css
+        .split(';')
+        .map((d) => d.split(':').map((x) => x.trim()))
+        .filter(([k, v]) => k && v)
+        .map(([k, v]) => ` ${k}="${v}"`)
+        .join(''),
+    )
+    .replace(/(fill|stroke|stop-color)="([^"]+)"/g, (_, a: string, v: string) => `${a}="${normalizeColor(v)}"`);
+  if (/<(style|image|text|filter|mask)\b|class="|<\w+:/.test(svg)) throw new Error(`Unsupported logo SVG: ${file}`);
+  const glyph = parseSvg(svg, false);
+  glyph.body = `<g fill="#000000">${glyph.body}</g>`;
+
+  const counts = new Map<string, number>();
+  for (const [, c] of svg.matchAll(/(?:fill|stop-color)="(#[0-9a-f]{6})"/g)) counts.set(c, (counts.get(c) ?? 0) + 1);
+  const gray = (c: string) => {
+    const [r, g, b] = [1, 3, 5].map((i) => Number.parseInt(c.slice(i, i + 2), 16));
+    return Math.max(r, g, b) - Math.min(r, g, b) < 24;
+  };
+  const ranked = [...counts].sort((a, b) => b[1] - a[1]).map(([c]) => c);
+  const main = ranked.find((c) => !gray(c)) ?? ranked[0] ?? '#000000';
+  return { glyph, main };
 };

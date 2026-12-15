@@ -1,13 +1,18 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { lightSuffix } from '../src/core/constants';
 import { defaultIconSet, expandFolderName, fileNamesOf, generateManifest } from '../src/core/generateManifest';
 import { files } from '../src/core/icons/files';
-import { folders } from '../src/core/icons/folders';
+import { folders as defaultFolders } from '../src/core/icons/folders';
+import { packFiles, packFolders } from '../src/core/icons/packs';
+import { colorLogos } from '../src/core/icons/colorLogos';
 import { type IconPack, iconPacks } from '../src/core/models';
 import { languageData } from '../src/scripts/languageData';
 import { hasLightVariant } from '../src/vector/color';
+
+/** Every folder icon: the defaults and all packs. */
+const folders = [...defaultFolders, ...packFolders];
 
 const findDuplicates = (values: string[]) => {
   const seen = new Set<string>();
@@ -22,7 +27,8 @@ const findDuplicates = (values: string[]) => {
 const glyphExists = (ref: string) => {
   const [kind, name] = [ref.slice(0, 2), ref.slice(3)];
   if (kind === 'si') return existsSync(join('node_modules', 'simple-icons', 'icons', `${name}.svg`));
-  if (kind === 'ms') return existsSync(join('node_modules', '@material-symbols', 'svg-400', 'rounded', `${name}-fill.svg`));
+  if (kind === 'ms')
+    return existsSync(join('node_modules', '@material-symbols', 'svg-400', 'rounded', `${name}-fill.svg`));
   return kind === 'tx' && name.length >= 1 && name.length <= 3;
 };
 
@@ -66,10 +72,12 @@ describe('icon catalogs', () => {
   ];
   for (const g of groups) {
     it(`[${g.label}] no extension / file name / folder name is assigned twice in a catalog`, () => {
-      const own = files.filter(g.filter);
+      const own = [...files, ...packFiles].filter(g.filter);
       expect(findDuplicates(own.flatMap((i) => i.fileExtensions ?? []))).toEqual([]);
       expect(findDuplicates(own.flatMap(fileNamesOf))).toEqual([]);
-      expect(findDuplicates(folders.filter(g.filter).flatMap((i) => i.folderNames.flatMap(expandFolderName)))).toEqual([]);
+      expect(findDuplicates(folders.filter(g.filter).flatMap((i) => i.folderNames.flatMap(expandFolderName)))).toEqual(
+        [],
+      );
     });
   }
 
@@ -143,16 +151,29 @@ describe('generateManifest', () => {
     expect(targets.filter((t) => !t || !manifest.iconDefinitions[t])).toEqual([]);
   });
 
-  it('light variants exist exactly for icons whose color needed a contrast fix', () => {
-    const light = manifest.light ?? {};
-    expect(light.fileExtensions?.['rs']).toBeUndefined(); // Rust orange reads on both
-    const lightTargets = Object.values(light.fileExtensions ?? {});
-    expect(lightTargets.length).toBeGreaterThan(0);
-    expect(lightTargets.every((t) => t.endsWith(lightSuffix))).toBe(true);
+  it('the light section lists exactly the shipped _light variants', () => {
+    const shipped = new Set(readdirSync(join(process.cwd(), 'icons')).map((f) => f.replace(/\.svg$/, '')));
+    const variants = new Set([...shipped].filter((n) => n.endsWith(lightSuffix)));
+    const withLight = generateManifest({ lightVariants: variants });
+    const light = withLight.light ?? {};
+    expect(light.fileExtensions?.['java']).toBe('java_light'); // the dark-blue Java cup is lifted for dark themes
+    expect(light.fileExtensions?.['rs']).toBeUndefined(); // Rust's orange reads on both
+    const targets = [
+      ...Object.values(light.fileExtensions ?? {}),
+      ...Object.values(light.fileNames ?? {}),
+      ...Object.values(light.folderNames ?? {}),
+    ];
+    expect(targets.length).toBeGreaterThan(0);
+    for (const t of targets) {
+      expect(t.endsWith(lightSuffix)).toBe(true);
+      expect(shipped.has(t), t).toBe(true);
+    }
+    // Every one-color icon whose color needs a contrast fix has its variant
     const colorOf = new Map(defaultIconSet.files.map((i) => [i.name, i.color]));
-    for (const [ext, name] of Object.entries(manifest.fileExtensions)) {
+    for (const [ext, name] of Object.entries(withLight.fileExtensions)) {
       const color = colorOf.get(name);
-      if (color) expect(!!light.fileExtensions?.[ext], `${ext} → ${name}`).toBe(hasLightVariant(color));
+      if (color && !colorLogos[name] && hasLightVariant(color))
+        expect(light.fileExtensions?.[ext], ext).toBe(name + lightSuffix);
     }
   });
 });

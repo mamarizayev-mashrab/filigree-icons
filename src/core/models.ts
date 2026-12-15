@@ -1,7 +1,22 @@
 import type { FileNamePattern } from './patterns';
 
 /** Framework packs: their icons only apply when the pack is enabled. */
-export const iconPacks = ['angular', 'nest', 'react', 'vue'] as const;
+export const iconPacks = [
+  'angular',
+  'nest',
+  'react',
+  'vue',
+  'next',
+  'nuxt',
+  'svelte',
+  'astro',
+  'django',
+  'rails',
+  'laravel',
+  'spring',
+  'flutter',
+  'redux',
+] as const;
 export type IconPack = (typeof iconPacks)[number];
 
 /**

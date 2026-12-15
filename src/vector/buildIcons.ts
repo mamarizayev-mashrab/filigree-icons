@@ -12,10 +12,11 @@ import {
   rootFolderIcon,
 } from '../core/constants';
 import { defaultIconSet, type IconSet } from '../core/icons';
+import { colorLogos } from '../core/icons/colorLogos';
 import type { GlyphRef } from '../core/models';
-import { themedColors } from './color';
-import { loadGlyph, monogramPath } from './glyphs';
-import { type Glyph, recolorSvg, renderFile, renderFolder, renderMonogram } from './render';
+import { DARK_BG, readableOn, themedColors } from './color';
+import { loadGlyph, loadLogo, monogramPath } from './glyphs';
+import { type Glyph, mapPaint, recolorSvg, renderFile, renderFolder, renderLogo, renderMonogram } from './render';
 
 const cache = new Map<GlyphRef, Glyph>();
 const glyph = (ref: GlyphRef): Glyph => {
@@ -36,10 +37,25 @@ const addThemed = (icons: Map<string, string>, name: string, color: string, rend
   if (light !== dark) icons.set(name + lightSuffix, recolorSvg(svg, light));
 };
 
+/**
+ * A full-color logo: as drawn for light themes (Devicon logos are made for white backgrounds),
+ * with every color that would vanish on a dark background lifted for the default (dark) icon.
+ */
+const addLogo = (icons: Map<string, string>, name: string, file: string) => {
+  const { glyph, main } = loadLogo(file);
+  const light = renderLogo(glyph, main);
+  const dark = mapPaint(light, (c) => readableOn(c, DARK_BG));
+  icons.set(name, dark);
+  if (light !== dark) icons.set(name + lightSuffix, light);
+};
+
 export const buildIcons = (set: IconSet = defaultIconSet): Map<string, string> => {
   const icons = new Map<string, string>();
-  const file = (name: string, ref: GlyphRef, color: string) =>
-    addThemed(icons, name, color, (c) => renderFileIcon(ref, c));
+  const file = (name: string, ref: GlyphRef, color: string) => {
+    const logo = colorLogos[name];
+    if (logo) addLogo(icons, name, logo);
+    else addThemed(icons, name, color, (c) => renderFileIcon(ref, c));
+  };
   const folder = (name: string, color: string, symbol?: GlyphRef) => {
     const g = symbol ? glyph(symbol) : undefined;
     addThemed(icons, name, color, (c) => renderFolder(c, g, false));

@@ -6,7 +6,6 @@ import {
   folderCloneIconName,
   getDefaultConfig,
 } from './config';
-import { hasLightVariant } from '../vector/color';
 import {
   defaultFileIcon,
   defaultFolderIcon,
@@ -27,6 +26,11 @@ export type ManifestOptions = {
   iconBase?: string;
   /** If set, only these icons are taken from `iconBase`; all others from the shipped `icons/`. */
   customIcons?: ReadonlySet<string>;
+  /**
+   * Names of the `_light` icon variants that exist (from the icons folder). They are listed in the
+   * manifest's `light` section; without this option the manifest has no light section.
+   */
+  lightVariants?: ReadonlySet<string>;
   icons?: IconSet;
 };
 
@@ -83,6 +87,7 @@ export const generateManifest = ({
   config = getDefaultConfig(),
   iconBase = iconPathPrefix,
   customIcons,
+  lightVariants,
   icons = defaultIconSet,
 }: ManifestOptions = {}): Manifest => {
   const packs = config.activeIconPacks;
@@ -150,7 +155,7 @@ export const generateManifest = ({
   // --- Folders ---
   if (config.folders.theme !== 'none') mapFolders(manifest, config, icons, define);
 
-  addLightVariants(manifest, iconColors(config, icons), define);
+  if (lightVariants) addLightVariants(manifest, lightVariants, define);
   return manifest;
 };
 
@@ -199,31 +204,13 @@ const mapFolders = (manifest: Manifest, config: Config, icons: IconSet, define: 
   }
 };
 
-/** Main color of every icon that can appear in the manifest (as configured, before contrast fixes). */
-const iconColors = (config: Config, icons: IconSet): Map<string, string> => {
-  const colors = new Map<string, string>();
-  for (const icon of icons.files) colors.set(icon.name, icon.color);
-  for (const icon of icons.folders) colors.set(icon.name, icon.color);
-  colors.set(defaultFileIcon, config.files.color);
-  colors.set(defaultFolderIcon, config.folders.color);
-  colors.set(rootFolderIcon, config.rootFolders.color);
-  for (const c of config.files.customClones) colors.set(fileCloneIconName(c.name), c.color);
-  for (const c of config.folders.customClones) colors.set(folderCloneIconName(c.name), c.color);
-  return colors;
-};
-
 /**
- * Light themes: icons whose color had to change for contrast get a `_light` variant,
+ * Light themes: icons whose colors had to change for contrast have a `_light` variant,
  * listed in the manifest's `light` section (VS Code uses it instead on light themes).
  */
-const addLightVariants = (
-  manifest: Manifest,
-  colors: Map<string, string>,
-  define: (name: string) => void,
-) => {
+const addLightVariants = (manifest: Manifest, variants: ReadonlySet<string>, define: (name: string) => void) => {
   const variant = (name: string): string | undefined => {
-    const color = colors.get(name.endsWith(openSuffix) ? name.slice(0, -openSuffix.length) : name);
-    if (!color || !hasLightVariant(color)) return undefined;
+    if (!variants.has(name + lightSuffix)) return undefined;
     define(name + lightSuffix);
     return name + lightSuffix;
   };

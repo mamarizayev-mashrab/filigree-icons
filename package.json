@@ -2,7 +2,7 @@
   "name": "piksel-icon-theme",
   "displayName": "Piksel Icon Theme",
   "description": "Clean, flat file and folder icons for every language GitHub knows, readable on dark and light themes",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "publisher": "mamarizayev-mashrab",
   "license": "MIT",
   "repository": {
@@ -281,7 +281,17 @@
               "angular",
               "nest",
               "react",
-              "vue"
+              "vue",
+              "next",
+              "nuxt",
+              "svelte",
+              "astro",
+              "django",
+              "rails",
+              "laravel",
+              "spring",
+              "flutter",
+              "redux"
             ]
           },
           "markdownDescription": "Framework icon packs. Their icons override the defaults, e.g. `components` gets a React icon when `react` is enabled."

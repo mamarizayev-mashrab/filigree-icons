@@ -6,13 +6,14 @@ and do not imply endorsement.
 
 | Source | Used for | License |
 |---|---|---|
-| [Simple Icons](https://simpleicons.org) | Brand logos of languages, frameworks and tools | CC0-1.0 |
+| [Devicon](https://devicon.dev) | Full-color logos of popular languages and tools | MIT (below) |
+| [Simple Icons](https://simpleicons.org) | One-color brand logos of languages, frameworks and tools | CC0-1.0 |
 | [Material Symbols](https://github.com/google/material-design-icons) by Google | Generic file type and folder symbols | Apache-2.0 (below) |
 | [GitHub Linguist](https://github.com/github-linguist/linguist) via [linguist-languages](https://github.com/ikatyang/linguist-languages) | Languages, extensions, file names, colors | MIT (below) |
 | [Inter Tight](https://github.com/rsms/inter) by Rasmus Andersson | Letter shapes of monogram icons (converted to paths) | SIL Open Font License 1.1 |
 
 Material Symbols were recolored, scaled and combined with folder shapes. Simple Icons logos were
-recolored and scaled. Monogram letters are outlines of Inter Tight; the font itself is not included.
+recolored and scaled. Devicon logos were scaled, and colors too dark for dark themes were lightened. Monogram letters are outlines of Inter Tight; the font itself is not included.
 
 ## Material Symbols — Apache License 2.0
 
@@ -245,4 +246,29 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+```
+
+## Devicon — MIT License
+
+```
+The MIT License (MIT)
+
+Copyright (c) 2015 konpa
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```

@@ -6,13 +6,13 @@ import { fileCloneIconName, folderCloneIconName, type SvgOptions } from '../core
 import { defaultFileIcon, defaultFolderIcon, lightSuffix, openSuffix, rootFolderIcon } from '../core/constants';
 import { fileCloneBase, folderCloneBase } from '../core/generateManifest';
 import { saturate, themedColors } from '../vector/color';
-import { recolorSvg } from '../vector/render';
+import { mapPaint, recolorSvg } from '../vector/render';
 
 /** Applies saturation to every `fill` color in the SVG and opacity to its root. */
 export const applySvgEffects = (svg: string, opacity: number, saturation: number): string => {
   let out = svg;
   if (saturation !== 1) {
-    out = out.replace(/fill="(#[0-9a-f]{6})"/gi, (_, c: string) => `fill="${saturate(c, saturation)}"`);
+    out = mapPaint(out, (c) => saturate(c, saturation));
   }
   if (opacity < 1) {
     out = out.replace(/^<svg /, `<svg opacity="${Number(opacity.toFixed(2))}" `);
@@ -29,9 +29,11 @@ export const customizeIcons = (shipped: ReadonlyMap<string, string>, options: Sv
     const svg = shipped.get(base);
     if (!svg) return;
     const { dark, light } = themedColors(color);
-    icons.set(name, recolorSvg(svg, dark));
+    const darkSvg = recolorSvg(svg, dark);
+    icons.set(name, darkSvg);
+    // A variant that exists is always rewritten, so the light section never points at a stale one
     if (light !== dark) icons.set(name + lightSuffix, recolorSvg(svg, light));
-    else icons.delete(name + lightSuffix);
+    else if (icons.has(name + lightSuffix)) icons.set(name + lightSuffix, darkSvg);
   };
   const recolorFolder = (name: string, base: string, color: string) => {
     recolor(name, base, color);
