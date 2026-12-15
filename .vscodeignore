@@ -6,4 +6,5 @@
 !CHANGELOG.md
 !LICENSE
 !dist/piksel-icon-theme.json
+!dist/extension.cjs
 !icons/*.svg

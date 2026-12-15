@@ -1,3 +1,4 @@
+import { DEFAULT_FOLDER_COLOR, DEFAULT_ROOT_FOLDER_COLOR } from '../core/config';
 import * as m from './motives';
 import type { FolderDesign } from './types';
 
@@ -6,8 +7,8 @@ import type { FolderDesign } from './types';
  * shuningdek standart `folder` va `folder-root`.
  */
 export const folderDesigns: Record<string, FolderDesign> = {
-  folder: { color: '#90a4ae' }, // blue-grey 300
-  'folder-root': { color: '#78909c', motive: { grid: m.RING } }, // blue-grey 400
+  folder: { color: DEFAULT_FOLDER_COLOR },
+  'folder-root': { color: DEFAULT_ROOT_FOLDER_COLOR, motive: { grid: m.RING } },
 
   'folder-src': { color: '#43a047', motive: { grid: m.CODE } }, // green 600
   'folder-dist': { color: '#e53935', motive: { grid: m.ARROW_DOWN } }, // red 600

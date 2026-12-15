@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.0
+
+- Settings: folder theme (`specific` / `classic` / `none`), folder, root folder and file colors, opacity, saturation, hide Explorer arrows.
+- File, folder and language associations.
+- 10 commands (Command Palette → "Piksel Icons").
+- Changes apply instantly: icons are re-rendered and the theme reloads without restarting VS Code.
+
 ## 0.0.1
 
 - First version: 48 file icons, 30 folder icons (+ default file, folder and root folder icons), pixel-art style.

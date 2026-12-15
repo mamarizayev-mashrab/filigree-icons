@@ -25,10 +25,11 @@ export type LanguageIcon = {
 export type Manifest = {
   iconDefinitions: Record<string, { iconPath: string }>;
   file: string;
-  folder: string;
-  folderExpanded: string;
-  rootFolder: string;
-  rootFolderExpanded: string;
+  /** `folders.theme = "none"` bo'lsa yo'q — VS Code papka ikonini ko'rsatmaydi. */
+  folder?: string;
+  folderExpanded?: string;
+  rootFolder?: string;
+  rootFolderExpanded?: string;
   folderNames: Record<string, string>;
   folderNamesExpanded: Record<string, string>;
   fileExtensions: Record<string, string>;

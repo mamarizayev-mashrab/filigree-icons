@@ -100,7 +100,7 @@ describe('generateManifest', () => {
       ...Object.values(manifest.folderNamesExpanded),
       ...Object.values(manifest.languageIds),
     ];
-    const missing = targets.filter((t) => !manifest.iconDefinitions[t]);
+    const missing = targets.filter((t) => !t || !manifest.iconDefinitions[t]);
     expect(missing).toEqual([]);
   });
 });

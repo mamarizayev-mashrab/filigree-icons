@@ -1,3 +1,4 @@
+import { DEFAULT_FILE_COLOR } from '../core/config';
 import { lighten } from './color';
 import * as mark from './marks';
 import { DOCUMENT, GEAR, LOCK } from './shapes';
@@ -16,7 +17,7 @@ const label = (text: string, color: string, textColor?: string): FileDesign => (
  */
 export const fileDesigns: Record<string, FileDesign> = {
   // Standart fayl
-  file: { kind: 'shape', grid: DOCUMENT, colors: { a: '#90a4ae', b: lighten('#90a4ae', 0.5) } }, // blue-grey 300
+  file: { kind: 'shape', grid: DOCUMENT, colors: { a: DEFAULT_FILE_COLOR, b: lighten(DEFAULT_FILE_COLOR, 0.5) } },
 
   // Dasturlash tillari
   typescript: label('TS', '#1e88e5'), // blue 600

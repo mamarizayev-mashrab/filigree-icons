@@ -66,14 +66,16 @@ Extinsion/
 - [x] Testlar: manifest to'g'riligi, har bir ikon fayli mavjudligi, nomlar to'qnashmasligi
 - [x] F5 bilan sinov → `vsce package` → mahalliy o'rnatish
 
-### 2-bosqich: sozlamalar (Material'dagi kabi)
+### 2-bosqich: sozlamalar ✅ 2026-12-15
 
-- [ ] `folders.theme` (specific / classic / none) va `hidesExplorerArrows`
-- [ ] `files.associations`, `folders.associations`, `languages.associations`
-- [ ] `folders.color`, `files.color`, `rootFolders.color`
-- [ ] `opacity` va `saturation`
-- [ ] Runtime'da qayta generatsiya + `_watch` + `~hash` bilan qayta nomlash
-- [ ] Buyruqlar (QuickPick orqali)
+> Material'dan farqli yo'l: SVG fayllarni tahrirlash o'rniga ikonlar kod orqali yangi ranglarda `dist/custom-<hash>/` ga qayta chiziladi, manifest shu papkaga ishora qiladi. Standart sozlamada paketdagi `icons/` ishlatiladi. E2E test: `npm run test:e2e`.
+
+- [x] `folders.theme` (specific / classic / none) va `hidesExplorerArrows`
+- [x] `files.associations`, `folders.associations`, `languages.associations`
+- [x] `folders.color`, `files.color`, `rootFolders.color`
+- [x] `opacity` va `saturation`
+- [x] Runtime'da qayta generatsiya + `_watch` + `custom-<hash>` papka
+- [x] Buyruqlar (QuickPick orqali)
 
 ### 3-bosqich: kengaytirilgan imkoniyatlar
 
