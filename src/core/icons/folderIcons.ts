@@ -36,4 +36,12 @@ export const folderIcons: FolderIcon[] = [
   { name: 'folder-server', folderNames: ['server', 'backend'] },
   { name: 'folder-client', folderNames: ['client', 'frontend'] },
   { name: 'folder-temp', folderNames: ['temp', 'tmp', 'cache'] },
+
+  // --- Icon pack'lar: standart nomlarni qayta belgilaydi ---
+  { name: 'folder-react-components', folderNames: ['components', 'component'], enabledFor: ['react'] },
+  { name: 'folder-redux', folderNames: ['redux', 'store', 'slices', 'reducers'], enabledFor: ['react'] },
+  { name: 'folder-vue-components', folderNames: ['components', 'component'], enabledFor: ['vue'] },
+  { name: 'folder-vue-store', folderNames: ['store', 'stores', 'pinia', 'vuex'], enabledFor: ['vue'] },
+  { name: 'folder-angular', folderNames: ['app'], enabledFor: ['angular'] },
+  { name: 'folder-nest-modules', folderNames: ['modules'], enabledFor: ['nest'] },
 ];

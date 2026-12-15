@@ -61,4 +61,14 @@ describe('writeTheme', () => {
     expect(customDirs()).toEqual([]);
     expect(readManifest().fileExtensions['mdx']).toBe('markdown');
   });
+
+  it('clone bo\'lsa ikonlar custom papkaga chiziladi va clone SVG mavjud', async () => {
+    await writeTheme(
+      root,
+      normalizeConfig({ 'files.customClones': [{ name: 'report', base: 'pdf', color: '#43a047', fileExtensions: ['rep'] }] })
+    );
+    const m = readManifest();
+    expect(m.fileExtensions['rep']).toBe('clone-report');
+    expect(existsSync(join(root, 'dist', m.iconDefinitions['clone-report'].iconPath))).toBe(true);
+  });
 });

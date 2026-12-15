@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { configKeys, getDefaultConfig, hash, isDefaultSvgOptions, normalizeConfig, svgOptions } from '../src/core/config';
-import { findUnknownAssociations, generateManifest } from '../src/core/generateManifest';
+import { findConfigProblems, generateManifest } from '../src/core/generateManifest';
 import { saturate } from '../src/design/color';
 import { applySvgEffects, buildIcons } from '../src/design/buildIcons';
 
@@ -112,7 +112,7 @@ describe('generateManifest + sozlamalar', () => {
     const m = withConfig(raw);
     expect(m.fileExtensions['foo']).toBeUndefined();
     expect(m.folderNames['stuff']).toBeUndefined();
-    expect(findUnknownAssociations(normalizeConfig(raw))).toHaveLength(2);
+    expect(findConfigProblems(normalizeConfig(raw))).toHaveLength(2);
   });
 
   it('iconBase ikon yo\'llariga qo\'llanadi', () => {

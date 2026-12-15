@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Build (icons, images, manifest, bundle)
+        run: npm run build
+
+      - name: Generated files are committed and up to date
+        run: |
+          if [ -n "$(git status --porcelain -- icons images)" ]; then
+            echo "::error::icons/ yoki images/ eskirgan. 'npm run build' ni ishga tushirib, natijani commit qiling."
+            git status --porcelain -- icons images
+            exit 1
+          fi
+
+      - name: Unit tests (SVG, manifest, i18n, PNG)
+        run: npm test
+
+      - name: End-to-end test in VS Code
+        run: xvfb-run -a npx tsx src/scripts/e2e.ts
+
+      - name: Package
+        run: npx vsce package --out piksel-icon-theme.vsix
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: piksel-icon-theme-vsix
+          path: piksel-icon-theme.vsix

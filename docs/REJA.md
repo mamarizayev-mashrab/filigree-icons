@@ -77,14 +77,16 @@ Extinsion/
 - [x] Runtime'da qayta generatsiya + `_watch` + `custom-<hash>` papka
 - [x] Buyruqlar (QuickPick orqali)
 
-### 3-bosqich: kengaytirilgan imkoniyatlar
+### 3-bosqich: kengaytirilgan imkoniyatlar ✅ 2026-12-15
 
-- [ ] Icon pack'lar (react, angular, vue, nest...)
-- [ ] Clone'lar: build vaqtida va foydalanuvchining `customClones` sozlamasi orqali
-- [ ] Fayl nomi naqshlari (cosmiconfig, dotfile...)
-- [ ] i18n: **o'zbek tili** (Material'da yo'q!), rus, ingliz
-- [ ] README uchun preview rasm generatori (PNG)
-- [ ] CI: build, test va SVG tekshiruvlari
+> Eslatma: o'zbek tarjimasi tayyor, lekin VS Code'da rasmiy o'zbek til paketi yo'q — u faqat VS Code `uz` tilida ishga tushirilganda ko'rinadi. PNG'lar brauzersiz, to'g'ridan-to'g'ri piksel to'rdan yasaladi. CI E2E testni ham ishga tushiradi (xvfb).
+
+- [x] Icon pack'lar (react, angular, vue, nest...)
+- [x] Clone'lar: build vaqtida va foydalanuvchining `customClones` sozlamasi orqali
+- [x] Fayl nomi naqshlari (cosmiconfig, dotfile...)
+- [x] i18n: **o'zbek tili** (Material'da yo'q!), rus, ingliz
+- [x] README uchun preview rasm generatori (PNG)
+- [x] CI: build, test va SVG tekshiruvlari
 
 ### 4-bosqich: nashr
 

@@ -6,16 +6,21 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
+import { downloadAndUnzipVSCode } from '@vscode/test-electron';
 
-const findCode = (): string => {
+/** VS Code: VSCODE_EXE → o'rnatilgan `code` → (CI'da) rasmiy stable versiyani yuklab olish. */
+const findCode = async (): Promise<string> => {
   if (process.env.VSCODE_EXE) return process.env.VSCODE_EXE;
   const which = spawnSync(process.platform === 'win32' ? 'where' : 'which', ['code'], { encoding: 'utf8' });
-  const cli = which.stdout.split(/\r?\n/).find(Boolean);
-  if (!cli) throw new Error('`code` topilmadi. VSCODE_EXE muhit o\'zgaruvchisini bering.');
-  // Windows: ...\Microsoft VS Code\bin\code(.cmd) → ...\Microsoft VS Code\Code.exe
-  const exe = process.platform === 'win32' ? join(dirname(dirname(cli)), 'Code.exe') : cli;
-  if (!existsSync(exe)) throw new Error(`VS Code topilmadi: ${exe}`);
-  return exe;
+  const cli = which.stdout?.split(/\r?\n/).find(Boolean);
+  if (cli && process.platform === 'win32') {
+    // ...\Microsoft VS Code\bin\code.cmd → ...\Microsoft VS Code\Code.exe
+    const exe = join(dirname(dirname(cli)), 'Code.exe');
+    if (existsSync(exe)) return exe;
+  }
+  if (cli && process.platform !== 'win32' && !process.env.CI) return cli;
+  console.log('VS Code yuklab olinmoqda (@vscode/test-electron)...');
+  return downloadAndUnzipVSCode('stable');
 };
 
 const root = process.cwd();
@@ -23,7 +28,7 @@ const tmp = mkdtempSync(join(tmpdir(), 'piksel-e2e-'));
 const out = join(tmp, 'result.txt');
 
 const run = spawnSync(
-  findCode(),
+  await findCode(),
   [
     `--extensionDevelopmentPath=${root}`,
     `--extensionTestsPath=${join(root, 'tests', 'e2e', 'index.cjs')}`,
@@ -40,11 +45,11 @@ const run = spawnSync(
 const result = existsSync(out) ? readFileSync(out, 'utf8') : '';
 rmSync(tmp, { recursive: true, force: true });
 
-if (run.status === 0 && result) {
+if (run.status === 0 && result && !result.includes('✖')) {
   console.log(result.trimEnd());
   console.log('✔ E2E test o\'tdi');
 } else {
-  console.error(result || (run.stderr ?? '').split('\n').filter((l) => /Error|Kutilgan/.test(l)).slice(0, 20).join('\n'));
+  console.error(result || "Natija yo'q: test boshlanmadi (VS Code logini tekshiring)");
   console.error(`✖ E2E test o'tmadi (exit: ${run.status ?? run.signal})`);
   process.exit(1);
 }

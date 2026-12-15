@@ -1,4 +1,5 @@
 import { DEFAULT_FOLDER_COLOR, DEFAULT_ROOT_FOLDER_COLOR } from '../core/config';
+import { cloneFolderDesign } from './clone';
 import * as m from './motives';
 import type { FolderDesign } from './types';
 
@@ -6,7 +7,7 @@ import type { FolderDesign } from './types';
  * Papka ikonlari dizayni. Kalit = `src/core/icons/folderIcons.ts` dagi `name`,
  * shuningdek standart `folder` va `folder-root`.
  */
-export const folderDesigns: Record<string, FolderDesign> = {
+const base: Record<string, FolderDesign> = {
   folder: { color: DEFAULT_FOLDER_COLOR },
   'folder-root': { color: DEFAULT_ROOT_FOLDER_COLOR, motive: { grid: m.RING } },
 
@@ -41,3 +42,15 @@ export const folderDesigns: Record<string, FolderDesign> = {
   'folder-client': { color: '#00897b', motive: { grid: m.MONITOR } }, // teal 600
   'folder-temp': { color: '#9e9e9e', motive: { grid: m.HOURGLASS } }, // grey 500
 };
+
+/** Icon pack papkalari: ko'pchiligi build vaqtidagi clone (shakl o'sha, rang boshqa). */
+const packs: Record<string, FolderDesign> = {
+  'folder-react-components': cloneFolderDesign(base['folder-components'], '#00bcd4'), // cyan 500
+  'folder-redux': { color: '#7e57c2', motive: { text: 'RX' } }, // deep-purple 400
+  'folder-vue-components': cloneFolderDesign(base['folder-components'], '#66bb6a'), // green 400
+  'folder-vue-store': cloneFolderDesign(base['folder-store'], '#ffb300'), // amber 600
+  'folder-angular': { color: '#e53935', motive: { text: 'NG' } }, // red 600
+  'folder-nest-modules': { color: '#d81b60', motive: { grid: m.CUBE } }, // pink 600
+};
+
+export const folderDesigns: Record<string, FolderDesign> = { ...base, ...packs };

@@ -75,4 +75,37 @@ export const fileDesigns: Record<string, FileDesign> = {
   tsconfig: { kind: 'shape', grid: GEAR, colors: { a: '#42a5f5' } }, // blue 400
   settings: { kind: 'shape', grid: GEAR, colors: { a: '#90a4ae' } }, // blue-grey 300
   test: { kind: 'mark', mark: mark.CHECK, color: '#7cb342' }, // light-green 600
+
+  // Asboblar konfiguratsiyasi
+  eslint: label('ESL', '#5e35b1'), // deep-purple 600
+  prettier: label('PRT', '#f06292'), // pink 300
+  babel: label('BBL', '#ffc107'), // amber 500
+  stylelint: label('STL', '#616161'), // grey 700
+  commitlint: label('CML', '#00796b'), // teal 700
+  'lint-staged': label('LST', '#558b2f'), // light-green 800
+  postcss: label('PCS', '#d84315'), // deep-orange 800
+  vite: label('VT', '#7e57c2', '#ffca28'), // deep-purple 400 + amber 400
+  vitest: label('VTS', '#9e9d24'), // lime 800
+  webpack: label('WP', '#039be5'), // light-blue 600
+  rollup: label('RU', '#f44336'), // red 500
+  tailwind: label('TW', '#00bcd4'), // cyan 500
+  jest: label('JST', '#ad1457'), // pink 800
+  next: label('NXT', '#424242'), // grey 800
+  nuxt: label('NUX', '#00c853'), // green A700
+  nodemon: label('NM', '#4caf50'), // green 500
+  turbo: label('TRB', '#e91e63'), // pink 500
+  biome: label('BIO', '#64b5f6'), // blue 300
+  browserslist: label('BRL', '#ffa726'), // orange 400
+
+  // Icon pack'lar
+  angular: label('NG', '#dd2c00'), // deep-orange A700
+  'angular-component': label('CMP', '#1e88e5'), // blue 600
+  'angular-directive': label('DIR', '#8e24aa'), // purple 600
+  nest: label('NST', '#d81b60'), // pink 600
+  'nest-controller': label('CTL', '#3949ab'), // indigo 600
+  service: label('SRV', '#ffb300'), // amber 600
+  module: label('MOD', '#e53935'), // red 600
+  guard: label('GRD', '#43a047'), // green 600
+  pipe: label('PIP', '#00897b'), // teal 600
+  redux: label('RDX', '#7e57c2'), // deep-purple 400
 };

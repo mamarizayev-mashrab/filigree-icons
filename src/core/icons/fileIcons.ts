@@ -36,8 +36,8 @@ export const fileIcons: FileIcon[] = [
   { name: 'html', fileExtensions: ['html', 'htm', 'xhtml'] },
   { name: 'css', fileExtensions: ['css'] },
   { name: 'sass', fileExtensions: ['scss', 'sass'] },
-  { name: 'vue', fileExtensions: ['vue'] },
-  { name: 'svelte', fileExtensions: ['svelte'] },
+  { name: 'vue', fileExtensions: ['vue'], patterns: { 'vue.config': 'ecmascript' } },
+  { name: 'svelte', fileExtensions: ['svelte'], patterns: { 'svelte.config': 'ecmascript' } },
 
   // --- Ma'lumot / hujjat formatlari ---
   { name: 'json', fileExtensions: ['json', 'jsonc', 'json5'] },
@@ -126,5 +126,50 @@ export const fileIcons: FileIcon[] = [
       'test.jsx',
       'spec.jsx',
     ],
+  },
+
+  // --- Asboblar konfiguratsiyasi (naqshlar orqali) ---
+  { name: 'eslint', patterns: { eslint: 'cosmiconfig' }, fileNames: ['.eslintignore'] },
+  { name: 'prettier', patterns: { prettier: 'cosmiconfig' }, fileNames: ['.prettierignore'] },
+  { name: 'babel', patterns: { babel: 'cosmiconfig' }, fileNames: ['babel.config.json'] },
+  { name: 'stylelint', patterns: { stylelint: 'cosmiconfig' }, fileNames: ['.stylelintignore'] },
+  { name: 'commitlint', patterns: { commitlint: 'cosmiconfig' } },
+  { name: 'lint-staged', patterns: { 'lint-staged': 'cosmiconfig' } },
+  { name: 'postcss', patterns: { postcss: 'cosmiconfig' } },
+  { name: 'vite', patterns: { 'vite.config': 'ecmascript' } },
+  { name: 'vitest', patterns: { 'vitest.config': 'ecmascript', 'vitest.workspace': 'ecmascript' } },
+  {
+    name: 'webpack',
+    patterns: {
+      'webpack.config': 'ecmascript',
+      'webpack.common': 'ecmascript',
+      'webpack.dev': 'ecmascript',
+      'webpack.prod': 'ecmascript',
+    },
+  },
+  { name: 'rollup', patterns: { 'rollup.config': 'ecmascript' } },
+  { name: 'tailwind', patterns: { 'tailwind.config': 'ecmascript' } },
+  { name: 'jest', patterns: { 'jest.config': 'ecmascript', 'jest.setup': 'ecmascript' } },
+  { name: 'next', patterns: { 'next.config': 'ecmascript' } },
+  { name: 'nuxt', patterns: { 'nuxt.config': 'ecmascript' } },
+  { name: 'nodemon', patterns: { nodemon: 'configuration' } },
+  { name: 'turbo', patterns: { turbo: 'configuration' } },
+  { name: 'biome', fileNames: ['biome.json', 'biome.jsonc'] },
+  { name: 'browserslist', patterns: { browserslist: 'dotfile' }, fileNames: ['.browserslistrc'] },
+
+  // --- Icon pack'lar: faqat `activeIconPacks` da yoqilganda ---
+  { name: 'angular', fileNames: ['angular.json', '.angular-cli.json'], enabledFor: ['angular'] },
+  { name: 'angular-component', fileExtensions: ['component.ts'], enabledFor: ['angular'] },
+  { name: 'angular-directive', fileExtensions: ['directive.ts'], enabledFor: ['angular'] },
+  { name: 'nest', fileNames: ['nest-cli.json', '.nestcli.json'], enabledFor: ['nest'] },
+  { name: 'nest-controller', fileExtensions: ['controller.ts'], enabledFor: ['nest'] },
+  { name: 'service', fileExtensions: ['service.ts'], enabledFor: ['angular', 'nest'] },
+  { name: 'module', fileExtensions: ['module.ts'], enabledFor: ['angular', 'nest'] },
+  { name: 'guard', fileExtensions: ['guard.ts'], enabledFor: ['angular', 'nest'] },
+  { name: 'pipe', fileExtensions: ['pipe.ts'], enabledFor: ['angular', 'nest'] },
+  {
+    name: 'redux',
+    fileExtensions: ['slice.ts', 'slice.js', 'reducer.ts', 'reducer.js'],
+    enabledFor: ['react'],
   },
 ];

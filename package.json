@@ -1,8 +1,8 @@
 {
   "name": "piksel-icon-theme",
   "displayName": "Piksel Icon Theme",
-  "description": "Pixel-perfect file and folder icons for Visual Studio Code",
-  "version": "0.1.0",
+  "description": "%description%",
+  "version": "0.2.0",
   "publisher": "mamarizayev-mashrab",
   "license": "MIT",
   "repository": {
@@ -26,7 +26,11 @@
     "icon-theme",
     "pixel",
     "file-icons",
-    "folder-icons"
+    "folder-icons",
+    "react",
+    "angular",
+    "vue",
+    "nestjs"
   ],
   "extensionKind": [
     "ui",
@@ -54,68 +58,74 @@
     "commands": [
       {
         "command": "piksel-icon-theme.activateIcons",
-        "title": "Activate Icon Theme",
-        "category": "Piksel Icons",
+        "title": "%command.activateIcons%",
+        "category": "%command.category%",
         "enablement": "!isWeb"
       },
       {
         "command": "piksel-icon-theme.changeFolderTheme",
-        "title": "Change Folder Theme",
-        "category": "Piksel Icons",
+        "title": "%command.changeFolderTheme%",
+        "category": "%command.category%",
         "enablement": "!isWeb"
       },
       {
         "command": "piksel-icon-theme.changeFolderColor",
-        "title": "Change Folder Color",
-        "category": "Piksel Icons",
+        "title": "%command.changeFolderColor%",
+        "category": "%command.category%",
         "enablement": "!isWeb"
       },
       {
         "command": "piksel-icon-theme.changeRootFolderColor",
-        "title": "Change Root Folder Color",
-        "category": "Piksel Icons",
+        "title": "%command.changeRootFolderColor%",
+        "category": "%command.category%",
         "enablement": "!isWeb"
       },
       {
         "command": "piksel-icon-theme.changeFileColor",
-        "title": "Change Default File Color",
-        "category": "Piksel Icons",
+        "title": "%command.changeFileColor%",
+        "category": "%command.category%",
         "enablement": "!isWeb"
       },
       {
         "command": "piksel-icon-theme.changeOpacity",
-        "title": "Change Opacity",
-        "category": "Piksel Icons",
+        "title": "%command.changeOpacity%",
+        "category": "%command.category%",
         "enablement": "!isWeb"
       },
       {
         "command": "piksel-icon-theme.changeSaturation",
-        "title": "Change Saturation",
-        "category": "Piksel Icons",
+        "title": "%command.changeSaturation%",
+        "category": "%command.category%",
         "enablement": "!isWeb"
       },
       {
         "command": "piksel-icon-theme.toggleGrayscale",
-        "title": "Toggle Grayscale",
-        "category": "Piksel Icons",
+        "title": "%command.toggleGrayscale%",
+        "category": "%command.category%",
         "enablement": "!isWeb"
       },
       {
         "command": "piksel-icon-theme.toggleExplorerArrows",
-        "title": "Toggle Explorer Arrows",
-        "category": "Piksel Icons",
+        "title": "%command.toggleExplorerArrows%",
+        "category": "%command.category%",
+        "enablement": "!isWeb"
+      },
+      {
+        "command": "piksel-icon-theme.changeIconPacks",
+        "title": "%command.changeIconPacks%",
+        "category": "%command.category%",
         "enablement": "!isWeb"
       },
       {
         "command": "piksel-icon-theme.restoreDefaultConfig",
-        "title": "Restore Default Settings",
-        "category": "Piksel Icons",
+        "title": "%command.restoreDefaultConfig%",
+        "category": "%command.category%",
         "enablement": "!isWeb"
       }
     ],
     "configuration": {
       "type": "object",
-      "title": "Piksel Icon Theme",
+      "title": "%config.title%",
       "properties": {
         "piksel-icon-theme.folders.theme": {
           "type": "string",
@@ -126,32 +136,32 @@
             "none"
           ],
           "enumDescriptions": [
-            "Distinct icons for known folders (src, test, docs...)",
-            "One icon for all folders",
-            "No folder icons"
+            "%config.folders.theme.specific%",
+            "%config.folders.theme.classic%",
+            "%config.folders.theme.none%"
           ],
-          "description": "Folder icon style."
+          "description": "%config.folders.theme%"
         },
         "piksel-icon-theme.folders.color": {
           "type": "string",
-          "default": "#90a4ae",
           "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$",
           "format": "color-hex",
-          "description": "Color of the default folder icon."
+          "default": "#90a4ae",
+          "description": "%config.folders.color%"
         },
         "piksel-icon-theme.rootFolders.color": {
           "type": "string",
-          "default": "#78909c",
           "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$",
           "format": "color-hex",
-          "description": "Color of the workspace root folder icon."
+          "default": "#78909c",
+          "description": "%config.rootFolders.color%"
         },
         "piksel-icon-theme.files.color": {
           "type": "string",
-          "default": "#90a4ae",
           "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$",
           "format": "color-hex",
-          "description": "Color of the default file icon."
+          "default": "#90a4ae",
+          "description": "%config.files.color%"
         },
         "piksel-icon-theme.files.associations": {
           "type": "object",
@@ -159,7 +169,7 @@
           "additionalProperties": {
             "type": "string"
           },
-          "markdownDescription": "Assign icons to files. Key: a file name (`build.config`) or an extension pattern (`*.mdx`). Value: an icon name, e.g. `{ \"*.mdx\": \"markdown\", \"Makefile\": \"settings\" }`."
+          "markdownDescription": "%config.files.associations%"
         },
         "piksel-icon-theme.folders.associations": {
           "type": "object",
@@ -167,7 +177,7 @@
           "additionalProperties": {
             "type": "string"
           },
-          "markdownDescription": "Assign icons to folders. Key: folder name. Value: folder icon name without the `folder-` prefix, e.g. `{ \"packages\": \"node\", \"backend\": \"server\" }`."
+          "markdownDescription": "%config.folders.associations%"
         },
         "piksel-icon-theme.languages.associations": {
           "type": "object",
@@ -175,26 +185,122 @@
           "additionalProperties": {
             "type": "string"
           },
-          "markdownDescription": "Assign icons to language IDs, e.g. `{ \"jsonc\": \"settings\" }`."
+          "markdownDescription": "%config.languages.associations%"
+        },
+        "piksel-icon-theme.files.customClones": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "base",
+              "color"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]*$",
+                "description": "%config.clone.name%"
+              },
+              "base": {
+                "type": "string",
+                "description": "%config.clone.base%"
+              },
+              "color": {
+                "type": "string",
+                "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$",
+                "format": "color-hex",
+                "description": "%config.clone.color%"
+              },
+              "fileExtensions": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "fileNames": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "markdownDescription": "%config.files.customClones%"
+        },
+        "piksel-icon-theme.folders.customClones": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "base",
+              "color",
+              "folderNames"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "name": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]*$",
+                "description": "%config.clone.name%"
+              },
+              "base": {
+                "type": "string",
+                "description": "%config.clone.base%"
+              },
+              "color": {
+                "type": "string",
+                "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$",
+                "format": "color-hex",
+                "description": "%config.clone.color%"
+              },
+              "folderNames": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "markdownDescription": "%config.folders.customClones%"
+        },
+        "piksel-icon-theme.activeIconPacks": {
+          "type": "array",
+          "default": [],
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "angular",
+              "nest",
+              "react",
+              "vue"
+            ]
+          },
+          "markdownDescription": "%config.activeIconPacks%"
         },
         "piksel-icon-theme.opacity": {
           "type": "number",
           "default": 1,
           "minimum": 0,
           "maximum": 1,
-          "description": "Icon opacity (0–1)."
+          "description": "%config.opacity%"
         },
         "piksel-icon-theme.saturation": {
           "type": "number",
           "default": 1,
           "minimum": 0,
           "maximum": 1,
-          "description": "Icon color saturation (0 = grayscale, 1 = full color)."
+          "description": "%config.saturation%"
         },
         "piksel-icon-theme.hidesExplorerArrows": {
           "type": "boolean",
           "default": false,
-          "description": "Hide the arrows next to folders in the Explorer."
+          "description": "%config.hidesExplorerArrows%"
         }
       }
     }
@@ -203,21 +309,29 @@
     "draw": "tsx src/scripts/drawIcons.ts",
     "generate": "tsx src/scripts/generateJson.ts",
     "bundle": "esbuild src/extension/extension.ts --bundle --platform=node --format=cjs --target=node18 --external:vscode --minify --outfile=dist/extension.cjs",
-    "build": "npm run draw && npm run generate && npm run bundle",
+    "build": "npm run draw && npm run images && npm run generate && npm run bundle",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "npm run build && tsx src/scripts/e2e.ts",
     "preview": "tsx src/scripts/preview.ts",
     "package": "vsce package",
-    "vscode:prepublish": "npm run build"
+    "vscode:prepublish": "npm run build",
+    "images": "tsx src/scripts/images.ts"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",
     "@types/vscode": "~1.80.0",
+    "@vscode/test-electron": "^3.1.0",
     "@vscode/vsce": "^4.1.1",
     "esbuild": "^0.28.2",
     "tsx": "^4.23.16",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"
+  },
+  "l10n": "./l10n",
+  "icon": "images/icon.png",
+  "galleryBanner": {
+    "color": "#1e1e1e",
+    "theme": "dark"
   }
 }

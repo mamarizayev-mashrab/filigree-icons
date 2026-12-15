@@ -1,7 +1,8 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { expandFolderName, generateManifest } from '../src/core/generateManifest';
+import { expandFolderName, fileNamesOf, generateManifest } from '../src/core/generateManifest';
+import { type IconPack, iconPacks } from '../src/core/models';
 import { fileIcons } from '../src/core/icons/fileIcons';
 import { folderIcons } from '../src/core/icons/folderIcons';
 import { languageIcons } from '../src/core/icons/languageIcons';
@@ -39,11 +40,29 @@ describe('ikonlar ro\'yxati', () => {
     expect(findDuplicates(folderIcons.map((i) => i.name))).toEqual([]);
   });
 
-  it('bitta kengaytma / fayl nomi / papka nomi ikki ikonga berilmagan', () => {
-    expect(findDuplicates(fileIcons.flatMap((i) => i.fileExtensions ?? []))).toEqual([]);
-    expect(findDuplicates(fileIcons.flatMap((i) => i.fileNames ?? []))).toEqual([]);
-    expect(findDuplicates(folderIcons.flatMap((i) => i.folderNames.flatMap(expandFolderName)))).toEqual([]);
+  // Paket ikonlari standartni ataylab qayta belgilaydi, shuning uchun har bir guruh alohida tekshiriladi:
+  // standart ikonlar o'zaro, va har bir paket ichidagi ikonlar o'zaro.
+  const groups = [
+    { label: 'standart', filter: (i: { enabledFor?: IconPack[] }) => !i.enabledFor },
+    ...iconPacks.map((p) => ({ label: p, filter: (i: { enabledFor?: IconPack[] }) => !!i.enabledFor?.includes(p) })),
+  ];
+  for (const g of groups) {
+    it(`[${g.label}] bitta kengaytma / fayl nomi / papka nomi ikki ikonga berilmagan`, () => {
+      const files = fileIcons.filter(g.filter);
+      expect(findDuplicates(files.flatMap((i) => i.fileExtensions ?? []))).toEqual([]);
+      expect(findDuplicates(files.flatMap(fileNamesOf))).toEqual([]);
+      const folders = folderIcons.filter(g.filter);
+      expect(findDuplicates(folders.flatMap((i) => i.folderNames.flatMap(expandFolderName)))).toEqual([]);
+    });
+  }
+
+  it('til ID\'lari takrorlanmaydi', () => {
     expect(findDuplicates(languageIcons.flatMap((i) => i.ids))).toEqual([]);
+  });
+
+  it('ikon nomlari takrorlanmaydi', () => {
+    expect(findDuplicates(fileIcons.map((i) => i.name))).toEqual([]);
+    expect(findDuplicates(folderIcons.map((i) => i.name))).toEqual([]);
   });
 
   it('kengaytmalar nuqtasiz yoziladi', () => {

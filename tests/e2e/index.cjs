@@ -21,8 +21,18 @@ async function waitFor(check, what, timeout = 15000) {
 }
 
 exports.run = async function run() {
-  const results = [];
-  const ok = (name) => results.push(`✔ ${name}`);
+  try {
+    await steps();
+  } catch (error) {
+    if (process.env.PIKSEL_E2E_OUT) fs.appendFileSync(process.env.PIKSEL_E2E_OUT, `✖ ${error && error.message}\n`, "utf8");
+    throw error;
+  }
+};
+
+async function steps() {
+  const ok = (name) => {
+    if (process.env.PIKSEL_E2E_OUT) fs.appendFileSync(process.env.PIKSEL_E2E_OUT, `✔ ${name}\n`, 'utf8');
+  };
   const ext = vscode.extensions.getExtension(ID);
   if (!ext) throw new Error('Extension topilmadi');
   await ext.activate();
@@ -40,6 +50,11 @@ exports.run = async function run() {
   const missing = expected.filter((c) => !all.includes(c));
   if (missing.length) throw new Error(`Ro'yxatdan o'tmagan buyruqlar: ${missing}`);
   ok(`${expected.length} ta buyruq ro'yxatdan o'tgan`);
+
+  // 1b. package.nls: %kalit% lar haqiqiy matnga almashgan
+  const title = ext.packageJSON.contributes.commands[0].title;
+  if (title.includes('%')) throw new Error(`NLS ishlamadi: ${title}`);
+  ok(`package.nls ishladi: "${title}" (til: ${vscode.env.language})`);
 
   // 2. Standart holat
   await waitFor(() => manifest().iconDefinitions.file.iconPath === '../icons/file.svg', 'standart manifest');
@@ -67,8 +82,20 @@ exports.run = async function run() {
   await waitFor(() => manifest().fileExtensions.mdx === 'markdown', 'files.associations');
   ok('files.associations ishladi');
 
+  // 6b. Icon pack va clone (4-qadamdagi 'none' papka mavzusini qaytaramiz)
+  await cfg().update('folders.theme', undefined, G);
+  await cfg().update('activeIconPacks', ['react'], G);
+  await waitFor(() => manifest().folderNames.components === 'folder-react-components', 'react pack');
+  ok('activeIconPacks = [react] → components papkasi React ikonida');
+  await cfg().update('folders.customClones', [{ name: 'infra', base: 'server', color: '#ff7043', folderNames: ['infra'] }], G);
+  await waitFor(() => {
+    const def = manifest().iconDefinitions['folder-clone-infra'];
+    return def && fs.readFileSync(path.join(dist, def.iconPath), 'utf8').includes('#ff7043');
+  }, 'folder clone');
+  ok('folders.customClones → yangi rangdagi clone ikon chizildi');
+
   // 7. Hammasini tiklash → standart holatga qaytish, custom papkalar o'chadi
-  for (const key of ['folders.color', 'folders.theme', 'hidesExplorerArrows', 'files.associations']) {
+  for (const key of ['folders.color', 'folders.theme', 'hidesExplorerArrows', 'files.associations', 'activeIconPacks', 'folders.customClones']) {
     await cfg().update(key, undefined, G);
   }
   await waitFor(
@@ -87,7 +114,4 @@ exports.run = async function run() {
     'iconTheme'
   );
   ok('activateIcons → workbench.iconTheme = piksel-icon-theme');
-
-  const out = process.env.PIKSEL_E2E_OUT;
-  if (out) fs.writeFileSync(out, results.join('\n') + '\n', 'utf8');
-};
+}

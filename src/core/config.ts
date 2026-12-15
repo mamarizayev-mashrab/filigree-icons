@@ -1,14 +1,31 @@
 /** Foydalanuvchi sozlamalari (`piksel-icon-theme.*`). vscode'ga bog'liq emas. */
 
+import { type IconPack, iconPacks } from './models';
+
 export type FolderTheme = 'specific' | 'classic' | 'none';
 export const folderThemes: readonly FolderTheme[] = ['specific', 'classic', 'none'];
 
 export type Associations = Record<string, string>;
 
+/** Foydalanuvchi clone'i: mavjud ikon (`base`) boshqa rangda, o'z nomlari bilan. */
+export type FileClone = {
+  name: string;
+  base: string;
+  color: string;
+  fileExtensions: string[];
+  fileNames: string[];
+};
+export type FolderClone = { name: string; base: string; color: string; folderNames: string[] };
+
+/** Clone ikon nomlari (o'rnatilgan ikonlar bilan to'qnashmasligi uchun prefiks bilan). */
+export const fileCloneIconName = (name: string) => `clone-${name}`;
+export const folderCloneIconName = (name: string) => `folder-clone-${name}`;
+
 export type Config = {
-  folders: { theme: FolderTheme; color: string; associations: Associations };
+  folders: { theme: FolderTheme; color: string; associations: Associations; customClones: FolderClone[] };
   rootFolders: { color: string };
-  files: { color: string; associations: Associations };
+  files: { color: string; associations: Associations; customClones: FileClone[] };
+  activeIconPacks: IconPack[];
   languages: { associations: Associations };
   opacity: number;
   saturation: number;
@@ -20,9 +37,10 @@ export const DEFAULT_FOLDER_COLOR = '#90a4ae'; // blue-grey 300
 export const DEFAULT_ROOT_FOLDER_COLOR = '#78909c'; // blue-grey 400
 
 export const getDefaultConfig = (): Config => ({
-  folders: { theme: 'specific', color: DEFAULT_FOLDER_COLOR, associations: {} },
+  folders: { theme: 'specific', color: DEFAULT_FOLDER_COLOR, associations: {}, customClones: [] },
   rootFolders: { color: DEFAULT_ROOT_FOLDER_COLOR },
-  files: { color: DEFAULT_FILE_COLOR, associations: {} },
+  files: { color: DEFAULT_FILE_COLOR, associations: {}, customClones: [] },
+  activeIconPacks: [],
   languages: { associations: {} },
   opacity: 1,
   saturation: 1,
@@ -53,6 +71,51 @@ const associations = (v: unknown): Associations => {
   return out;
 };
 
+const strings = (v: unknown): string[] =>
+  Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string' && x.trim() !== '').map((x) => x.trim()) : [];
+
+const CLONE_NAME = /^[a-z0-9][a-z0-9-]*$/;
+
+/** Clone'ning umumiy qismi; noto'g'ri bo'lsa `undefined` (e'tiborsiz qoldiriladi). */
+const cloneBase = (v: unknown) => {
+  if (!v || typeof v !== 'object') return undefined;
+  const o = v as Record<string, unknown>;
+  const name = typeof o.name === 'string' ? o.name.trim().toLowerCase() : '';
+  const base = typeof o.base === 'string' ? o.base.trim().toLowerCase() : '';
+  if (!CLONE_NAME.test(name) || !base || !isHexColor(o.color)) return undefined;
+  return { o, name, base, color: normalizeHex(o.color) };
+};
+
+const unique = <T extends { name: string }>(items: (T | undefined)[]): T[] => {
+  const seen = new Set<string>();
+  return items.filter((i): i is T => !!i && !seen.has(i.name) && !!seen.add(i.name));
+};
+
+const fileClones = (v: unknown): FileClone[] =>
+  Array.isArray(v)
+    ? unique(
+        v.map((item) => {
+          const c = cloneBase(item);
+          if (!c) return undefined;
+          const fileExtensions = strings(c.o.fileExtensions).map((e) => e.replace(/^\./, ''));
+          return { name: c.name, base: c.base, color: c.color, fileExtensions, fileNames: strings(c.o.fileNames) };
+        })
+      )
+    : [];
+
+const folderClones = (v: unknown): FolderClone[] =>
+  Array.isArray(v)
+    ? unique(
+        v.map((item) => {
+          const c = cloneBase(item);
+          return c && { name: c.name, base: c.base, color: c.color, folderNames: strings(c.o.folderNames) };
+        })
+      )
+    : [];
+
+const packs = (v: unknown): IconPack[] =>
+  Array.isArray(v) ? iconPacks.filter((p) => v.includes(p)) : [];
+
 /** Har qanday (ehtimol noto'g'ri) qiymatdan to'liq va to'g'ri `Config` yasaydi. */
 export const normalizeConfig = (raw: Partial<Record<string, unknown>> = {}): Config => {
   const d = getDefaultConfig();
@@ -63,12 +126,15 @@ export const normalizeConfig = (raw: Partial<Record<string, unknown>> = {}): Con
       theme: folderThemes.includes(theme as FolderTheme) ? (theme as FolderTheme) : d.folders.theme,
       color: color(get('folders.color'), d.folders.color),
       associations: associations(get('folders.associations')),
+      customClones: folderClones(get('folders.customClones')),
     },
     rootFolders: { color: color(get('rootFolders.color'), d.rootFolders.color) },
     files: {
       color: color(get('files.color'), d.files.color),
       associations: associations(get('files.associations')),
+      customClones: fileClones(get('files.customClones')),
     },
+    activeIconPacks: packs(get('activeIconPacks')),
     languages: { associations: associations(get('languages.associations')) },
     opacity: unit(get('opacity'), d.opacity),
     saturation: unit(get('saturation'), d.saturation),
@@ -85,6 +151,9 @@ export const configKeys = [
   'files.color',
   'files.associations',
   'languages.associations',
+  'files.customClones',
+  'folders.customClones',
+  'activeIconPacks',
   'opacity',
   'saturation',
   'hidesExplorerArrows',
@@ -97,14 +166,14 @@ export const svgOptions = (c: Config) => ({
   rootFolderColor: c.rootFolders.color,
   opacity: c.opacity,
   saturation: c.saturation,
+  fileClones: c.files.customClones.map(({ name, base, color }) => ({ name, base, color })),
+  folderClones: c.folders.customClones.map(({ name, base, color }) => ({ name, base, color })),
 });
 
 export type SvgOptions = ReturnType<typeof svgOptions>;
 
-export const isDefaultSvgOptions = (o: SvgOptions): boolean => {
-  const d = svgOptions(getDefaultConfig());
-  return (Object.keys(d) as (keyof SvgOptions)[]).every((k) => d[k] === o[k]);
-};
+export const isDefaultSvgOptions = (o: SvgOptions): boolean =>
+  JSON.stringify(o) === JSON.stringify(svgOptions(getDefaultConfig()));
 
 /** Qisqa, barqaror hash (FNV-1a, 32-bit, hex). */
 export const hash = (value: string): string => {

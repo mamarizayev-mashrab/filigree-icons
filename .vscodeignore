@@ -8,3 +8,6 @@
 !dist/piksel-icon-theme.json
 !dist/extension.cjs
 !icons/*.svg
+!package.nls*.json
+!l10n/*.json
+!images/icon.png
