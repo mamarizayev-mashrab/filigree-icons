@@ -5,6 +5,14 @@
   "version": "0.1.0",
   "publisher": "mamarizayev-mashrab",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mamarizayev-mashrab/piksel-icon-theme.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mamarizayev-mashrab/piksel-icon-theme/issues"
+  },
+  "homepage": "https://github.com/mamarizayev-mashrab/piksel-icon-theme#readme",
   "type": "module",
   "private": true,
   "engines": {
