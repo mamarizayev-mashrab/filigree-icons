@@ -12,7 +12,7 @@ import { join } from 'node:path';
 import { type Config, hash, isDefaultSvgOptions, svgOptions } from '../core/config';
 import { iconPathPrefix, manifestFileName } from '../core/constants';
 import { generateManifest } from '../core/generateManifest';
-import { buildIcons } from '../design/buildIcons';
+import { customizeIcons } from './customize';
 
 const CUSTOM_PREFIX = 'custom-';
 
@@ -23,6 +23,25 @@ export type WriteResult = {
   iconBase: string;
 };
 
+/** Runs `task` for every item, at most `limit` at a time (thousands of small files). */
+const eachLimited = async <T>(items: T[], limit: number, task: (item: T) => Promise<void>) => {
+  let next = 0;
+  const worker = async () => {
+    while (next < items.length) await task(items[next++]);
+  };
+  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker));
+};
+
+/** All shipped icons: name → SVG. */
+const readIcons = async (dir: string): Promise<Map<string, string>> => {
+  const icons = new Map<string, string>();
+  const files = (await readdir(dir)).filter((f) => f.endsWith('.svg'));
+  await eachLimited(files, 64, async (file) => {
+    icons.set(file.slice(0, -4), (await readFile(join(dir, file), 'utf8')).trim());
+  });
+  return icons;
+};
+
 export const writeTheme = async (extensionRoot: string, config: Config): Promise<WriteResult> => {
   const distDir = join(extensionRoot, 'dist');
   await mkdir(distDir, { recursive: true });
@@ -30,6 +49,7 @@ export const writeTheme = async (extensionRoot: string, config: Config): Promise
   const options = svgOptions(config);
   let iconBase = iconPathPrefix;
   let keepDir: string | undefined;
+  let customIcons: Set<string> | undefined;
 
   if (!isDefaultSvgOptions(options)) {
     keepDir = `${CUSTOM_PREFIX}${hash(JSON.stringify(options))}`;
@@ -40,15 +60,17 @@ export const writeTheme = async (extensionRoot: string, config: Config): Promise
       const tmp = `${target}.tmp-${process.pid}`;
       await rm(tmp, { recursive: true, force: true });
       await mkdir(tmp, { recursive: true });
-      for (const [name, svg] of buildIcons(options)) {
-        await writeFile(join(tmp, `${name}.svg`), svg + '\n', 'utf8');
-      }
+      // Only icons that differ from the shipped ones are written; the rest stay in icons/
+      const shipped = await readIcons(join(extensionRoot, 'icons'));
+      const changed = [...customizeIcons(shipped, options)].filter(([name, svg]) => shipped.get(name) !== svg);
+      await eachLimited(changed, 64, ([name, svg]) => writeFile(join(tmp, `${name}.svg`), svg + '\n', 'utf8'));
       await rename(tmp, target);
     }
+    customIcons = new Set((await readdir(target)).map((f) => f.replace(/\.svg$/, '')));
   }
 
-  const manifest = generateManifest({ config, iconBase });
-  const json = JSON.stringify(manifest, null, 2) + '\n';
+  const manifest = generateManifest({ config, iconBase, customIcons });
+  const json = JSON.stringify(manifest) + '\n';
   const manifestPath = join(distDir, manifestFileName);
   const current = existsSync(manifestPath) ? await readFile(manifestPath, 'utf8') : '';
   const manifestChanged = current !== json;

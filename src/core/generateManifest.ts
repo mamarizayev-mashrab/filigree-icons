@@ -6,35 +6,27 @@ import {
   folderCloneIconName,
   getDefaultConfig,
 } from './config';
+import { hasLightVariant } from '../vector/color';
 import {
   defaultFileIcon,
   defaultFolderIcon,
   iconPathPrefix,
+  lightSuffix,
   openSuffix,
   rootFolderIcon,
 } from './constants';
-import { fileIcons } from './icons/fileIcons';
-import { folderIcons } from './icons/folderIcons';
-import { languageIcons } from './icons/languageIcons';
-import type { FileIcon, FolderIcon, IconPack, LanguageIcon, Manifest } from './models';
+import { defaultIconSet, type IconSet } from './icons';
+import type { FileIcon, FolderIcon, IconPack, Manifest, ManifestMaps } from './models';
 import { expandPatterns } from './patterns';
 
-export type IconSet = {
-  files: FileIcon[];
-  folders: FolderIcon[];
-  languages: LanguageIcon[];
-};
-
-export const defaultIconSet: IconSet = {
-  files: fileIcons,
-  folders: folderIcons,
-  languages: languageIcons,
-};
+export { defaultIconSet, type IconSet };
 
 export type ManifestOptions = {
   config?: Config;
   /** Path of the icons folder relative to the manifest, ending with `/`. */
   iconBase?: string;
+  /** If set, only these icons are taken from `iconBase`; all others from the shipped `icons/`. */
+  customIcons?: ReadonlySet<string>;
   icons?: IconSet;
 };
 
@@ -45,7 +37,7 @@ export const expandFolderName = (name: string): string[] => {
 };
 
 /** All file names an icon claims (explicit + expanded from patterns). */
-export const fileNamesOf = (icon: FileIcon): string[] => [
+export const fileNamesOf = (icon: Pick<FileIcon, 'fileNames' | 'patterns'>): string[] => [
   ...(icon.fileNames ?? []),
   ...expandPatterns(icon.patterns),
 ];
@@ -90,6 +82,7 @@ export const folderCloneBase = (clone: Pick<FolderClone, 'base'>, icons: IconSet
 export const generateManifest = ({
   config = getDefaultConfig(),
   iconBase = iconPathPrefix,
+  customIcons,
   icons = defaultIconSet,
 }: ManifestOptions = {}): Manifest => {
   const packs = config.activeIconPacks;
@@ -105,11 +98,12 @@ export const generateManifest = ({
   };
 
   const define = (name: string) => {
-    manifest.iconDefinitions[name] = { iconPath: `${iconBase}${name}.svg` };
+    const base = !customIcons || customIcons.has(name) ? iconBase : iconPathPrefix;
+    manifest.iconDefinitions[name] = { iconPath: `${base}${name}.svg` };
   };
 
   // --- Files ---
-  const mapFile = (icon: FileIcon) => {
+  const mapFile = (icon: Pick<FileIcon, 'name' | 'fileExtensions' | 'fileNames' | 'patterns'>) => {
     define(icon.name);
     for (const ext of icon.fileExtensions ?? []) manifest.fileExtensions[ext.toLowerCase()] = icon.name;
     for (const fileName of fileNamesOf(icon)) manifest.fileNames[fileName.toLowerCase()] = icon.name;
@@ -121,9 +115,8 @@ export const generateManifest = ({
     mapFile(icon);
     usableFiles.add(icon.name);
   }
-  for (const icon of icons.languages) {
-    if (!usableFiles.has(icon.name)) continue;
-    for (const id of icon.ids) manifest.languageIds[id] = icon.name;
+  for (const [id, name] of Object.entries(icons.languageIds)) {
+    if (usableFiles.has(name)) manifest.languageIds[id] = name;
   }
 
   // User clones override packs too
@@ -155,7 +148,14 @@ export const generateManifest = ({
   }
 
   // --- Folders ---
-  if (config.folders.theme === 'none') return manifest;
+  if (config.folders.theme !== 'none') mapFolders(manifest, config, icons, define);
+
+  addLightVariants(manifest, iconColors(config, icons), define);
+  return manifest;
+};
+
+const mapFolders = (manifest: Manifest, config: Config, icons: IconSet, define: (name: string) => void) => {
+  const packs = config.activeIconPacks;
 
   const defineFolder = (name: string) => {
     if (manifest.iconDefinitions[name]) return;
@@ -173,7 +173,7 @@ export const generateManifest = ({
     manifest.folderNames[folderName] = iconName;
     manifest.folderNamesExpanded[folderName] = iconName + openSuffix;
   };
-  const mapFolderIcon = (icon: FolderIcon) => {
+  const mapFolderIcon = (icon: Pick<FolderIcon, 'name' | 'folderNames'>) => {
     defineFolder(icon.name);
     for (const folderName of icon.folderNames.flatMap(expandFolderName)) mapFolder(folderName, icon.name);
   };
@@ -197,8 +197,52 @@ export const generateManifest = ({
     defineFolder(name);
     mapFolder(folderName.toLowerCase(), name);
   }
+};
 
-  return manifest;
+/** Main color of every icon that can appear in the manifest (as configured, before contrast fixes). */
+const iconColors = (config: Config, icons: IconSet): Map<string, string> => {
+  const colors = new Map<string, string>();
+  for (const icon of icons.files) colors.set(icon.name, icon.color);
+  for (const icon of icons.folders) colors.set(icon.name, icon.color);
+  colors.set(defaultFileIcon, config.files.color);
+  colors.set(defaultFolderIcon, config.folders.color);
+  colors.set(rootFolderIcon, config.rootFolders.color);
+  for (const c of config.files.customClones) colors.set(fileCloneIconName(c.name), c.color);
+  for (const c of config.folders.customClones) colors.set(folderCloneIconName(c.name), c.color);
+  return colors;
+};
+
+/**
+ * Light themes: icons whose color had to change for contrast get a `_light` variant,
+ * listed in the manifest's `light` section (VS Code uses it instead on light themes).
+ */
+const addLightVariants = (
+  manifest: Manifest,
+  colors: Map<string, string>,
+  define: (name: string) => void,
+) => {
+  const variant = (name: string): string | undefined => {
+    const color = colors.get(name.endsWith(openSuffix) ? name.slice(0, -openSuffix.length) : name);
+    if (!color || !hasLightVariant(color)) return undefined;
+    define(name + lightSuffix);
+    return name + lightSuffix;
+  };
+  const light: ManifestMaps = {};
+  const single = ['file', 'folder', 'folderExpanded', 'rootFolder', 'rootFolderExpanded'] as const;
+  for (const key of single) {
+    const name = manifest[key];
+    const v = name ? variant(name) : undefined;
+    if (v) light[key] = v;
+  }
+  const maps = ['fileExtensions', 'fileNames', 'languageIds', 'folderNames', 'folderNamesExpanded'] as const;
+  for (const key of maps) {
+    const entries = Object.entries(manifest[key]).flatMap(([k, name]) => {
+      const v = variant(name);
+      return v ? [[k, v] as const] : [];
+    });
+    if (entries.length) light[key] = Object.fromEntries(entries);
+  }
+  if (Object.keys(light).length) manifest.light = light;
 };
 
 /** Problems in the settings (unknown icon names), for warning the user. */

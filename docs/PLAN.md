@@ -48,7 +48,7 @@ Extinsion/
 
 ### Phase 1: MVP (static theme) ✅ 2026-12-15
 
-> Style: pixel art. Icons are drawn as ASCII grids in `src/design/` and turned into SVG with `npm run draw`. `_light` variants were not needed for now: the preview looks good on both backgrounds.
+> Style (changed in 0.3.0): clean, flat vector icons on a 16×16 canvas, rendered by `src/vector/` from Simple Icons logos, Material Symbols and lettered tiles. `_light` variants are generated automatically where a color fails the contrast check. The original pixel-art style (0.0.1–0.2.0) was dropped at the user's request.
 
 - [x] Project skeleton: package.json, tsconfig, esbuild, launch.json, .vscodeignore
 - [x] Icon definition model + `generateManifest` + `generateJson` script
@@ -79,7 +79,7 @@ Extinsion/
 
 ### Phase 3: advanced features ✅ 2026-12-15
 
-> Note: Decided on 2026-12-15: the extension is English-only. PNGs are generated without a browser, directly from the pixel grid. CI also runs the E2E test (xvfb).
+> Note: Decided on 2026-12-15: the extension is English-only. PNGs are rasterized from the SVGs with resvg. CI also runs the E2E test (xvfb).
 
 - [x] Icon packs (react, angular, vue, nest...)
 - [x] Clones: at build time and via the user's `customClones` setting

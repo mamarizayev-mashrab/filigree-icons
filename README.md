@@ -2,7 +2,13 @@
 
 [![CI](https://github.com/mamarizayev-mashrab/piksel-icon-theme/actions/workflows/ci.yml/badge.svg)](https://github.com/mamarizayev-mashrab/piksel-icon-theme/actions/workflows/ci.yml)
 
-Pixel-perfect file and folder icons for Visual Studio Code. Every icon is drawn on a 16×16 pixel grid, so it stays sharp at the size VS Code actually renders it.
+Clean, flat file and folder icons for Visual Studio Code, built for the size VS Code actually draws them: 16×16 pixels.
+
+- **Every language GitHub knows.** Icons for all 780+ languages in [GitHub Linguist](https://github.com/github-linguist/linguist): 2,100+ file extensions and 1,700+ file names. Popular languages get their logo, the rest a crisp lettered tile in the language's color.
+- **Tools and configs.** 260+ icons for package managers, linters, bundlers, test runners, CI, containers, cloud and more, including every config file variant (`.eslintrc.json`, `eslint.config.mjs`, `.config/eslintrc`, ...).
+- **Folders.** 230+ folder icons covering 1,900+ names from JavaScript, Python, Java, Go, Rust, .NET, PHP, Ruby, mobile, game, data and DevOps projects (`src`, `__tests__`, `.github`, `node_modules`, `venv`, `migrations`, ...).
+- **Readable on every theme.** Each icon color is checked against dark and light backgrounds. Logos that would disappear (black on dark, white or pale yellow on light) get an adjusted variant automatically.
+- **Made for 16 px.** Shapes sit on whole pixels, folder symbols are cut out of the folder with a transparent gap, and lettered tiles use whole-pixel cap heights.
 
 ![Preview](https://raw.githubusercontent.com/mamarizayev-mashrab/piksel-icon-theme/main/images/preview.png)
 
@@ -37,7 +43,7 @@ Pixel-perfect file and folder icons for Visual Studio Code. Every icon is drawn 
   // key: file name or "*.extension" — value: icon name
   "piksel-icon-theme.files.associations": {
     "*.mdx": "markdown",
-    "Makefile": "settings"
+    "Makefile": "toml"
   },
   // key: folder name — value: folder icon name without the "folder-" prefix
   "piksel-icon-theme.folders.associations": {
@@ -46,7 +52,7 @@ Pixel-perfect file and folder icons for Visual Studio Code. Every icon is drawn 
   },
   // key: language ID — value: icon name
   "piksel-icon-theme.languages.associations": {
-    "jsonc": "settings"
+    "jsonc": "json"
   }
 }
 ```
@@ -102,11 +108,12 @@ npm run preview    # preview.html — all icons on dark and light backgrounds
 
 Press `F5` in VS Code to try the theme in an Extension Development Host. Releases: see [docs/PUBLISHING.md](https://github.com/mamarizayev-mashrab/piksel-icon-theme/blob/main/docs/PUBLISHING.md).
 
-- Icons are designed as ASCII pixel art in `src/design/` and rendered to SVG by `npm run draw`.
-- File, folder and language associations live in `src/core/icons/`. Config files use name patterns (`src/core/patterns.ts`): one entry like `{ eslint: 'cosmiconfig' }` covers `.eslintrc`, `.eslintrc.json`, `eslint.config.js` and more.
-- `images/*.png` are rendered straight from the pixel grids by `npm run images` (no browser needed).
-- When colors, opacity or saturation change, the extension re-renders all icons into `dist/custom-<hash>/` and rewrites the manifest; VS Code reloads it automatically.
+- The catalogs live in `src/core/icons/`: `files.ts` (tools and file types), `folders.ts`, and `languageOverrides.ts` (logos, colors, VS Code language IDs and tie-breaks for the Linguist languages). `npm run languages` regenerates `languages.generated.json` from Linguist.
+- An icon is a glyph and a color: `si:<slug>` (a [Simple Icons](https://simpleicons.org) logo), `ms:<name>` (a [Material Symbol](https://fonts.google.com/icons)) or `tx:<text>` (a lettered tile). `src/vector/` renders them on the 16×16 canvas.
+- Config files use name patterns (`src/core/patterns.ts`): one entry like `{ eslint: 'cosmiconfig' }` covers `.eslintrc`, `.eslintrc.json`, `eslint.config.js` and more.
+- `images/*.png` are rasterized from the SVGs with resvg by `npm run images`.
+- When colors, opacity or saturation change, the extension writes only the affected icons into `dist/custom-<hash>/` and rewrites the manifest; VS Code reloads it automatically.
 
 ## License
 
-MIT — see the `LICENSE` file.
+MIT — see the `LICENSE` file. Logos, symbols and language data come from open sources; see `THIRD_PARTY_NOTICES.md`.

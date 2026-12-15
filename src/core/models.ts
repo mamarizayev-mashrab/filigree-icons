@@ -4,10 +4,22 @@ import type { FileNamePattern } from './patterns';
 export const iconPacks = ['angular', 'nest', 'react', 'vue'] as const;
 export type IconPack = (typeof iconPacks)[number];
 
+/**
+ * What an icon draws:
+ * - `si:<slug>`: a brand logo from Simple Icons (`node_modules/simple-icons/icons/<slug>.svg`)
+ * - `ms:<name>`: a Material Symbol, rounded and filled
+ *   (`node_modules/@material-symbols/svg-400/rounded/<name>-fill.svg`)
+ * - `tx:<text>`: a monogram tile with 1-3 characters, e.g. `tx:Zig`
+ */
+export type GlyphRef = `si:${string}` | `ms:${string}` | `tx:${string}`;
+
 /** A file icon and the extensions and file names it applies to. */
 export type FileIcon = {
-  /** Icon name = `icons/<name>.svg` */
+  /** Icon name = `icons/<name>.svg`; lowercase kebab-case */
   name: string;
+  glyph: GlyphRef;
+  /** Main color as `#rrggbb` (as on a dark theme; light-theme variants are derived automatically) */
+  color: string;
   /** Extensions without the leading dot, e.g. `['ts', 'd.ts']` */
   fileExtensions?: string[];
   /** Full file names, e.g. `['package.json']` */
@@ -20,16 +32,28 @@ export type FileIcon = {
 
 /** A folder icon. Names are expanded automatically to `.x`, `_x`, `-x`, `__x__` variants. */
 export type FolderIcon = {
-  /** Icon name = `icons/<name>.svg` and `icons/<name>-open.svg` */
+  /** Icon name = `icons/<name>.svg` and `icons/<name>-open.svg`; starts with `folder-` */
   name: string;
+  /** Folder body color as `#rrggbb` */
+  color: string;
+  /** Symbol drawn on the folder (`ms:` or `si:`); omitted = plain folder */
+  symbol?: GlyphRef;
   folderNames: string[];
   enabledFor?: IconPack[];
 };
 
-/** An icon for VS Code language IDs (e.g. `typescript`). */
-export type LanguageIcon = {
-  name: string;
-  ids: string[];
+/** The associations VS Code lets a theme override for light themes. */
+export type ManifestMaps = {
+  file?: string;
+  folder?: string;
+  folderExpanded?: string;
+  rootFolder?: string;
+  rootFolderExpanded?: string;
+  folderNames?: Record<string, string>;
+  folderNamesExpanded?: Record<string, string>;
+  fileExtensions?: Record<string, string>;
+  fileNames?: Record<string, string>;
+  languageIds?: Record<string, string>;
 };
 
 /** VS Code file icon theme manifest (the parts we use). */
@@ -47,4 +71,6 @@ export type Manifest = {
   fileNames: Record<string, string>;
   languageIds: Record<string, string>;
   hidesExplorerArrows: boolean;
+  /** Overrides for light themes (icons whose colors were adjusted for contrast). */
+  light?: ManifestMaps;
 };

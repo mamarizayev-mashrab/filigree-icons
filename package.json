@@ -1,8 +1,8 @@
 {
   "name": "piksel-icon-theme",
   "displayName": "Piksel Icon Theme",
-  "description": "Pixel-perfect file and folder icons for Visual Studio Code",
-  "version": "0.2.0",
+  "description": "Clean, flat file and folder icons for every language GitHub knows, readable on dark and light themes",
+  "version": "0.3.0",
   "publisher": "mamarizayev-mashrab",
   "license": "MIT",
   "repository": {
@@ -25,9 +25,11 @@
   "keywords": [
     "icons",
     "icon-theme",
-    "pixel",
     "file-icons",
     "folder-icons",
+    "material",
+    "vscode-icons",
+    "languages",
     "react",
     "angular",
     "vue",
@@ -317,15 +319,22 @@
     "preview": "tsx src/scripts/preview.ts",
     "package": "vsce package",
     "vscode:prepublish": "npm run build",
-    "images": "tsx src/scripts/images.ts"
+    "images": "tsx src/scripts/images.ts",
+    "languages": "tsx src/scripts/syncLanguages.ts"
   },
   "devDependencies": {
+    "@fontsource/inter-tight": "^5.3.1",
+    "@material-symbols/svg-400": "^0.51.0",
+    "@resvg/resvg-js": "^2.6.2",
     "@types/node": "^24.0.0",
     "@types/vscode": "~1.80.0",
     "@vscode/test-electron": "^3.1.0",
     "@vscode/vsce": "^4.1.1",
     "esbuild": "^0.28.2",
+    "linguist-languages": "^9.6.0",
+    "opentype.js": "^2.0.2",
     "ovsx": "^1.5.0",
+    "simple-icons": "^16.41.0",
     "tsx": "^4.23.16",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"

@@ -1,15 +1,17 @@
 import { readdirSync, readFileSync } from 'node:fs';
-import { inflateSync } from 'node:zlib';
 import { describe, expect, it } from 'vitest';
 import { normalizeConfig, svgOptions } from '../src/core/config';
 import { findConfigProblems, generateManifest } from '../src/core/generateManifest';
 import { expandPattern } from '../src/core/patterns';
-import { buildIcons, resolveDesigns } from '../src/design/buildIcons';
-import { cloneFileDesign } from '../src/design/clone';
-import { fileDesigns } from '../src/design/fileDesigns';
-import { layersToPixels } from '../src/design/raster';
-import { fileLayers } from '../src/design/render';
-import { Canvas } from '../src/scripts/png';
+import { customizeIcons } from '../src/runtime/customize';
+import { buildIcons } from '../src/vector/buildIcons';
+import { readIconMeta } from '../src/vector/render';
+
+const shipped = new Map(
+  readdirSync('icons')
+    .filter((f) => f.endsWith('.svg'))
+    .map((f) => [f.slice(0, -4), readFileSync(`icons/${f}`, 'utf8').trim()]),
+);
 
 
 describe('file name patterns', () => {
@@ -101,39 +103,51 @@ describe('clones', () => {
   });
 
   it('clone SVGs are drawn in the new color', () => {
-    const icons = buildIcons(svgOptions(config));
+    const icons = customizeIcons(shipped, svgOptions(config));
     expect(icons.get('clone-report')).toContain('#43a047');
     expect(icons.get('folder-clone-infra')).toContain('#ff7043');
     expect(icons.get('folder-clone-infra-open')).toBeDefined();
     expect(icons.has('clone-ghost')).toBe(false);
   });
 
-  it('cloneFileDesign keeps the shape', () => {
-    const c = cloneFileDesign(fileDesigns.typescript, '#000001');
-    expect(c).toMatchObject({ kind: 'label', text: 'TS', color: '#000001' });
+  it('a clone keeps the shape of its base', () => {
+    const icons = customizeIcons(shipped, svgOptions(config));
+    const strip = (svg: string) => svg.replace(/#[0-9a-f]{6}/g, '');
+    expect(strip(icons.get('clone-report')!)).toBe(strip(shipped.get('pdf')!));
+    expect(readIconMeta(icons.get('clone-report')!)?.color).toBe('#43a047');
   });
 });
 
-describe('PNG and rasterization', () => {
-  it('rasterization matches the SVG: TS label has background and text colors', () => {
-    const px = layersToPixels(fileLayers(fileDesigns.typescript));
-    expect(px).toHaveLength(16);
-    expect(px[0][0]).toBeNull(); // rounded corner
-    expect(new Set(px.flat().filter(Boolean)).size).toBe(2);
+describe('runtime customization', () => {
+  const defaults = svgOptions(normalizeConfig({}));
+
+  it('default settings change nothing', () => {
+    const icons = customizeIcons(shipped, defaults);
+    expect([...icons].filter(([n, svg]) => shipped.get(n) !== svg)).toEqual([]);
   });
 
-  it('PNG is well-formed and pixels can be read back', () => {
-    const c = new Canvas(3, 2);
-    c.fillRect(1, 0, 1, 1, '#ff0000');
-    const png = c.toPng();
-    expect(png.subarray(1, 4).toString()).toBe('PNG');
-    expect(png.readUInt32BE(16)).toBe(3); // width
-    expect(png.readUInt32BE(20)).toBe(2); // height
-    const idatLen = png.readUInt32BE(33);
-    const raw = inflateSync(png.subarray(41, 41 + idatLen));
-    expect([...raw.subarray(0, 1 + 3 * 4)]).toEqual([0, 0, 0, 0, 0, 255, 0, 0, 255, 0, 0, 0, 0]);
+  it('the default file and folder colors are swapped, other icons untouched', () => {
+    const icons = customizeIcons(shipped, { ...defaults, fileColor: '#ef5350', folderColor: '#ab47bc' });
+    expect(readIconMeta(icons.get('file')!)?.color).toBe('#ef5350');
+    expect(readIconMeta(icons.get('folder-open')!)?.color).toBe('#ab47bc');
+    expect(icons.get('typescript')).toBe(shipped.get('typescript'));
   });
 
+  it('a very dark custom color gets a lifted dark-theme icon and a light-theme variant', () => {
+    const icons = customizeIcons(shipped, { ...defaults, folderColor: '#101010' });
+    expect(readIconMeta(icons.get('folder')!)?.color).not.toBe('#101010');
+    expect(readIconMeta(icons.get('folder_light')!)?.color).toBe('#101010');
+  });
+
+  it('saturation and opacity apply to every icon', () => {
+    const icons = customizeIcons(shipped, { ...defaults, saturation: 0, opacity: 0.5 });
+    const svg = icons.get('typescript')!;
+    expect(svg).toMatch(/^<svg opacity="0.5" /);
+    for (const [, c] of svg.matchAll(/fill="#([0-9a-f]{6})"/g)) expect(c.slice(0, 2)).toBe(c.slice(2, 4));
+  });
+});
+
+describe('images', () => {
   it('PNGs in images/ exist and icon.png is 128×128', () => {
     const icon = readFileSync('images/icon.png');
     expect(icon.readUInt32BE(16)).toBe(128);
@@ -143,29 +157,19 @@ describe('PNG and rasterization', () => {
 });
 
 describe('SVG files', () => {
-  const files = readdirSync('icons').filter((f) => f.endsWith('.svg'));
   const expected = buildIcons();
 
   it('icons/ matches the code (npm run draw is up to date)', () => {
-    expect(files.map((f) => f.replace('.svg', '')).sort()).toEqual([...expected.keys()].sort());
-    const stale = files.filter((f) => readFileSync(`icons/${f}`, 'utf8') !== `${expected.get(f.replace('.svg', ''))}\n`);
-    expect(stale).toEqual([]);
+    expect([...shipped.keys()].sort()).toEqual([...expected.keys()].sort());
+    const stale = [...shipped].filter(([n, svg]) => svg !== expected.get(n));
+    expect(stale.map(([n]) => n)).toEqual([]);
   });
 
-  it('every SVG is 16×16, compact and made of path elements only', () => {
-    for (const f of files) {
-      const svg = readFileSync(`icons/${f}`, 'utf8');
-      expect(svg, f).toMatch(/^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" viewBox="0 0 16 16"/);
-      expect(svg.length, f).toBeLessThan(4096);
-      const tags = [...svg.matchAll(/<(\w+)/g)].map((m) => m[1]);
-      expect(new Set(tags), f).toEqual(new Set(['svg', 'path']));
+  it('every SVG is a compact 16×16 icon', () => {
+    for (const [name, svg] of shipped) {
+      expect(svg, name).toMatch(/^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" viewBox="0 0 16 16"/);
+      expect(svg.length, name).toBeLessThan(24 * 1024);
+      expect(svg, name).not.toMatch(/<(script|image|foreignObject|style|text)\b/);
     }
-  });
-});
-
-describe('resolveDesigns', () => {
-  it('file and folder design count matches the preview', () => {
-    const { files, folders } = resolveDesigns();
-    expect(Object.keys(files).length + Object.keys(folders).length).toBeGreaterThan(100);
   });
 });

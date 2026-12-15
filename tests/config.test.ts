@@ -2,8 +2,8 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { configKeys, getDefaultConfig, hash, isDefaultSvgOptions, normalizeConfig, svgOptions } from '../src/core/config';
 import { findConfigProblems, generateManifest } from '../src/core/generateManifest';
-import { saturate } from '../src/design/color';
-import { applySvgEffects, buildIcons } from '../src/design/buildIcons';
+import { saturate } from '../src/vector/color';
+import { applySvgEffects } from '../src/runtime/customize';
 
 const pkg = JSON.parse(readFileSync('package.json', 'utf8'));
 
@@ -97,10 +97,10 @@ describe('generateManifest + settings', () => {
 
   it('file associations: *.ext and file name, override defaults', () => {
     const m = withConfig({
-      'files.associations': { '*.mdx': 'markdown', 'Makefile': 'settings', '*.ts': 'javascript' },
+      'files.associations': { '*.mdx': 'markdown', 'Makefile': 'npm', '*.ts': 'javascript' },
     });
     expect(m.fileExtensions['mdx']).toBe('markdown');
-    expect(m.fileNames['makefile']).toBe('settings');
+    expect(m.fileNames['makefile']).toBe('npm');
     expect(m.fileExtensions['ts']).toBe('javascript');
   });
 
@@ -117,17 +117,17 @@ describe('generateManifest + settings', () => {
   });
 
   it('language associations', () => {
-    expect(withConfig({ 'languages.associations': { jsonc: 'settings' } }).languageIds['jsonc']).toBe('settings');
+    expect(withConfig({ 'languages.associations': { jsonc: 'npm' } }).languageIds['jsonc']).toBe('npm');
   });
 
   it('unknown icon names are ignored and reported', () => {
     const raw = {
       'files.associations': { '*.foo': 'no-such-icon' },
-      'folders.associations': { stuff: 'nope' },
+      'folders.associations': { qwzx: 'nope' },
     };
     const m = withConfig(raw);
     expect(m.fileExtensions['foo']).toBeUndefined();
-    expect(m.folderNames['stuff']).toBeUndefined();
+    expect(m.folderNames['qwzx']).toBeUndefined();
     expect(findConfigProblems(normalizeConfig(raw))).toHaveLength(2);
   });
 
@@ -150,11 +150,8 @@ describe('color effects', () => {
     expect(out).toMatch(/^<svg opacity="0.5" /);
   });
 
-  it('buildIcons swaps the default file color', () => {
-    const d = svgOptions(getDefaultConfig());
-    expect(isDefaultSvgOptions(d)).toBe(true);
-    const icons = buildIcons({ ...d, fileColor: '#ef5350' });
-    expect(icons.get('file')).toContain('#ef5350');
-    expect(icons.get('typescript')).not.toContain('#ef5350');
+  it('default look settings are recognized', () => {
+    expect(isDefaultSvgOptions(svgOptions(getDefaultConfig()))).toBe(true);
+    expect(isDefaultSvgOptions({ ...svgOptions(getDefaultConfig()), fileColor: '#ef5350' })).toBe(false);
   });
 });

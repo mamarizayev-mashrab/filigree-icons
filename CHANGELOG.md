@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0
+
+- New look: clean, flat vector icons designed for 16 px, replacing the pixel-art style.
+- Every GitHub Linguist language: 780+ language icons, 2,100+ extensions, 1,700+ file names, 320+ VS Code language IDs.
+- 260+ tool and file type icons, 230+ folder icons for 1,900+ folder names.
+- Automatic light-theme variants for icons whose colors would not read on light backgrounds.
+- Changing colors writes only the affected icons, in parallel: settings apply in about a second.
+
 ## 0.2.0
 
 - Icon packs for Angular, NestJS, React and Vue (`activeIconPacks`, command "Choose Icon Packs").

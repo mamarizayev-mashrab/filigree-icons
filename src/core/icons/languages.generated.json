@@ -1,0 +1,7862 @@
+{
+ "icons": [
+  {
+   "name": "1c-enterprise",
+   "glyph": "tx:1E",
+   "color": "#814ccc",
+   "fileExtensions": [
+    "bsl",
+    "os"
+   ]
+  },
+  {
+   "name": "2-dimensional-array",
+   "glyph": "tx:2DA",
+   "color": "#38761d",
+   "fileExtensions": [
+    "2da"
+   ]
+  },
+  {
+   "name": "4d",
+   "glyph": "si:4d",
+   "color": "#3d7fcf",
+   "fileExtensions": [
+    "4dm"
+   ]
+  },
+  {
+   "name": "abap",
+   "glyph": "si:sap",
+   "color": "#0faaff",
+   "fileExtensions": [
+    "abap"
+   ]
+  },
+  {
+   "name": "abap-cds",
+   "glyph": "si:sap",
+   "color": "#0faaff",
+   "fileExtensions": [
+    "asddls"
+   ]
+  },
+  {
+   "name": "abnf",
+   "glyph": "tx:Ab",
+   "color": "#8a9ba8",
+   "fileExtensions": [
+    "abnf"
+   ]
+  },
+  {
+   "name": "actionscript",
+   "glyph": "tx:Ac",
+   "color": "#882b0f",
+   "fileExtensions": [
+    "as"
+   ]
+  },
+  {
+   "name": "ada",
+   "glyph": "si:ada",
+   "color": "#02a0e0",
+   "fileExtensions": [
+    "ada",
+    "adb",
+    "ads"
+   ]
+  },
+  {
+   "name": "adobe-font-metrics",
+   "glyph": "ms:font_download",
+   "color": "#fa0f00",
+   "fileExtensions": [
+    "afm"
+   ]
+  },
+  {
+   "name": "agda",
+   "glyph": "tx:Ag",
+   "color": "#315665",
+   "fileExtensions": [
+    "agda"
+   ]
+  },
+  {
+   "name": "ags-script",
+   "glyph": "tx:AS",
+   "color": "#b9d9ff",
+   "fileExtensions": [
+    "ash"
+   ]
+  },
+  {
+   "name": "aidl",
+   "glyph": "tx:Ai",
+   "color": "#34eb6b",
+   "fileExtensions": [
+    "aidl"
+   ]
+  },
+  {
+   "name": "aiken",
+   "glyph": "si:cardano",
+   "color": "#3d6fd6",
+   "fileExtensions": [
+    "ak"
+   ]
+  },
+  {
+   "name": "aleo",
+   "glyph": "tx:Al",
+   "color": "#154bf9",
+   "fileExtensions": [
+    "aleo"
+   ]
+  },
+  {
+   "name": "algol",
+   "glyph": "tx:Al",
+   "color": "#d1e0db",
+   "fileExtensions": [
+    "alg"
+   ]
+  },
+  {
+   "name": "alloy",
+   "glyph": "tx:Al",
+   "color": "#64c800",
+   "fileExtensions": [
+    "als"
+   ]
+  },
+  {
+   "name": "alpine-abuild",
+   "glyph": "si:alpinelinux",
+   "color": "#0d597f",
+   "fileNames": [
+    "APKBUILD"
+   ]
+  },
+  {
+   "name": "altium-designer",
+   "glyph": "tx:AD",
+   "color": "#a89663",
+   "fileExtensions": [
+    "outjob",
+    "pcbdoc",
+    "prjpcb",
+    "schdoc"
+   ]
+  },
+  {
+   "name": "ampl",
+   "glyph": "tx:Am",
+   "color": "#e6efbb",
+   "fileExtensions": [
+    "ampl",
+    "mod"
+   ]
+  },
+  {
+   "name": "angelscript",
+   "glyph": "tx:An",
+   "color": "#c7d7dc",
+   "fileExtensions": [
+    "angelscript"
+   ]
+  },
+  {
+   "name": "answer-set-programming",
+   "glyph": "tx:ASP",
+   "color": "#a9cc29",
+   "fileExtensions": [
+    "lp"
+   ]
+  },
+  {
+   "name": "ant-build-system",
+   "glyph": "si:apacheant",
+   "color": "#e04e39",
+   "fileNames": [
+    "ant.xml",
+    "build.xml"
+   ]
+  },
+  {
+   "name": "antlers",
+   "glyph": "tx:An",
+   "color": "#ff269e",
+   "fileExtensions": [
+    "antlers.html",
+    "antlers.php",
+    "antlers.xml"
+   ]
+  },
+  {
+   "name": "antlr",
+   "glyph": "tx:An",
+   "color": "#9dc3ff",
+   "fileExtensions": [
+    "g4"
+   ]
+  },
+  {
+   "name": "apacheconf",
+   "glyph": "si:apache",
+   "color": "#d22128",
+   "fileExtensions": [
+    "apacheconf",
+    "vhost"
+   ],
+   "fileNames": [
+    ".htaccess",
+    "apache2.conf",
+    "httpd.conf"
+   ]
+  },
+  {
+   "name": "apex",
+   "glyph": "tx:Ap",
+   "color": "#1797c0",
+   "fileExtensions": [
+    "apex",
+    "cls",
+    "trigger"
+   ]
+  },
+  {
+   "name": "api-blueprint",
+   "glyph": "tx:AB",
+   "color": "#2acca8",
+   "fileExtensions": [
+    "apib"
+   ]
+  },
+  {
+   "name": "apl",
+   "glyph": "tx:APL",
+   "color": "#5a8164",
+   "fileExtensions": [
+    "apl",
+    "dyalog"
+   ]
+  },
+  {
+   "name": "apollo-guidance-computer",
+   "glyph": "tx:AGC",
+   "color": "#0b3d91",
+   "fileExtensions": [
+    "agc"
+   ]
+  },
+  {
+   "name": "applescript",
+   "glyph": "si:apple",
+   "color": "#a8b0bb",
+   "fileExtensions": [
+    "applescript",
+    "scpt"
+   ]
+  },
+  {
+   "name": "arc",
+   "glyph": "tx:Arc",
+   "color": "#aa2afe",
+   "fileExtensions": [
+    "arc"
+   ]
+  },
+  {
+   "name": "arkts",
+   "glyph": "tx:Ar",
+   "color": "#0080ff",
+   "fileExtensions": [
+    "ets"
+   ]
+  },
+  {
+   "name": "arm-assembly",
+   "glyph": "si:arm",
+   "color": "#0091bd"
+  },
+  {
+   "name": "artistic-style-configuration",
+   "glyph": "tx:ASC",
+   "color": "#8ea8ff",
+   "fileNames": [
+    ".astylerc"
+   ]
+  },
+  {
+   "name": "asciidoc",
+   "glyph": "si:asciidoctor",
+   "color": "#e40046",
+   "fileExtensions": [
+    "adoc",
+    "asc",
+    "asciidoc"
+   ]
+  },
+  {
+   "name": "asl",
+   "glyph": "tx:ASL",
+   "color": "#7a9cc6",
+   "fileExtensions": [
+    "asl",
+    "dsl"
+   ]
+  },
+  {
+   "name": "asn-1",
+   "glyph": "tx:A1",
+   "color": "#aec6cf",
+   "fileExtensions": [
+    "asn",
+    "asn1"
+   ]
+  },
+  {
+   "name": "asp-net",
+   "glyph": "si:dotnet",
+   "color": "#8661c5",
+   "fileExtensions": [
+    "asax",
+    "ascx",
+    "ashx",
+    "asmx",
+    "aspx",
+    "axd"
+   ]
+  },
+  {
+   "name": "aspectj",
+   "glyph": "tx:As",
+   "color": "#a957b0",
+   "fileExtensions": [
+    "aj"
+   ]
+  },
+  {
+   "name": "assembly",
+   "glyph": "ms:memory",
+   "color": "#a07c4a",
+   "fileExtensions": [
+    "a51",
+    "asm",
+    "inc",
+    "nas",
+    "nasm",
+    "s"
+   ]
+  },
+  {
+   "name": "astro",
+   "glyph": "si:astro",
+   "color": "#bc52ee",
+   "fileExtensions": [
+    "astro"
+   ]
+  },
+  {
+   "name": "asymptote",
+   "glyph": "tx:As",
+   "color": "#ff0000",
+   "fileExtensions": [
+    "asy"
+   ]
+  },
+  {
+   "name": "ats",
+   "glyph": "tx:ATS",
+   "color": "#1ac620",
+   "fileExtensions": [
+    "dats",
+    "hats",
+    "sats"
+   ]
+  },
+  {
+   "name": "augeas",
+   "glyph": "tx:Au",
+   "color": "#9cc134",
+   "fileExtensions": [
+    "aug"
+   ]
+  },
+  {
+   "name": "autohotkey",
+   "glyph": "si:autohotkey",
+   "color": "#6594b9",
+   "fileExtensions": [
+    "ah1",
+    "ah2",
+    "ahk",
+    "ahkl"
+   ]
+  },
+  {
+   "name": "autoit",
+   "glyph": "si:autoit",
+   "color": "#5d83ac",
+   "fileExtensions": [
+    "au3"
+   ]
+  },
+  {
+   "name": "avisynth",
+   "glyph": "tx:Av",
+   "color": "#6c5d95",
+   "fileExtensions": [
+    "avs",
+    "avsi"
+   ]
+  },
+  {
+   "name": "avro-idl",
+   "glyph": "si:apacheavro",
+   "color": "#2a6ebb",
+   "fileExtensions": [
+    "avdl"
+   ]
+  },
+  {
+   "name": "awk",
+   "glyph": "tx:Awk",
+   "color": "#c30e9b",
+   "fileExtensions": [
+    "auk",
+    "awk",
+    "gawk",
+    "mawk",
+    "nawk"
+   ]
+  },
+  {
+   "name": "b",
+   "glyph": "tx:B",
+   "color": "#da7666",
+   "fileExtensions": [
+    "b"
+   ]
+  },
+  {
+   "name": "b-formal-method",
+   "glyph": "tx:BFM",
+   "color": "#8aa8c5",
+   "fileExtensions": [
+    "mch"
+   ]
+  },
+  {
+   "name": "ballerina",
+   "glyph": "tx:Ba",
+   "color": "#ff5000",
+   "fileExtensions": [
+    "bal"
+   ]
+  },
+  {
+   "name": "baml",
+   "glyph": "tx:Ba",
+   "color": "#a855f7",
+   "fileExtensions": [
+    "baml"
+   ]
+  },
+  {
+   "name": "batchfile",
+   "glyph": "ms:terminal",
+   "color": "#89c541",
+   "fileExtensions": [
+    "bat",
+    "cmd"
+   ],
+   "fileNames": [
+    "gradlew.bat",
+    "mvnw.cmd"
+   ]
+  },
+  {
+   "name": "bbcode",
+   "glyph": "tx:Bb",
+   "color": "#caff42",
+   "fileExtensions": [
+    "bbcode"
+   ]
+  },
+  {
+   "name": "befunge",
+   "glyph": "tx:Be",
+   "color": "#9a7cd6",
+   "fileExtensions": [
+    "befunge"
+   ]
+  },
+  {
+   "name": "bend",
+   "glyph": "tx:Be",
+   "color": "#8b83b5",
+   "fileExtensions": [
+    "bend"
+   ]
+  },
+  {
+   "name": "berry",
+   "glyph": "tx:Be",
+   "color": "#15a13c",
+   "fileExtensions": [
+    "be"
+   ]
+  },
+  {
+   "name": "bibtex",
+   "glyph": "ms:menu_book",
+   "color": "#8a9ba8",
+   "fileExtensions": [
+    "bib",
+    "bibtex"
+   ]
+  },
+  {
+   "name": "bibtex-style",
+   "glyph": "ms:menu_book",
+   "color": "#8a9ba8",
+   "fileExtensions": [
+    "bst"
+   ]
+  },
+  {
+   "name": "bicep",
+   "glyph": "tx:Bi",
+   "color": "#519aba",
+   "fileExtensions": [
+    "bicep",
+    "bicepparam"
+   ]
+  },
+  {
+   "name": "bird2",
+   "glyph": "tx:Bi",
+   "color": "#b6d7e4",
+   "fileNames": [
+    "bird.conf"
+   ]
+  },
+  {
+   "name": "bison",
+   "glyph": "tx:Bi",
+   "color": "#6a463f",
+   "fileExtensions": [
+    "bison"
+   ]
+  },
+  {
+   "name": "bitbake",
+   "glyph": "tx:Bi",
+   "color": "#00bce4",
+   "fileExtensions": [
+    "bb",
+    "bbappend",
+    "bbclass"
+   ]
+  },
+  {
+   "name": "blade",
+   "glyph": "si:laravel",
+   "color": "#ff2d20",
+   "fileExtensions": [
+    "blade",
+    "blade.php"
+   ]
+  },
+  {
+   "name": "blitzbasic",
+   "glyph": "tx:Bl",
+   "color": "#00ffae",
+   "fileExtensions": [
+    "decls"
+   ]
+  },
+  {
+   "name": "blitzmax",
+   "glyph": "tx:Bl",
+   "color": "#cd6400",
+   "fileExtensions": [
+    "bmx"
+   ]
+  },
+  {
+   "name": "blueprint",
+   "glyph": "si:gnome",
+   "color": "#4a86cf",
+   "fileExtensions": [
+    "blp"
+   ]
+  },
+  {
+   "name": "bluespec",
+   "glyph": "tx:Bl",
+   "color": "#12223c",
+   "fileExtensions": [
+    "bsv"
+   ]
+  },
+  {
+   "name": "bluespec-bh",
+   "glyph": "tx:BB",
+   "color": "#12223c",
+   "fileExtensions": [
+    "bs"
+   ]
+  },
+  {
+   "name": "boo",
+   "glyph": "tx:Boo",
+   "color": "#d4bec1",
+   "fileExtensions": [
+    "boo"
+   ]
+  },
+  {
+   "name": "boogie",
+   "glyph": "tx:Bo",
+   "color": "#c80fa0",
+   "fileExtensions": [
+    "bpl"
+   ]
+  },
+  {
+   "name": "bqn",
+   "glyph": "tx:BQN",
+   "color": "#2b7067",
+   "fileExtensions": [
+    "bqn"
+   ]
+  },
+  {
+   "name": "brainfuck",
+   "glyph": "tx:Br",
+   "color": "#2f2530",
+   "fileExtensions": [
+    "bf"
+   ]
+  },
+  {
+   "name": "brightscript",
+   "glyph": "tx:Br",
+   "color": "#662d91",
+   "fileExtensions": [
+    "brs"
+   ]
+  },
+  {
+   "name": "browserslist",
+   "glyph": "si:browserslist",
+   "color": "#ffd539",
+   "fileNames": [
+    ".browserslistrc",
+    "browserslist"
+   ]
+  },
+  {
+   "name": "bru",
+   "glyph": "tx:Bru",
+   "color": "#f4aa41",
+   "fileExtensions": [
+    "bru"
+   ]
+  },
+  {
+   "name": "c",
+   "glyph": "si:c",
+   "color": "#5c8dbc",
+   "fileExtensions": [
+    "c",
+    "cats",
+    "h",
+    "h.in",
+    "idc"
+   ]
+  },
+  {
+   "name": "c-objdump",
+   "glyph": "tx:CO",
+   "color": "#8a9ba8",
+   "fileExtensions": [
+    "c-objdump"
+   ]
+  },
+  {
+   "name": "csharp",
+   "glyph": "tx:C#",
+   "color": "#a179dc",
+   "fileExtensions": [
+    "cs",
+    "cs.pp",
+    "csx",
+    "linq"
+   ]
+  },
+  {
+   "name": "cpp",
+   "glyph": "si:cplusplus",
+   "color": "#3a7bd5",
+   "fileExtensions": [
+    "c++",
+    "cc",
+    "cp",
+    "cpp",
+    "cppm",
+    "cxx",
+    "h++",
+    "hh",
+    "hpp",
+    "hxx",
+    "inl",
+    "ino",
+    "ipp",
+    "ixx",
+    "tcc",
+    "tpp",
+    "txx"
+   ]
+  },
+  {
+   "name": "c2hs-haskell",
+   "glyph": "si:haskell",
+   "color": "#8f6fc1",
+   "fileExtensions": [
+    "chs"
+   ]
+  },
+  {
+   "name": "c3",
+   "glyph": "tx:C3",
+   "color": "#2563eb",
+   "fileExtensions": [
+    "c3"
+   ]
+  },
+  {
+   "name": "cabal-config",
+   "glyph": "si:haskell",
+   "color": "#8f6fc1",
+   "fileExtensions": [
+    "cabal"
+   ],
+   "fileNames": [
+    "cabal.config",
+    "cabal.project"
+   ]
+  },
+  {
+   "name": "caddyfile",
+   "glyph": "si:caddy",
+   "color": "#1f88c0",
+   "fileExtensions": [
+    "caddyfile"
+   ],
+   "fileNames": [
+    "Caddyfile"
+   ]
+  },
+  {
+   "name": "cadence",
+   "glyph": "tx:Ca",
+   "color": "#00ef8b",
+   "fileExtensions": [
+    "cdc"
+   ]
+  },
+  {
+   "name": "cairo",
+   "glyph": "tx:Ca",
+   "color": "#ff4f0a",
+   "fileExtensions": [
+    "cairo"
+   ]
+  },
+  {
+   "name": "cameligo",
+   "glyph": "tx:Ca",
+   "color": "#3be133",
+   "fileExtensions": [
+    "mligo"
+   ]
+  },
+  {
+   "name": "cangjie",
+   "glyph": "tx:Ca",
+   "color": "#00868b",
+   "fileExtensions": [
+    "cj"
+   ]
+  },
+  {
+   "name": "cap-cds",
+   "glyph": "si:sap",
+   "color": "#0faaff",
+   "fileExtensions": [
+    "cds"
+   ]
+  },
+  {
+   "name": "cap-n-proto",
+   "glyph": "tx:CP",
+   "color": "#c42727",
+   "fileExtensions": [
+    "capnp"
+   ]
+  },
+  {
+   "name": "carbon",
+   "glyph": "tx:Ca",
+   "color": "#9e9e9e",
+   "fileExtensions": [
+    "carbon"
+   ]
+  },
+  {
+   "name": "cartocss",
+   "glyph": "tx:Ca",
+   "color": "#eb1510",
+   "fileExtensions": [
+    "mss"
+   ]
+  },
+  {
+   "name": "cedar",
+   "glyph": "tx:Ce",
+   "color": "#6d9cc4",
+   "fileExtensions": [
+    "cedar"
+   ]
+  },
+  {
+   "name": "ceylon",
+   "glyph": "tx:Ce",
+   "color": "#dfa535",
+   "fileExtensions": [
+    "ceylon"
+   ]
+  },
+  {
+   "name": "chapel",
+   "glyph": "tx:Ch",
+   "color": "#8dc63f",
+   "fileExtensions": [
+    "chpl"
+   ]
+  },
+  {
+   "name": "charity",
+   "glyph": "tx:Ch",
+   "color": "#9a7cd6",
+   "fileExtensions": [
+    "ch"
+   ]
+  },
+  {
+   "name": "checksums",
+   "glyph": "ms:fingerprint",
+   "color": "#8a9ba8",
+   "fileExtensions": [
+    "crc32",
+    "md2",
+    "md4",
+    "md5",
+    "sha1",
+    "sha2",
+    "sha224",
+    "sha256",
+    "sha256sum",
+    "sha3",
+    "sha384",
+    "sha512"
+   ],
+   "fileNames": [
+    "checksums.txt",
+    "cksums",
+    "md5sum.txt",
+    "MD5SUMS",
+    "SHA1SUMS",
+    "SHA256SUMS",
+    "SHA256SUMS.txt",
+    "SHA512SUMS"
+   ]
+  },
+  {
+   "name": "chuck",
+   "glyph": "tx:Ch",
+   "color": "#3f8000",
+   "fileExtensions": [
+    "ck"
+   ]
+  },
+  {
+   "name": "cil",
+   "glyph": "tx:CIL",
+   "color": "#8a9ba8",
+   "fileExtensions": [
+    "cil"
+   ]
+  },
+  {
+   "name": "circom",
+   "glyph": "tx:Ci",
+   "color": "#707070",
+   "fileExtensions": [
+    "circom"
+   ]
+  },
+  {
+   "name": "cirru",
+   "glyph": "tx:Ci",
+   "color": "#ccccff",
+   "fileExtensions": [
+    "cirru"
+   ]
+  },
+  {
+   "name": "clarion",
+   "glyph": "tx:Cl",
+   "color": "#db901e",
+   "fileExtensions": [
+    "clw"
+   ]
+  },
+  {
+   "name": "clarity",
+   "glyph": "tx:Cl",
+   "color": "#5546ff",
+   "fileExtensions": [
+    "clar"
+   ]
+  },
+  {
+   "name": "classic-asp",
+   "glyph": "tx:ASP",
+   "color": "#6a40fd",
+   "fileExtensions": [
+    "asp"
+   ]
+  },
+  {
+   "name": "clean",
+   "glyph": "tx:Cl",
+   "color": "#3f85af",
+   "fileExtensions": [
+    "dcl",
+    "icl"
+   ]
+  },
+  {
+   "name": "click",
+   "glyph": "tx:Cl",
+   "color": "#e4e6f3",
+   "fileExtensions": [
+    "click"
+   ]
+  },
+  {
+   "name": "clips",
+   "glyph": "tx:Cl",
+   "color": "#00a300",
+   "fileExtensions": [
+    "clp"
+   ]
+  },
+  {
+   "name": "clle",
+   "glyph": "tx:Cl",
+   "color": "#00c0c0",
+   "fileExtensions": [
+    "clle"
+   ]
+  },
+  {
+   "name": "clojure",
+   "glyph": "si:clojure",
+   "color": "#5881d8",
+   "fileExtensions": [
+    "boot",
+    "cl2",
+    "clj",
+    "cljc",
+    "cljs",
+    "cljs.hl",
+    "cljscm",
+    "cljx",
+    "hic"
+   ],
+   "fileNames": [
+    "riemann.config"
+   ]
+  },
+  {
+   "name": "closure-templates",
+   "glyph": "tx:CT",
+   "color": "#0d948f",
+   "fileExtensions": [
+    "soy"
+   ]
+  },
+  {
+   "name": "cloud-firestore-security-rules",
+   "glyph": "si:firebase",
+   "color": "#ffa000",
+   "fileNames": [
+    "firestore.rules"
+   ]
+  },
+  {
+   "name": "clue",
+   "glyph": "tx:Cl",
+   "color": "#0009b5",
+   "fileExtensions": [
+    "clue"
+   ]
+  },
+  {
+   "name": "cmake",
+   "glyph": "si:cmake",
+   "color": "#da3434",
+   "fileExtensions": [
+    "cmake",
+    "cmake.in"
+   ],
+   "fileNames": [
+    "CMakeLists.txt"
+   ]
+  },
+  {
+   "name": "cobol",
+   "glyph": "tx:CBL",
+   "color": "#4b6eaf",
+   "fileExtensions": [
+    "cbl",
+    "ccp",
+    "cob",
+    "cobol",
+    "cpy"
+   ]
+  },
+  {
+   "name": "codeowners",
+   "glyph": "si:github",
+   "color": "#8a9ba8",
+   "fileNames": [
+    "CODEOWNERS"
+   ]
+  },
+  {
+   "name": "codeql",
+   "glyph": "tx:Co",
+   "color": "#140f46",
+   "fileExtensions": [
+    "ql",
+    "qll"
+   ]
+  },
+  {
+   "name": "coffeescript",
+   "glyph": "si:coffeescript",
+   "color": "#3e7cbf",
+   "fileExtensions": [
+    "_coffee",
+    "cake",
+    "cjsx",
+    "coffee",
+    "coffee.erb",
+    "iced"
+   ],
+   "fileNames": [
+    "Cakefile"
+   ]
+  },
+  {
+   "name": "coldfusion",
+   "glyph": "tx:Co",
+   "color": "#ed2cd6",
+   "fileExtensions": [
+    "cfm",
+    "cfml"
+   ]
+  },
+  {
+   "name": "coldfusion-cfc",
+   "glyph": "tx:CC",
+   "color": "#ed2cd6",
+   "fileExtensions": [
+    "cfc"
+   ]
+  },
+  {
+   "name": "collada",
+   "glyph": "ms:deployed_code",
+   "color": "#f1a42b",
+   "fileExtensions": [
+    "dae"
+   ]
+  },
+  {
+   "name": "common-lisp",
+   "glyph": "si:commonlisp",
+   "color": "#3fb68b",
+   "fileExtensions": [
+    "asd",
+    "lisp",
+    "lsp",
+    "ny",
+    "podsl",
+    "sexp"
+   ]
+  },
+  {
+   "name": "common-workflow-language",
+   "glyph": "si:commonworkflowlanguage",
+   "color": "#b5314c",
+   "fileExtensions": [
+    "cwl"
+   ]
+  },
+  {
+   "name": "compact",
+   "glyph": "tx:Co",
+   "color": "#3d6bfc",
+   "fileExtensions": [
+    "compact"
+   ]
+  },
+  {
+   "name": "component-pascal",
+   "glyph": "tx:CP",
+   "color": "#b0ce4e",
+   "fileExtensions": [
+    "cps"
+   ]
+  },
+  {
+   "name": "conll-u",
+   "glyph": "tx:CU",
+   "color": "#8a9ba8",
+   "fileExtensions": [
+    "conll",
+    "conllu"
+   ]
+  },
+  {
+   "name": "cooklang",
+   "glyph": "tx:Co",
+   "color": "#e15a29",
+   "fileExtensions": [
+    "cook"
+   ]
+  },
+  {
+   "name": "cpp-objdump",
+   "glyph": "tx:CO",
+   "color": "#8a9ba8",
+   "fileExtensions": [
+    "c++-objdump",
+    "c++objdump",
+    "cpp-objdump",
+    "cppobjdump",
+    "cxx-objdump"
+   ]
+  },
+  {
+   "name": "cql",
+   "glyph": "tx:CQL",
+   "color": "#006091",
+   "fileExtensions": [
+    "cql"
+   ]
+  },
+  {
+   "name": "creole",
+   "glyph": "tx:Cr",
+   "color": "#7d8c99",
+   "fileExtensions": [
+    "creole"
+   ]
+  },
+  {
+   "name": "crontab",
+   "glyph": "ms:schedule",
+   "color": "#8a9ba8",
+   "fileNames": [
+    "crontab"
+   ]
+  },
+  {
+   "name": "crystal",
+   "glyph": "si:crystal",
+   "color": "#a8b0bb",
+   "fileExtensions": [
+    "cr"
+   ]
+  },
+  {
+   "name": "cson",
+   "glyph": "si:coffeescript",
+   "color": "#3e7cbf",
+   "fileExtensions": [
+    "cson"
+   ]
+  },
+  {
+   "name": "csound",
+   "glyph": "tx:Cs",
+   "color": "#1a1a1a",
+   "fileExtensions": [
+    "orc",
+    "udo"
+   ]
+  },
+  {
+   "name": "csound-document",
+   "glyph": "tx:CD",
+   "color": "#1a1a1a",
+   "fileExtensions": [
+    "csd"
+   ]
+  },
+  {
+   "name": "csound-score",
+   "glyph": "tx:CS",
+   "color": "#1a1a1a",
+   "fileExtensions": [
+    "sco"
+   ]
+  },
+  {
+   "name": "css",
+   "glyph": "si:css",
+   "color": "#7e57c2",
+   "fileExtensions": [
+    "css"
+   ]
+  },
+  {
+   "name": "csv",
+   "glyph": "ms:table",
+   "color": "#2e9d5b",
+   "fileExtensions": [
+    "csv"
+   ]
+  },
+  {
+   "name": "cuda",
+   "glyph": "si:nvidia",
+   "color": "#76b900",
+   "fileExtensions": [
+    "cu",
+    "cuh"
+   ]
+  },
+  {
+   "name": "cue",
+   "glyph": "tx:CUE",
+   "color": "#5886e1",
+   "fileExtensions": [
+    "cue"
+   ]
+  },
+  {
+   "name": "curl-config",
+   "glyph": "si:curl",
+   "color": "#3a8be0",
+   "fileNames": [
+    "_curlrc",
+    ".curlrc"
+   ]
+  },
+  {
+   "name": "curry",
+   "glyph": "tx:Cu",
+   "color": "#531242",
+   "fileExtensions": [
+    "curry"
+   ]
+  },
+  {
+   "name": "cweb",
+   "glyph": "tx:Cw",
+   "color": "#00007a",
+   "fileExtensions": [
+    "w"
+   ]
+  },
+  {
+   "name": "cycript",
+   "glyph": "tx:Cy",
+   "color": "#7a9cc6",
+   "fileExtensions": [
+    "cy"
+   ]
+  },
+  {
+   "name": "cylc",
+   "glyph": "tx:Cy",
+   "color": "#00b3fd",
+   "fileExtensions": [
+    "cylc"
+   ],
+   "fileNames": [
+    "suite.rc"
+   ]
+  },
+  {
+   "name": "cypher",
+   "glyph": "si:neo4j",
+   "color": "#4581c3",
+   "fileExtensions": [
+    "cyp",
+    "cypher"
+   ]
+  },
+  {
+   "name": "cython",
+   "glyph": "tx:Cy",
+   "color": "#fedf5b",
+   "fileExtensions": [
+    "pxd",
+    "pxi",
+    "pyx"
+   ]
+  },
+  {
+   "name": "d",
+   "glyph": "si:d",
+   "color": "#b03931",
+   "fileExtensions": [
+    "d",
+    "di"
+   ]
+  },
+  {
+   "name": "d-objdump",
+   "glyph": "tx:DO",
+   "color": "#8a9ba8",
+   "fileExtensions": [
+    "d-objdump"
+   ]
+  },
+  {
+   "name": "d2",
+   "glyph": "tx:D2",
+   "color": "#526ee0",
+   "fileExtensions": [
+    "d2"
+   ]
+  },
+  {
+   "name": "dafny",
+   "glyph": "tx:Da",
+   "color": "#ffec25",
+   "fileExtensions": [
+    "dfy"
+   ]
+  },
+  {
+   "name": "darcs-patch",
+   "glyph": "ms:difference",
+   "color": "#8eff23",
+   "fileExtensions": [
+    "darcspatch",
+    "dpatch"
+   ]
+  },
+  {
+   "name": "dart",
+   "glyph": "si:dart",
+   "color": "#2196f3",
+   "fileExtensions": [
+    "dart"
+   ]
+  },
+  {
+   "name": "daslang",
+   "glyph": "tx:Da",
+   "color": "#d3d3d3",
+   "fileExtensions": [
+    "das"
+   ]
+  },
+  {
+   "name": "dataflex",
+   "glyph": "tx:Da",
+   "color": "#ff5f1f",
+   "fileExtensions": [
+    "pkg"
+   ]
+  },
+  {
+   "name": "dataweave",
+   "glyph": "tx:Da",
+   "color": "#003a52",
+   "fileExtensions": [
+    "dwl"
+   ]
+  },
+  {
+   "name": "dax",
+   "glyph": "tx:DAX",
+   "color": "#f7e17c",
+   "fileExtensions": [
+    "dax"
+   ]
+  },
+  {
+   "name": "denizenscript",
+   "glyph": "tx:De",
+   "color": "#fbee96",
+   "fileExtensions": [
+    "dsc"
+   ]
+  },
+  {
+   "name": "desktop",
+   "glyph": "ms:desktop_windows",
+   "color": "#8a9ba8",
+   "fileExtensions": [
+    "desktop",
+    "desktop.in"
+   ]
+  },
+  {
+   "name": "device-modeling-language",
+   "glyph": "tx:DML",
+   "color": "#0068b5",
+   "fileExtensions": [
+    "dml"
+   ]
+  },
+  {
+   "name": "dhall",
+   "glyph": "tx:Dh",
+   "color": "#a4a8b0",
+   "fileExtensions": [
+    "dhall"
+   ]
+  },
+  {
+   "name": "diff",
+   "glyph": "ms:difference",
+   "color": "#4fb3a4",
+   "fileExtensions": [
+    "diff",
+    "patch"
+   ]
+  },
+  {
+   "name": "digital-command-language",
+   "glyph": "tx:DCL",
+   "color": "#8a9ba8",
+   "fileExtensions": [
+    "com"
+   ]
+  },
+  {
+   "name": "dircolors",
+   "glyph": "ms:settings",
+   "color": "#8a9ba8",
+   "fileExtensions": [
+    "dircolors"
+   ],
+   "fileNames": [
+    "_dir_colors",
+    "_dircolors",
+    ".dir_colors",
+    ".dircolors",
+    "DIR_COLORS"
+   ]
+  },
+  {
+   "name": "dm",
+   "glyph": "tx:DM",
+   "color": "#447265",
+   "fileExtensions": [
+    "dm"
+   ]
+  },
+  {
+   "name": "dns-zone",
+   "glyph": "ms:dns",
+   "color": "#5b8fd6",
+   "fileExtensions": [
+    "arpa",
+    "zone"
+   ]
+  },
+  {
+   "name": "dockerfile",
+   "glyph": "si:docker",
+   "color": "#2496ed",
+   "fileExtensions": [
+    "containerfile",
+    "dockerfile"
+   ],
+   "fileNames": [
+    "Containerfile",
+    "Dockerfile"
+   ]
+  },
+  {
+   "name": "dogescript",
+   "glyph": "tx:Do",
+   "color": "#cca760",
+   "fileExtensions": [
+    "djs"
+   ]
+  },
+  {
+   "name": "dotenv",
+   "glyph": "si:dotenv",
+   "color": "#ecd53f",
+   "fileExtensions": [
+    "env"
+   ],
+   "fileNames": [
+    ".env",
+    ".env.ci",
+    ".env.dev",
+    ".env.development",
+    ".env.development.local",
+    ".env.example",
+    ".env.local",
+    ".env.prod",
+    ".env.production",
+    ".env.sample",
+    ".env.staging",
+    ".env.template",
+    ".env.test",
+    ".env.testing"
+   ]
+  },
+  {
+   "name": "dune",
+   "glyph": "tx:Du",
+   "color": "#89421e",
+   "fileNames": [
+    "dune",
+    "dune-project",
+    "dune-workspace"
+   ]
+  },
+  {
+   "name": "dylan",
+   "glyph": "tx:Dy",
+   "color": "#6c616e",
+   "fileExtensions": [
+    "dyl",
+    "dylan",
+    "intr",
+    "lid"
+   ]
+  },
+  {
+   "name": "e",
+   "glyph": "tx:E",
+   "color": "#ccce35",
+   "fileExtensions": [
+    "e"
+   ]
+  },
+  {
+   "name": "e-mail",
+   "glyph": "ms:mail",
+   "color": "#5b8fd6",
+   "fileExtensions": [
+    "eml",
+    "mbox"
+   ]
+  },
+  {
+   "name": "eagle",
+   "glyph": "tx:Ea",
+   "color": "#d38b39",
+   "fileExtensions": [
+    "brd"
+   ]
+  },
+  {
+   "name": "earthly",
+   "glyph": "tx:Ea",
+   "color": "#2af0ff",
+   "fileNames": [
+    "Earthfile"
+   ]
+  },
+  {
+   "name": "easybuild",
+   "glyph": "tx:Ea",
+   "color": "#069406",
+   "fileExtensions": [
+    "eb"
+   ]
+  },
+  {
+   "name": "easycrypt",
+   "glyph": "tx:Ea",
+   "color": "#2a5db0",
+   "fileExtensions": [
+    "ec"
+   ]
+  },
+  {
+   "name": "ebnf",
+   "glyph": "tx:Eb",
+   "color": "#8a9ba8",
+   "fileExtensions": [
+    "ebnf"
+   ]
+  },
+  {
+   "name": "ec",
+   "glyph": "tx:eC",
+   "color": "#913960",
+   "fileExtensions": [
+    "eh"
+   ]
+  },
+  {
+   "name": "ecere-projects",
+   "glyph": "tx:EP",
+   "color": "#913960",
+   "fileExtensions": [
+    "epj"
+   ]
+  },
+  {
+   "name": "ecl",
+   "glyph": "tx:ECL",
+   "color": "#8a1267",
+   "fileExtensions": [
+    "ecl",
+    "eclxml"
+   ]
+  },
+  {
+   "name": "edge",
+   "glyph": "si:adonisjs",
+   "color": "#5a45ff",
+   "fileExtensions": [
+    "edge"
+   ]
+  },
+  {
+   "name": "edgeql",
+   "glyph": "tx:Ed",
+   "color": "#31b6ff",
+   "fileExtensions": [
+    "edgeql",
+    "esdl"
+   ]
+  },
+  {
+   "name": "editorconfig",
+   "glyph": "si:editorconfig",
+   "color": "#a8b0bb",
+   "fileExtensions": [
+    "editorconfig"
+   ],
+   "fileNames": [
+    ".editorconfig"
+   ]
+  },
+  {
+   "name": "edje-data-collection",
+   "glyph": "tx:EDC",
+   "color": "#8a9ba8",
+   "fileExtensions": [
+    "edc"
+   ]
+  },
+  {
+   "name": "edn",
+   "glyph": "si:clojure",
+   "color": "#5881d8",
+   "fileExtensions": [
+    "edn"
+   ]
+  },
+  {
+   "name": "ejs",
+   "glyph": "si:ejs",
+   "color": "#b4ca65",
+   "fileExtensions": [
+    "ect",
+    "ejs",
+    "ejs.t",
+    "jst"
+   ]
+  },
+  {
+   "name": "elixir",
+   "glyph": "si:elixir",
+   "color": "#9b5fd0",
+   "fileExtensions": [
+    "ex",
+    "exs"
+   ],
+   "fileNames": [
+    "mix.lock"
+   ]
+  },
+  {
+   "name": "elm",
+   "glyph": "si:elm",
+   "color": "#1293d8",
+   "fileExtensions": [
+    "elm"
+   ]
+  },
+  {
+   "name": "elvish",
+   "glyph": "tx:El",
+   "color": "#55bb55",
+   "fileExtensions": [
+    "elv"
+   ]
+  },
+  {
+   "name": "emacs-lisp",
+   "glyph": "si:gnuemacs",
+   "color": "#9b7fd0",
+   "fileExtensions": [
+    "el",
+    "eld",
+    "emacs",
+    "emacs.desktop"
+   ],
+   "fileNames": [
+    "_emacs",
+    ".abbrev_defs",
+    ".emacs",
+    ".emacs.desktop",
+    ".gnus",
+    ".spacemacs",
+    ".viper",
+    "abbrev_defs",
+    "Cask",
+    "Eask",
+    "Project.ede"
+   ]
+  },
+  {
+   "name": "emberscript",
+   "glyph": "si:emberdotjs",
+   "color": "#e04e39",
+   "fileExtensions": [
+    "em",
+    "emberscript"
+   ]
+  },
+  {
+   "name": "env-spec",
+   "glyph": "tx:ES",
+   "color": "#f59956",
+   "fileNames": [
+    ".env.schema"
+   ]
+  },
+  {
+   "name": "eq",
+   "glyph": "tx:EQ",
+   "color": "#a78649",
+   "fileExtensions": [
+    "eq"
+   ]
+  },
+  {
+   "name": "erlang",
+   "glyph": "si:erlang",
+   "color": "#d12b56",
+   "fileExtensions": [
+    "app",
+    "app.src",
+    "erl",
+    "escript",
+    "hrl",
+    "xrl",
+    "yrl"
+   ],
+   "fileNames": [
+    "Emakefile",
+    "rebar.config",
+    "rebar.config.lock",
+    "rebar.lock"
+   ]
+  },
+  {
+   "name": "f",
+   "glyph": "tx:F",
+   "color": "#572e30",
+   "fileExtensions": [
+    "fst",
+    "fsti"
+   ]
+  },
+  {
+   "name": "fsharp",
+   "glyph": "si:fsharp",
+   "color": "#378bba",
+   "fileExtensions": [
+    "fs",
+    "fsi",
+    "fsx"
+   ]
+  },
+  {
+   "name": "factor",
+   "glyph": "tx:Fa",
+   "color": "#636746",
+   "fileExtensions": [
+    "factor"
+   ],
+   "fileNames": [
+    ".factor-boot-rc",
+    ".factor-rc"
+   ]
+  },
+  {
+   "name": "fancy",
+   "glyph": "tx:Fa",
+   "color": "#7b9db4",
+   "fileExtensions": [
+    "fancypack",
+    "fy"
+   ],
+   "fileNames": [
+    "Fakefile"
+   ]
+  },
+  {
+   "name": "fantom",
+   "glyph": "tx:Fa",
+   "color": "#14253c",
+   "fileExtensions": [
+    "fan"
+   ]
+  },
+  {
+   "name": "faust",
+   "glyph": "tx:Fa",
+   "color": "#c37240",
+   "fileExtensions": [
+    "dsp"
+   ]
+  },
+  {
+   "name": "fennel",
+   "glyph": "tx:Fe",
+   "color": "#fff3d7",
+   "fileExtensions": [
+    "fnl"
+   ]
+  },
+  {
+   "name": "figlet-font",
+   "glyph": "ms:font_download",
+   "color": "#ffddbb",
+   "fileExtensions": [
+    "flf"
+   ]
+  },
+  {
+   "name": "firrtl",
+   "glyph": "tx:Fi",
+   "color": "#2f632f",
+   "fileExtensions": [
+    "fir"
+   ]
+  },
+  {
+   "name": "fish",
+   "glyph": "si:fishshell",
+   "color": "#4aae47",
+   "fileExtensions": [
+    "fish"
+   ]
+  },
+  {
+   "name": "flatbuffers",
+   "glyph": "tx:Fl",
+   "color": "#ed284a",
+   "fileExtensions": [
+    "fbs"
+   ]
+  },
+  {
+   "name": "flix",
+   "glyph": "tx:Fl",
+   "color": "#d44a45",
+   "fileExtensions": [
+    "flix"
+   ]
+  },
+  {
+   "name": "flux",
+   "glyph": "tx:Fl",
+   "color": "#88ccff",
+   "fileExtensions": [
+    "flux"
+   ]
+  },
+  {
+   "name": "formatted",
+   "glyph": "tx:Fo",
+   "color": "#8a9ba8",
+   "fileExtensions": [
+    "eam.fs"
+   ]
+  },
+  {
+   "name": "forth",
+   "glyph": "tx:Fo",
+   "color": "#341708",
+   "fileExtensions": [
+    "4th",
+    "forth",
+    "fr",
+    "frt",
+    "fth"
+   ]
+  },
+  {
+   "name": "fortran",
+   "glyph": "si:fortran",
+   "color": "#8c6bc8",
+   "fileExtensions": [
+    "f",
+    "f77",
+    "for",
+    "fpp"
+   ]
+  },
+  {
+   "name": "fortran-free-form",
+   "glyph": "si:fortran",
+   "color": "#8c6bc8",
+   "fileExtensions": [
+    "f03",
+    "f08",
+    "f90",
+    "f95"
+   ]
+  },
+  {
+   "name": "fpp",
+   "glyph": "tx:FPP",
+   "color": "#d37327",
+   "fileExtensions": [
+    "fppi"
+   ]
+  },
+  {
+   "name": "freebasic",
+   "glyph": "tx:Fr",
+   "color": "#141ac9",
+   "fileExtensions": [
+    "bi"
+   ]
+  },
+  {
+   "name": "freemarker",
+   "glyph": "tx:Fr",
+   "color": "#0050b2",
+   "fileExtensions": [
+    "ftl",
+    "ftlh"
+   ]
+  },
+  {
+   "name": "futhark",
+   "glyph": "tx:Fu",
+   "color": "#5f021f",
+   "fileExtensions": [
+    "fut"
+   ]
+  },
+  {
+   "name": "g-code",
+   "glyph": "tx:GC",
+   "color": "#d08cf2",
+   "fileExtensions": [
+    "cnc",
+    "g",
+    "gco",
+    "gcode"
+   ]
+  },
+  {
+   "name": "game-maker-language",
+   "glyph": "si:gamemaker",
+   "color": "#71b417",
+   "fileExtensions": [
+    "gml"
+   ]
+  },
+  {
+   "name": "gaml",
+   "glyph": "tx:Ga",
+   "color": "#ffc766",
+   "fileExtensions": [
+    "gaml"
+   ]
+  },
+  {
+   "name": "gams",
+   "glyph": "tx:Ga",
+   "color": "#f49a22",
+   "fileExtensions": [
+    "gms"
+   ]
+  },
+  {
+   "name": "gap",
+   "glyph": "tx:GAP",
+   "color": "#0000cc",
+   "fileExtensions": [
+    "gap",
+    "gi",
+    "tst"
+   ]
+  },
+  {
+   "name": "gdb",
+   "glyph": "tx:GDB",
+   "color": "#8a9ba8",
+   "fileExtensions": [
+    "gdb",
+    "gdbinit"
+   ]
+  },
+  {
+   "name": "gdscript",
+   "glyph": "si:godotengine",
+   "color": "#478cbf",
+   "fileExtensions": [
+    "gd"
+   ]
+  },
+  {
+   "name": "gdshader",
+   "glyph": "si:godotengine",
+   "color": "#478cbf",
+   "fileExtensions": [
+    "gdshader",
+    "gdshaderinc"
+   ]
+  },
+  {
+   "name": "gedcom",
+   "glyph": "tx:Ge",
+   "color": "#003058",
+   "fileExtensions": [
+    "ged"
+   ]
+  },
+  {
+   "name": "gemfile-lock",
+   "glyph": "si:rubygems",
+   "color": "#e9573f",
+   "fileNames": [
+    "Gemfile.lock"
+   ]
+  },
+  {
+   "name": "gemini",
+   "glyph": "tx:Ge",
+   "color": "#ff6900",
+   "fileExtensions": [
+    "gmi"
+   ]
+  },
+  {
+   "name": "genero-4gl",
+   "glyph": "tx:G4",
+   "color": "#63408e",
+   "fileExtensions": [
+    "4gl"
+   ]
+  },
+  {
+   "name": "genero-per",
+   "glyph": "tx:GP",
+   "color": "#d8df39",
+   "fileExtensions": [
+    "per"
+   ]
+  },
+  {
+   "name": "genshi",
+   "glyph": "tx:Ge",
+   "color": "#951531",
+   "fileExtensions": [
+    "kid"
+   ]
+  },
+  {
+   "name": "gentoo-ebuild",
+   "glyph": "si:gentoo",
+   "color": "#9f8fd6",
+   "fileExtensions": [
+    "ebuild"
+   ]
+  },
+  {
+   "name": "gentoo-eclass",
+   "glyph": "si:gentoo",
+   "color": "#9f8fd6",
+   "fileExtensions": [
+    "eclass"
+   ]
+  },
+  {
+   "name": "gerber-image",
+   "glyph": "tx:GI",
+   "color": "#d20b00",
+   "fileExtensions": [
+    "cmp",
+    "gbl",
+    "gbo",
+    "gbp",
+    "gbr",
+    "gbs",
+    "gko",
+    "gpb",
+    "gpt",
+    "gtl",
+    "gto",
+    "gtp"
+   ]
+  },
+  {
+   "name": "gettext-catalog",
+   "glyph": "ms:translate",
+   "color": "#5d8fd6",
+   "fileExtensions": [
+    "po",
+    "pot"
+   ]
+  },
+  {
+   "name": "gherkin",
+   "glyph": "si:cucumber",
+   "color": "#23d96c",
+   "fileExtensions": [
+    "feature",
+    "story"
+   ]
+  },
+  {
+   "name": "git-attributes",
+   "glyph": "si:git",
+   "color": "#f05033",
+   "fileNames": [
+    ".gitattributes"
+   ]
+  },
+  {
+   "name": "git-commit",
+   "glyph": "si:git",
+   "color": "#f05033",
+   "fileNames": [
+    ".gitmessage",
+    "COMMIT_EDITMSG"
+   ]
+  },
+  {
+   "name": "git-config",
+   "glyph": "si:git",
+   "color": "#f05033",
+   "fileExtensions": [
+    "gitconfig"
+   ],
+   "fileNames": [
+    ".gitconfig",
+    ".gitmodules",
+    ".tgitconfig",
+    "config.worktree"
+   ]
+  },
+  {
+   "name": "git-revision-list",
+   "glyph": "si:git",
+   "color": "#f05033",
+   "fileNames": [
+    ".git-blame-ignore-revs"
+   ]
+  },
+  {
+   "name": "gleam",
+   "glyph": "si:gleam",
+   "color": "#ffaff3",
+   "fileExtensions": [
+    "gleam"
+   ]
+  },
+  {
+   "name": "glimmer-js",
+   "glyph": "si:emberdotjs",
+   "color": "#e04e39",
+   "fileExtensions": [
+    "gjs"
+   ]
+  },
+  {
+   "name": "glimmer-ts",
+   "glyph": "si:emberdotjs",
+   "color": "#e04e39",
+   "fileExtensions": [
+    "gts"
+   ]
+  },
+  {
+   "name": "glsl",
+   "glyph": "si:opengl",
+   "color": "#5586a4",
+   "fileExtensions": [
+    "fp",
+    "frg",
+    "fsh",
+    "fshader",
+    "geo",
+    "geom",
+    "glsl",
+    "glslf",
+    "glslv",
+    "gshader",
+    "rchit",
+    "rmiss",
+    "shader",
+    "tesc",
+    "tese",
+    "vert",
+    "vrx",
+    "vs",
+    "vsh",
+    "vshader"
+   ]
+  },
+  {
+   "name": "glyph",
+   "glyph": "tx:Gl",
+   "color": "#c1ac7f",
+   "fileExtensions": [
+    "glf"
+   ]
+  },
+  {
+   "name": "glyph-bitmap-distribution-format",
+   "glyph": "ms:font_download",
+   "color": "#8a9ba8",
+   "fileExtensions": [
+    "bdf"
+   ]
+  },
+  {
+   "name": "gn",
+   "glyph": "tx:GN",
+   "color": "#4285f4",
+   "fileExtensions": [
+    "gn",
+    "gni"
+   ],
+   "fileNames": [
+    ".gn"
+   ]
+  },
+  {
+   "name": "gno",
+   "glyph": "tx:Gno",
+   "color": "#226c57",
+   "fileExtensions": [
+    "gno"
+   ]
+  },
+  {
+   "name": "gnuplot",
+   "glyph": "tx:Gn",
+   "color": "#f0a9f0",
+   "fileExtensions": [
+    "gnu",
+    "gnuplot",
+    "gp",
+    "p",
+    "plot",
+    "plt"
+   ]
+  },
+  {
+   "name": "go",
+   "glyph": "si:go",
+   "color": "#00add8",
+   "fileExtensions": [
+    "go"
+   ]
+  },
+  {
+   "name": "go-checksums",
+   "glyph": "si:go",
+   "color": "#00add8",
+   "fileNames": [
+    "go.sum",
+    "go.work.sum"
+   ]
+  },
+  {
+   "name": "go-module",
+   "glyph": "si:go",
+   "color": "#00add8",
+   "fileNames": [
+    "go.mod"
+   ]
+  },
+  {
+   "name": "go-template",
+   "glyph": "si:go",
+   "color": "#00add8",
+   "fileExtensions": [
+    "gohtml",
+    "gotmpl",
+    "html.tmpl",
+    "tmpl"
+   ],
+   "fileNames": [
+    "_helpers.tpl"
+   ]
+  },
+  {
+   "name": "go-workspace",
+   "glyph": "si:go",
+   "color": "#00add8",
+   "fileNames": [
+    "go.work"
+   ]
+  },
+  {
+   "name": "godot-resource",
+   "glyph": "si:godotengine",
+   "color": "#478cbf",
+   "fileExtensions": [
+    "gdnlib",
+    "gdns",
+    "tres",
+    "tscn"
+   ],
+   "fileNames": [
+    "project.godot"
+   ]
+  },
+  {
+   "name": "golo",
+   "glyph": "tx:Go",
+   "color": "#88562a",
+   "fileExtensions": [
+    "golo"
+   ]
+  },
+  {
+   "name": "goose",
+   "glyph": "tx:Go",
+   "color": "#40e0d0",
+   "fileExtensions": [
+    "goose"
+   ]
+  },
+  {
+   "name": "gosu",
+   "glyph": "tx:Go",
+   "color": "#82937f",
+   "fileExtensions": [
+    "gst",
+    "gsx",
+    "vark"
+   ]
+  },
+  {
+   "name": "grace",
+   "glyph": "tx:Gr",
+   "color": "#615f8b",
+   "fileExtensions": [
+    "grace"
+   ]
+  },
+  {
+   "name": "gradle",
+   "glyph": "si:gradle",
+   "color": "#5ea9b8",
+   "fileExtensions": [
+    "gradle"
+   ]
+  },
+  {
+   "name": "gradle-kotlin-dsl",
+   "glyph": "si:gradle",
+   "color": "#5ea9b8",
+   "fileExtensions": [
+    "gradle.kts"
+   ]
+  },
+  {
+   "name": "grammatical-framework",
+   "glyph": "tx:GF",
+   "color": "#ff0000",
+   "fileExtensions": [
+    "gf"
+   ]
+  },
+  {
+   "name": "graphql",
+   "glyph": "si:graphql",
+   "color": "#e10098",
+   "fileExtensions": [
+    "gql",
+    "graphql",
+    "graphqls"
+   ]
+  },
+  {
+   "name": "graphviz-dot",
+   "glyph": "ms:account_tree",
+   "color": "#2596be",
+   "fileExtensions": [
+    "dot",
+    "gv"
+   ]
+  },
+  {
+   "name": "groovy",
+   "glyph": "si:apachegroovy",
+   "color": "#4298b8",
+   "fileExtensions": [
+    "groovy",
+    "grt",
+    "gtpl",
+    "gvy"
+   ],
+   "fileNames": [
+    "Jenkinsfile"
+   ]
+  },
+  {
+   "name": "groovy-server-pages",
+   "glyph": "si:apachegroovy",
+   "color": "#4298b8",
+   "fileExtensions": [
+    "gsp"
+   ]
+  },
+  {
+   "name": "gsc",
+   "glyph": "tx:GSC",
+   "color": "#ff6800",
+   "fileExtensions": [
+    "csc",
+    "gsc",
+    "gsh"
+   ]
+  },
+  {
+   "name": "gtkrc",
+   "glyph": "si:gtk",
+   "color": "#7fe719",
+   "fileExtensions": [
+    "gtkrc"
+   ],
+   "fileNames": [
+    "gtkrc",
+    "gtkrc-2.0"
+   ]
+  },
+  {
+   "name": "hack",
+   "glyph": "tx:Ha",
+   "color": "#878787",
+   "fileExtensions": [
+    "hack",
+    "hhi"
+   ]
+  },
+  {
+   "name": "haml",
+   "glyph": "tx:Ha",
+   "color": "#ece2a9",
+   "fileExtensions": [
+    "haml",
+    "haml.deface"
+   ]
+  },
+  {
+   "name": "handlebars",
+   "glyph": "si:handlebarsdotjs",
+   "color": "#f7931e",
+   "fileExtensions": [
+    "handlebars",
+    "hbs"
+   ]
+  },
+  {
+   "name": "haproxy",
+   "glyph": "si:haproxy",
+   "color": "#169bd6",
+   "fileNames": [
+    "haproxy.cfg"
+   ]
+  },
+  {
+   "name": "harbour",
+   "glyph": "tx:Ha",
+   "color": "#0e60e3",
+   "fileExtensions": [
+    "hb"
+   ]
+  },
+  {
+   "name": "hare",
+   "glyph": "tx:Ha",
+   "color": "#9d7424",
+   "fileExtensions": [
+    "ha"
+   ]
+  },
+  {
+   "name": "haskell",
+   "glyph": "si:haskell",
+   "color": "#8f6fc1",
+   "fileExtensions": [
+    "hs",
+    "hs-boot",
+    "hsc"
+   ]
+  },
+  {
+   "name": "haxe",
+   "glyph": "si:haxe",
+   "color": "#ea8220",
+   "fileExtensions": [
+    "hx",
+    "hxsl"
+   ]
+  },
+  {
+   "name": "hcl",
+   "glyph": "si:terraform",
+   "color": "#844fba",
+   "fileExtensions": [
+    "hcl",
+    "nomad",
+    "tf",
+    "tfvars",
+    "tofu",
+    "workflow"
+   ]
+  },
+  {
+   "name": "hip",
+   "glyph": "tx:HIP",
+   "color": "#4f3a4f",
+   "fileExtensions": [
+    "hip"
+   ]
+  },
+  {
+   "name": "hiveql",
+   "glyph": "si:apachehive",
+   "color": "#e0c412",
+   "fileExtensions": [
+    "hql",
+    "q"
+   ]
+  },
+  {
+   "name": "hlsl",
+   "glyph": "tx:Hl",
+   "color": "#aace60",
+   "fileExtensions": [
+    "cginc",
+    "fx",
+    "fxh",
+    "hlsl",
+    "hlsli"
+   ]
+  },
+  {
+   "name": "hocon",
+   "glyph": "tx:Ho",
+   "color": "#9ff8ee",
+   "fileExtensions": [
+    "hocon"
+   ],
+   "fileNames": [
+    ".scalafix.conf",
+    ".scalafmt.conf"
+   ]
+  },
+  {
+   "name": "holyc",
+   "glyph": "tx:Ho",
+   "color": "#ffefaf",
+   "fileExtensions": [
+    "hc"
+   ]
+  },
+  {
+   "name": "hoon",
+   "glyph": "tx:Ho",
+   "color": "#00b171",
+   "fileExtensions": [
+    "hoon"
+   ]
+  },
+  {
+   "name": "hosts-file",
+   "glyph": "ms:dns",
+   "color": "#308888",
+   "fileNames": [
+    "HOSTS",
+    "hosts.txt"
+   ]
+  },
+  {
+   "name": "html",
+   "glyph": "si:html5",
+   "color": "#e34f26",
+   "fileExtensions": [
+    "hta",
+    "htm",
+    "html",
+    "html.hl",
+    "xht",
+    "xhtml"
+   ]
+  },
+  {
+   "name": "htmlplusecr",
+   "glyph": "si:crystal",
+   "color": "#a8b0bb",
+   "fileExtensions": [
+    "ecr"
+   ]
+  },
+  {
+   "name": "htmlpluseex",
+   "glyph": "si:phoenixframework",
+   "color": "#fd4f00",
+   "fileExtensions": [
+    "heex",
+    "html.eex",
+    "leex"
+   ]
+  },
+  {
+   "name": "htmlpluserb",
+   "glyph": "si:rubyonrails",
+   "color": "#d30001",
+   "fileExtensions": [
+    "erb",
+    "erb.deface",
+    "rhtml"
+   ]
+  },
+  {
+   "name": "htmlplusphp",
+   "glyph": "si:php",
+   "color": "#777bb4",
+   "fileExtensions": [
+    "phtml"
+   ]
+  },
+  {
+   "name": "htmlplusrazor",
+   "glyph": "si:dotnet",
+   "color": "#8661c5",
+   "fileExtensions": [
+    "cshtml",
+    "razor"
+   ]
+  },
+  {
+   "name": "http",
+   "glyph": "ms:http",
+   "color": "#005c9c",
+   "fileExtensions": [
+    "http"
+   ]
+  },
+  {
+   "name": "hurl",
+   "glyph": "tx:Hu",
+   "color": "#ff0288",
+   "fileExtensions": [
+    "hurl"
+   ]
+  },
+  {
+   "name": "hxml",
+   "glyph": "si:haxe",
+   "color": "#ea8220",
+   "fileExtensions": [
+    "hxml"
+   ]
+  },
+  {
+   "name": "hy",
+   "glyph": "tx:Hy",
+   "color": "#7790b2",
+   "fileExtensions": [
+    "hy"
+   ]
+  },
+  {
+   "name": "icalendar",
+   "glyph": "ms:calendar_month",
+   "color": "#ec564c",
+   "fileExtensions": [
+    "ical",
+    "ics"
+   ]
+  },
+  {
+   "name": "idl",
+   "glyph": "tx:IDL",
+   "color": "#a3522f",
+   "fileExtensions": [
+    "dlm"
+   ]
+  },
+  {
+   "name": "idris",
+   "glyph": "tx:Id",
+   "color": "#b30000",
+   "fileExtensions": [
+    "idr",
+    "lidr"
+   ]
+  },
+  {
+   "name": "ifc",
+   "glyph": "ms:deployed_code",
+   "color": "#7a9cc6",
+   "fileExtensions": [
+    "ifc"
+   ]
+  },
+  {
+   "name": "ignore-list",
+   "glyph": "ms:visibility_off",
+   "color": "#8a9ba8",
+   "fileExtensions": [
+    "gitignore"
+   ],
+   "fileNames": [
+    ".agignore",
+    ".aiexclude",
+    ".aiignore",
+    ".atomignore",
+    ".babelignore",
+    ".bzrignore",
+    ".ckignore",
+    ".clang-format-ignore",
+    ".coffeelintignore",
+    ".cursorignore",
+    ".cvsignore",
+    ".dockerignore",
+    ".easignore",
+    ".eleventyignore",
+    ".elpaignore",
+    ".eslint-ignore",
+    ".eslintignore",
+    ".gitignore",
+    ".ignore",
+    ".markdownlintignore",
+    ".nodemonignore",
+    ".npmignore",
+    ".nxignore",
+    ".prettierignore",
+    ".rgignore",
+    ".stow-local-ignore",
+    ".stylelintignore",
+    ".vercelignore",
+    ".vscodeignore",
+    "gitignore_global",
+    "gitignore-global"
+   ]
+  },
+  {
+   "name": "igor-pro",
+   "glyph": "tx:IP",
+   "color": "#0000cc",
+   "fileExtensions": [
+    "ipf"
+   ]
+  },
+  {
+   "name": "il-assembly",
+   "glyph": "tx:IA",
+   "color": "#512bd4",
+   "fileExtensions": [
+    "il"
+   ]
+  },
+  {
+   "name": "imagej-macro",
+   "glyph": "tx:IM",
+   "color": "#99aaff",
+   "fileExtensions": [
+    "ijm"
+   ]
+  },
+  {
+   "name": "imba",
+   "glyph": "tx:Im",
+   "color": "#16cec6",
+   "fileExtensions": [
+    "imba"
+   ]
+  },
+  {
+   "name": "imhex-pattern-language",
+   "glyph": "tx:IPL",
+   "color": "#3a6be0",
+   "fileExtensions": [
+    "hexpat"
+   ]
+  },
+  {
+   "name": "indent-profile",
+   "glyph": "tx:IP",
+   "color": "#54463a",
+   "fileNames": [
+    ".indent.pro"
+   ]
+  },
+  {
+   "name": "inform-7",
+   "glyph": "tx:I7",
+   "color": "#7a9cc6",
+   "fileExtensions": [
+    "i7x",
+    "ni"
+   ]
+  },
+  {
+   "name": "ini",
+   "glyph": "ms:settings",
+   "color": "#8a9ba8",
+   "fileExtensions": [
+    "cfg",
+    "cnf",
+    "container",
+    "dof",
+    "ini",
+    "lektorproject",
+    "mount",
+    "network",
+    "prefs",
+    "service",
+    "socket",
+    "target",
+    "timer",
+    "url"
+   ],
+   "fileNames": [
+    ".buckconfig",
+    ".codespellrc",
+    ".coveragerc",
+    ".flake8",
+    ".gitreview",
+    ".perlcriticrc",
+    ".pylintrc",
+    "buildozer.spec",
+    "pylintrc",
+    "vlcrc"
+   ]
+  },
+  {
+   "name": "ink",
+   "glyph": "tx:Ink",
+   "color": "#e05a4f",
+   "fileExtensions": [
+    "ink"
+   ]
+  },
+  {
+   "name": "inno-setup",
+   "glyph": "tx:IS",
+   "color": "#264b99",
+   "fileExtensions": [
+    "isl",
+    "iss"
+   ]
+  },
+  {
+   "name": "io",
+   "glyph": "tx:Io",
+   "color": "#a9188d",
+   "fileExtensions": [
+    "io"
+   ]
+  },
+  {
+   "name": "ioke",
+   "glyph": "tx:Io",
+   "color": "#078193",
+   "fileExtensions": [
+    "ik"
+   ]
+  },
+  {
+   "name": "irc-log",
+   "glyph": "ms:chat",
+   "color": "#8a9ba8",
+   "fileExtensions": [
+    "irclog",
+    "weechatlog"
+   ]
+  },
+  {
+   "name": "isabelle",
+   "glyph": "tx:Is",
+   "color": "#fefe00",
+   "fileExtensions": [
+    "thy"
+   ]
+  },
+  {
+   "name": "isabelle-root",
+   "glyph": "tx:IR",
+   "color": "#fefe00",
+   "fileNames": [
+    "ROOT"
+   ]
+  },
+  {
+   "name": "ispc",
+   "glyph": "tx:Is",
+   "color": "#2d68b1",
+   "fileExtensions": [
+    "ispc"
+   ]
+  },
+  {
+   "name": "j",
+   "glyph": "tx:J",
+   "color": "#9eedff",
+   "fileExtensions": [
+    "ijs"
+   ]
+  },
+  {
+   "name": "jac",
+   "glyph": "tx:Jac",
+   "color": "#fc792d",
+   "fileExtensions": [
+    "jac"
+   ]
+  },
+  {
+   "name": "jai",
+   "glyph": "tx:Jai",
+   "color": "#ab8b4b",
+   "fileExtensions": [
+    "jai"
+   ]
+  },
+  {
+   "name": "janet",
+   "glyph": "tx:Ja",
+   "color": "#0886a5",
+   "fileExtensions": [
+    "janet"
+   ]
+  },
+  {
+   "name": "jar-manifest",
+   "glyph": "si:openjdk",
+   "color": "#b07219",
+   "fileNames": [
+    "MANIFEST.MF"
+   ]
+  },
+  {
+   "name": "jasmin",
+   "glyph": "tx:Ja",
+   "color": "#d03600",
+   "fileExtensions": [
+    "j"
+   ]
+  },
+  {
+   "name": "java",
+   "glyph": "si:openjdk",
+   "color": "#e76f00",
+   "fileExtensions": [
+    "jav",
+    "java",
+    "jsh"
+   ]
+  },
+  {
+   "name": "java-properties",
+   "glyph": "ms:settings",
+   "color": "#b07219",
+   "fileExtensions": [
+    "properties"
+   ]
+  },
+  {
+   "name": "java-server-pages",
+   "glyph": "si:openjdk",
+   "color": "#e76f00",
+   "fileExtensions": [
+    "jsp",
+    "tag"
+   ]
+  },
+  {
+   "name": "java-template-engine",
+   "glyph": "tx:JTE",
+   "color": "#2a6277",
+   "fileExtensions": [
+    "jte"
+   ]
+  },
+  {
+   "name": "javascript",
+   "glyph": "si:javascript",
+   "color": "#f7df1e",
+   "fileExtensions": [
+    "_js",
+    "bones",
+    "cjs",
+    "es",
+    "es6",
+    "frag",
+    "gs",
+    "jake",
+    "javascript",
+    "js",
+    "jsb",
+    "jscad",
+    "jsfl",
+    "jslib",
+    "jsm",
+    "jspre",
+    "jss",
+    "jsx",
+    "mjs",
+    "njs",
+    "pac",
+    "sjs",
+    "ssjs",
+    "xsjs",
+    "xsjslib"
+   ],
+   "fileNames": [
+    "Jakefile"
+   ]
+  },
+  {
+   "name": "javascriptpluserb",
+   "glyph": "si:javascript",
+   "color": "#f7df1e",
+   "fileExtensions": [
+    "js.erb"
+   ]
+  },
+  {
+   "name": "jcl",
+   "glyph": "tx:JCL",
+   "color": "#d90e09",
+   "fileExtensions": [
+    "jcl"
+   ]
+  },
+  {
+   "name": "jest-snapshot",
+   "glyph": "si:jest",
+   "color": "#c21325",
+   "fileExtensions": [
+    "snap"
+   ]
+  },
+  {
+   "name": "jetbrains-mps",
+   "glyph": "tx:JM",
+   "color": "#21d789",
+   "fileExtensions": [
+    "mpl",
+    "mps",
+    "msd"
+   ]
+  },
+  {
+   "name": "jflex",
+   "glyph": "tx:Jf",
+   "color": "#dbca00",
+   "fileExtensions": [
+    "flex",
+    "jflex"
+   ]
+  },
+  {
+   "name": "jinja",
+   "glyph": "si:jinja",
+   "color": "#b41717",
+   "fileExtensions": [
+    "j2",
+    "jinja",
+    "jinja2"
+   ]
+  },
+  {
+   "name": "jison",
+   "glyph": "tx:Ji",
+   "color": "#56b3cb",
+   "fileExtensions": [
+    "jison"
+   ]
+  },
+  {
+   "name": "jison-lex",
+   "glyph": "tx:JL",
+   "color": "#56b3cb",
+   "fileExtensions": [
+    "jisonlex"
+   ]
+  },
+  {
+   "name": "jolie",
+   "glyph": "tx:Jo",
+   "color": "#843179",
+   "fileExtensions": [
+    "iol",
+    "ol"
+   ]
+  },
+  {
+   "name": "jq",
+   "glyph": "tx:jq",
+   "color": "#c7254e",
+   "fileExtensions": [
+    "jq"
+   ]
+  },
+  {
+   "name": "json",
+   "glyph": "si:json",
+   "color": "#e8a33d",
+   "fileExtensions": [
+    "4dform",
+    "4dproject",
+    "avsc",
+    "geojson",
+    "gltf",
+    "har",
+    "json",
+    "json-tmlanguage",
+    "json.example",
+    "jsonl",
+    "mcmeta",
+    "sarif",
+    "slnlaunch",
+    "tfstate",
+    "tfstate.backup",
+    "topojson",
+    "webapp",
+    "webmanifest",
+    "yyp"
+   ],
+   "fileNames": [
+    ".all-contributorsrc",
+    ".arcconfig",
+    ".auto-changelog",
+    ".autorc",
+    ".c8rc",
+    ".htmlhintrc",
+    ".imgbotconfig",
+    ".nycrc",
+    ".releaserc",
+    ".secrets.baseline",
+    ".tern-config",
+    ".tern-project",
+    ".watchmanconfig",
+    "bun.lock",
+    "composer.lock",
+    "deno.lock",
+    "flake.lock",
+    "mcmod.info",
+    "MODULE.bazel.lock",
+    "Package.resolved",
+    "Pipfile.lock"
+   ]
+  },
+  {
+   "name": "json-with-comments",
+   "glyph": "si:json",
+   "color": "#e8a33d",
+   "fileExtensions": [
+    "code-snippets",
+    "code-workspace",
+    "hujson",
+    "jsonc",
+    "sublime_metrics",
+    "sublime_session",
+    "sublime-build",
+    "sublime-color-scheme",
+    "sublime-commands",
+    "sublime-completions",
+    "sublime-keymap",
+    "sublime-macro",
+    "sublime-menu",
+    "sublime-mousemap",
+    "sublime-project",
+    "sublime-settings",
+    "sublime-theme",
+    "sublime-workspace",
+    "tsconfig.json"
+   ],
+   "fileNames": [
+    ".babelrc",
+    ".devcontainer.json",
+    ".eslintrc",
+    ".eslintrc.json",
+    ".jscsrc",
+    ".jshintrc",
+    ".jslintrc",
+    ".oxlintrc.json",
+    ".swcrc",
+    "api-extractor.json",
+    "devcontainer.json",
+    "jsconfig.json",
+    "language-configuration.json",
+    "tsconfig.json",
+    "tslint.json"
+   ]
+  },
+  {
+   "name": "json5",
+   "glyph": "si:json",
+   "color": "#e8a33d",
+   "fileExtensions": [
+    "json5"
+   ]
+  },
+  {
+   "name": "jsonld",
+   "glyph": "si:json",
+   "color": "#4d8fd1",
+   "fileExtensions": [
+    "jsonld"
+   ]
+  },
+  {
+   "name": "jsonnet",
+   "glyph": "tx:Js",
+   "color": "#2b7fd0",
+   "fileExtensions": [
+    "jsonnet",
+    "libsonnet"
+   ]
+  },
+  {
+   "name": "julia",
+   "glyph": "si:julia",
+   "color": "#9558b2",
+   "fileExtensions": [
+    "jl"
+   ]
+  },
+  {
+   "name": "jupyter-notebook",
+   "glyph": "si:jupyter",
+   "color": "#f37626",
+   "fileExtensions": [
+    "ipynb"
+   ],
+   "fileNames": [
+    "Notebook"
+   ]
+  },
+  {
+   "name": "just",
+   "glyph": "si:just",
+   "color": "#b8a36c",
+   "fileExtensions": [
+    "just"
+   ],
+   "fileNames": [
+    ".JUSTFILE",
+    "JUSTFILE"
+   ]
+  },
+  {
+   "name": "kaitai-struct",
+   "glyph": "tx:KS",
+   "color": "#773b37",
+   "fileExtensions": [
+    "ksy"
+   ]
+  },
+  {
+   "name": "kakounescript",
+   "glyph": "tx:Ka",
+   "color": "#6f8042",
+   "fileExtensions": [
+    "kak"
+   ],
+   "fileNames": [
+    "kakrc"
+   ]
+  },
+  {
+   "name": "kcl",
+   "glyph": "tx:KCL",
+   "color": "#7aba6a",
+   "fileExtensions": [
+    "k"
+   ],
+   "fileNames": [
+    "kcl.mod",
+    "kcl.mod.lock"
+   ]
+  },
+  {
+   "name": "kdl",
+   "glyph": "tx:KDL",
+   "color": "#ffb3b3",
+   "fileExtensions": [
+    "kdl"
+   ]
+  },
+  {
+   "name": "kerboscript",
+   "glyph": "tx:Ke",
+   "color": "#41adf0",
+   "fileExtensions": [
+    "ks"
+   ]
+  },
+  {
+   "name": "kerml",
+   "glyph": "tx:Ke",
+   "color": "#5c6bc0",
+   "fileExtensions": [
+    "kerml"
+   ]
+  },
+  {
+   "name": "kicad-layout",
+   "glyph": "si:kicad",
+   "color": "#5a74d0",
+   "fileExtensions": [
+    "kicad_mod",
+    "kicad_pcb",
+    "kicad_wks"
+   ],
+   "fileNames": [
+    "fp-lib-table"
+   ]
+  },
+  {
+   "name": "kicad-schematic",
+   "glyph": "si:kicad",
+   "color": "#5a74d0",
+   "fileExtensions": [
+    "kicad_sch",
+    "kicad_sym"
+   ]
+  },
+  {
+   "name": "kit",
+   "glyph": "tx:Kit",
+   "color": "#7a9cc6",
+   "fileExtensions": [
+    "kit"
+   ]
+  },
+  {
+   "name": "koka",
+   "glyph": "tx:Ko",
+   "color": "#215166",
+   "fileExtensions": [
+    "kk"
+   ]
+  },
+  {
+   "name": "kotlin",
+   "glyph": "si:kotlin",
+   "color": "#7f52ff",
+   "fileExtensions": [
+    "kt",
+    "ktm",
+    "kts"
+   ]
+  },
+  {
+   "name": "krl",
+   "glyph": "tx:KRL",
+   "color": "#28430a",
+   "fileExtensions": [
+    "krl"
+   ]
+  },
+  {
+   "name": "kusto",
+   "glyph": "tx:Ku",
+   "color": "#0078d4",
+   "fileExtensions": [
+    "csl",
+    "kql"
+   ]
+  },
+  {
+   "name": "kvlang",
+   "glyph": "tx:Kv",
+   "color": "#1da6e0",
+   "fileExtensions": [
+    "kv"
+   ]
+  },
+  {
+   "name": "labview",
+   "glyph": "si:labview",
+   "color": "#e8c400",
+   "fileExtensions": [
+    "lvclass",
+    "lvlib",
+    "lvproj"
+   ]
+  },
+  {
+   "name": "langium",
+   "glyph": "tx:La",
+   "color": "#2c8c87",
+   "fileExtensions": [
+    "langium"
+   ]
+  },
+  {
+   "name": "lark",
+   "glyph": "tx:La",
+   "color": "#2980b9",
+   "fileExtensions": [
+    "lark"
+   ]
+  },
+  {
+   "name": "lasso",
+   "glyph": "tx:La",
+   "color": "#999999",
+   "fileExtensions": [
+    "las",
+    "lasso",
+    "lasso8",
+    "lasso9"
+   ]
+  },
+  {
+   "name": "latte",
+   "glyph": "si:nette",
+   "color": "#3484d2",
+   "fileExtensions": [
+    "latte"
+   ]
+  },
+  {
+   "name": "lean",
+   "glyph": "tx:Le",
+   "color": "#3d6ac9",
+   "fileExtensions": [
+    "hlean"
+   ]
+  },
+  {
+   "name": "lean-4",
+   "glyph": "tx:L4",
+   "color": "#5f87bf",
+   "fileExtensions": [
+    "lean"
+   ]
+  },
+  {
+   "name": "leo",
+   "glyph": "tx:Leo",
+   "color": "#c4ffc2",
+   "fileExtensions": [
+    "leo"
+   ]
+  },
+  {
+   "name": "less",
+   "glyph": "si:less",
+   "color": "#4a72b0",
+   "fileExtensions": [
+    "less"
+   ]
+  },
+  {
+   "name": "lex",
+   "glyph": "tx:Lex",
+   "color": "#dbca00",
+   "fileExtensions": [
+    "l",
+    "lex"
+   ],
+   "fileNames": [
+    "Lexer.x"
+   ]
+  },
+  {
+   "name": "lfe",
+   "glyph": "tx:LFE",
+   "color": "#4c3023",
+   "fileExtensions": [
+    "lfe"
+   ]
+  },
+  {
+   "name": "ligolang",
+   "glyph": "tx:Li",
+   "color": "#0e74ff",
+   "fileExtensions": [
+    "ligo"
+   ]
+  },
+  {
+   "name": "lilypond",
+   "glyph": "tx:Li",
+   "color": "#9ccc7c",
+   "fileExtensions": [
+    "ily",
+    "ly"
+   ]
+  },
+  {
+   "name": "linker-script",
+   "glyph": "tx:LS",
+   "color": "#8a9ba8",
+   "fileExtensions": [
+    "ld",
+    "lds",
+    "x"
+   ],
+   "fileNames": [
+    "ld.script"
+   ]
+  },
+  {
+   "name": "liquid",
+   "glyph": "si:shopify",
+   "color": "#67b8de",
+   "fileExtensions": [
+    "liquid"
+   ]
+  },
+  {
+   "name": "liquidsoap",
+   "glyph": "tx:Li",
+   "color": "#990066",
+   "fileExtensions": [
+    "liq"
+   ]
+  },
+  {
+   "name": "literate-agda",
+   "glyph": "tx:LA",
+   "color": "#315665",
+   "fileExtensions": [
+    "lagda"
+   ]
+  },
+  {
+   "name": "literate-coffeescript",
+   "glyph": "si:coffeescript",
+   "color": "#3e7cbf",
+   "fileExtensions": [
+    "coffee.md",
+    "litcoffee"
+   ]
+  },
+  {
+   "name": "literate-haskell",
+   "glyph": "si:haskell",
+   "color": "#8f6fc1",
+   "fileExtensions": [
+    "lhs"
+   ]
+  },
+  {
+   "name": "livecode-script",
+   "glyph": "tx:LS",
+   "color": "#0c5ba5",
+   "fileExtensions": [
+    "livecodescript"
+   ]
+  },
+  {
+   "name": "livescript",
+   "glyph": "tx:Li",
+   "color": "#499886",
+   "fileExtensions": [
+    "_ls",
+    "ls"
+   ],
+   "fileNames": [
+    "Slakefile"
+   ]
+  },
+  {
+   "name": "llvm",
+   "glyph": "si:llvm",
+   "color": "#8293b9",
+   "fileExtensions": [
+    "ll"
+   ]
+  },
+  {
+   "name": "llvm-tablegen",
+   "glyph": "si:llvm",
+   "color": "#8293b9",
+   "fileExtensions": [
+    "td"
+   ]
+  },
+  {
+   "name": "lobster",
+   "glyph": "tx:Lo",
+   "color": "#f95428",
+   "fileExtensions": [
+    "lobster"
+   ]
+  },
+  {
+   "name": "logos",
+   "glyph": "tx:Lo",
+   "color": "#7a9cc6",
+   "fileExtensions": [
+    "xi",
+    "xm"
+   ]
+  },
+  {
+   "name": "logtalk",
+   "glyph": "tx:Lo",
+   "color": "#295b9a",
+   "fileExtensions": [
+    "lgt",
+    "logtalk"
+   ]
+  },
+  {
+   "name": "lolcode",
+   "glyph": "tx:Lo",
+   "color": "#cc9900",
+   "fileExtensions": [
+    "lol"
+   ]
+  },
+  {
+   "name": "lookml",
+   "glyph": "si:looker",
+   "color": "#4285f4",
+   "fileExtensions": [
+    "lkml",
+    "lookml"
+   ]
+  },
+  {
+   "name": "lsfusion",
+   "glyph": "tx:Ls",
+   "color": "#2dc1f7",
+   "fileExtensions": [
+    "lsf"
+   ]
+  },
+  {
+   "name": "lsl",
+   "glyph": "tx:LSL",
+   "color": "#3d9970",
+   "fileExtensions": [
+    "lsl",
+    "lslp"
+   ]
+  },
+  {
+   "name": "lua",
+   "glyph": "si:lua",
+   "color": "#4f74d2",
+   "fileExtensions": [
+    "fcgi",
+    "lua",
+    "nse",
+    "p8",
+    "pd_lua",
+    "rbxs",
+    "rockspec",
+    "wlua"
+   ],
+   "fileNames": [
+    ".luacheckrc"
+   ]
+  },
+  {
+   "name": "luau",
+   "glyph": "si:luau",
+   "color": "#00a2ff",
+   "fileExtensions": [
+    "luau"
+   ]
+  },
+  {
+   "name": "m",
+   "glyph": "tx:M",
+   "color": "#7a9cc6",
+   "fileExtensions": [
+    "mumps"
+   ]
+  },
+  {
+   "name": "m3u",
+   "glyph": "ms:queue_music",
+   "color": "#179c7d",
+   "fileExtensions": [
+    "m3u",
+    "m3u8"
+   ]
+  },
+  {
+   "name": "m4",
+   "glyph": "tx:M4",
+   "color": "#7a9cc6",
+   "fileExtensions": [
+    "m4",
+    "mc"
+   ]
+  },
+  {
+   "name": "m4sugar",
+   "glyph": "tx:M4",
+   "color": "#7a9cc6",
+   "fileNames": [
+    "configure.ac"
+   ]
+  },
+  {
+   "name": "macaulay2",
+   "glyph": "tx:Ma",
+   "color": "#d8ffff",
+   "fileExtensions": [
+    "m2"
+   ]
+  },
+  {
+   "name": "makefile",
+   "glyph": "ms:build",
+   "color": "#6fa82f",
+   "fileExtensions": [
+    "mak",
+    "make",
+    "makefile",
+    "mk",
+    "mkfile"
+   ],
+   "fileNames": [
+    "BSDmakefile",
+    "GNUmakefile",
+    "Kbuild",
+    "Makefile",
+    "Makefile.am",
+    "Makefile.boot",
+    "Makefile.frag",
+    "Makefile.in",
+    "Makefile.inc",
+    "Makefile.pc",
+    "makefile.sco",
+    "Makefile.wat",
+    "mkfile"
+   ]
+  },
+  {
+   "name": "mako",
+   "glyph": "tx:Ma",
+   "color": "#7e858d",
+   "fileExtensions": [
+    "mako",
+    "mao"
+   ]
+  },
+  {
+   "name": "maple",
+   "glyph": "tx:Ma",
+   "color": "#00476d",
+   "fileExtensions": [
+    "maple"
+   ]
+  },
+  {
+   "name": "markdown",
+   "glyph": "si:markdown",
+   "color": "#42a5f5",
+   "fileExtensions": [
+    "livemd",
+    "markdown",
+    "md",
+    "mdown",
+    "mdwn",
+    "mkd",
+    "mkdn",
+    "mkdown",
+    "ronn",
+    "workbook"
+   ],
+   "fileNames": [
+    "contents.lr"
+   ]
+  },
+  {
+   "name": "marko",
+   "glyph": "si:marko",
+   "color": "#cc0067",
+   "fileExtensions": [
+    "marko"
+   ]
+  },
+  {
+   "name": "mask",
+   "glyph": "tx:Ma",
+   "color": "#f97732",
+   "fileExtensions": [
+    "mask"
+   ]
+  },
+  {
+   "name": "matlab",
+   "glyph": "tx:M",
+   "color": "#e16737",
+   "fileExtensions": [
+    "matlab"
+   ]
+  },
+  {
+   "name": "maven-pom",
+   "glyph": "si:apachemaven",
+   "color": "#c71a36",
+   "fileNames": [
+    "pom.xml"
+   ]
+  },
+  {
+   "name": "max",
+   "glyph": "si:max",
+   "color": "#c4a79c",
+   "fileExtensions": [
+    "maxhelp",
+    "maxpat",
+    "maxproj",
+    "mxt",
+    "pat"
+   ]
+  },
+  {
+   "name": "maxscript",
+   "glyph": "tx:Ma",
+   "color": "#00a6a6",
+   "fileExtensions": [
+    "mcr",
+    "ms"
+   ]
+  },
+  {
+   "name": "mcfunction",
+   "glyph": "tx:Mc",
+   "color": "#e22837",
+   "fileExtensions": [
+    "mcfunction"
+   ]
+  },
+  {
+   "name": "mdsvex",
+   "glyph": "si:svelte",
+   "color": "#ff3e00",
+   "fileExtensions": [
+    "svx"
+   ]
+  },
+  {
+   "name": "mdx",
+   "glyph": "si:mdx",
+   "color": "#f9ac00",
+   "fileExtensions": [
+    "mdx"
+   ]
+  },
+  {
+   "name": "mercury",
+   "glyph": "tx:Me",
+   "color": "#ff2b2b",
+   "fileExtensions": [
+    "moo"
+   ]
+  },
+  {
+   "name": "mermaid",
+   "glyph": "si:mermaid",
+   "color": "#ff3670",
+   "fileExtensions": [
+    "mermaid",
+    "mmd"
+   ]
+  },
+  {
+   "name": "meson",
+   "glyph": "tx:Me",
+   "color": "#7a6ec9",
+   "fileNames": [
+    "meson_options.txt",
+    "meson.build"
+   ]
+  },
+  {
+   "name": "metafont",
+   "glyph": "tx:Me",
+   "color": "#8a4a2b",
+   "fileExtensions": [
+    "mf"
+   ]
+  },
+  {
+   "name": "metal",
+   "glyph": "tx:Me",
+   "color": "#8f14e9",
+   "fileExtensions": [
+    "metal"
+   ]
+  },
+  {
+   "name": "metapost",
+   "glyph": "tx:Me",
+   "color": "#2b6cb0",
+   "fileExtensions": [
+    "mp"
+   ]
+  },
+  {
+   "name": "metta",
+   "glyph": "tx:Me",
+   "color": "#6a5acd",
+   "fileExtensions": [
+    "metta"
+   ]
+  },
+  {
+   "name": "microsoft-visual-studio-solution",
+   "glyph": "si:dotnet",
+   "color": "#8661c5",
+   "fileExtensions": [
+    "sln"
+   ]
+  },
+  {
+   "name": "minid",
+   "glyph": "tx:Mi",
+   "color": "#7a9cc6",
+   "fileExtensions": [
+    "minid"
+   ]
+  },
+  {
+   "name": "minizinc",
+   "glyph": "tx:Mi",
+   "color": "#06a9e6",
+   "fileExtensions": [
+    "mzn"
+   ]
+  },
+  {
+   "name": "minizinc-data",
+   "glyph": "tx:MD",
+   "color": "#8a9ba8",
+   "fileExtensions": [
+    "dzn"
+   ]
+  },
+  {
+   "name": "mint",
+   "glyph": "tx:Mi",
+   "color": "#02b046",
+   "fileExtensions": [
+    "mint"
+   ]
+  },
+  {
+   "name": "mirah",
+   "glyph": "tx:Mi",
+   "color": "#c7a938",
+   "fileExtensions": [
+    "druby",
+    "duby",
+    "mirah"
+   ]
+  },
+  {
+   "name": "mirc-script",
+   "glyph": "tx:MS",
+   "color": "#3d57c3",
+   "fileExtensions": [
+    "mrc"
+   ]
+  },
+  {
+   "name": "mlir",
+   "glyph": "si:llvm",
+   "color": "#5ec4dd",
+   "fileExtensions": [
+    "mlir"
+   ]
+  },
+  {
+   "name": "modelica",
+   "glyph": "tx:Mo",
+   "color": "#de1d31",
+   "fileExtensions": [
+    "mo"
+   ]
+  },
+  {
+   "name": "modula-3",
+   "glyph": "tx:M3",
+   "color": "#223388",
+   "fileExtensions": [
+    "i3",
+    "ig",
+    "m3",
+    "mg"
+   ]
+  },
+  {
+   "name": "module-management-system",
+   "glyph": "tx:MMS",
+   "color": "#8a9ba8",
+   "fileExtensions": [
+    "mmk",
+    "mms"
+   ],
+   "fileNames": [
+    "descrip.mmk",
+    "descrip.mms"
+   ]
+  },
+  {
+   "name": "mojo",
+   "glyph": "tx:Mo",
+   "color": "#ff4c1f",
+   "fileExtensions": [
+    "mojo"
+   ]
+  },
+  {
+   "name": "monkey",
+   "glyph": "tx:Mo",
+   "color": "#7a9cc6",
+   "fileExtensions": [
+    "monkey",
+    "monkey2"
+   ]
+  },
+  {
+   "name": "moonbit",
+   "glyph": "tx:Mo",
+   "color": "#b92381",
+   "fileExtensions": [
+    "mbt"
+   ],
+   "fileNames": [
+    "moon.mod",
+    "moon.pkg",
+    "pkg.generated.mbti"
+   ]
+  },
+  {
+   "name": "moonscript",
+   "glyph": "tx:Mo",
+   "color": "#ff4585",
+   "fileExtensions": [
+    "moon"
+   ]
+  },
+  {
+   "name": "motoko",
+   "glyph": "si:internetcomputer",
+   "color": "#fbb03b"
+  },
+  {
+   "name": "motorola-68k-assembly",
+   "glyph": "tx:68K",
+   "color": "#005daa",
+   "fileExtensions": [
+    "x68"
+   ]
+  },
+  {
+   "name": "move",
+   "glyph": "tx:Mo",
+   "color": "#4cb8a8",
+   "fileExtensions": [
+    "move"
+   ]
+  },
+  {
+   "name": "mql4",
+   "glyph": "tx:Mq",
+   "color": "#62a8d6",
+   "fileExtensions": [
+    "mq4",
+    "mqh"
+   ]
+  },
+  {
+   "name": "mql5",
+   "glyph": "tx:Mq",
+   "color": "#4a76b8",
+   "fileExtensions": [
+    "mq5"
+   ]
+  },
+  {
+   "name": "mtml",
+   "glyph": "tx:Mt",
+   "color": "#b7e1f4",
+   "fileExtensions": [
+    "mtml"
+   ]
+  },
+  {
+   "name": "muf",
+   "glyph": "tx:MUF",
+   "color": "#7a9cc6",
+   "fileExtensions": [
+    "muf"
+   ]
+  },
+  {
+   "name": "mupad",
+   "glyph": "tx:Mu",
+   "color": "#244963",
+   "fileExtensions": [
+    "mu"
+   ]
+  },
+  {
+   "name": "muse",
+   "glyph": "tx:Mu",
+   "color": "#7d8c99",
+   "fileExtensions": [
+    "muse"
+   ]
+  },
+  {
+   "name": "mustache",
+   "glyph": "tx:Mu",
+   "color": "#9a7b5b",
+   "fileExtensions": [
+    "mustache"
+   ]
+  },
+  {
+   "name": "myghty",
+   "glyph": "tx:My",
+   "color": "#7a9cc6",
+   "fileExtensions": [
+    "myt"
+   ]
+  },
+  {
+   "name": "nanorc",
+   "glyph": "tx:Na",
+   "color": "#2d004d",
+   "fileExtensions": [
+    "nanorc"
+   ],
+   "fileNames": [
+    ".nanorc",
+    "nanorc"
+   ]
+  },
+  {
+   "name": "nasl",
+   "glyph": "tx:Na",
+   "color": "#7a9cc6",
+   "fileExtensions": [
+    "nasl"
+   ]
+  },
+  {
+   "name": "ncl",
+   "glyph": "tx:NCL",
+   "color": "#28431f",
+   "fileExtensions": [
+    "ncl"
+   ]
+  },
+  {
+   "name": "nearley",
+   "glyph": "tx:Ne",
+   "color": "#990000",
+   "fileExtensions": [
+    "ne",
+    "nearley"
+   ]
+  },
+  {
+   "name": "nemerle",
+   "glyph": "tx:Ne",
+   "color": "#3d3c6e",
+   "fileExtensions": [
+    "n"
+   ]
+  },
+  {
+   "name": "neon",
+   "glyph": "si:nette",
+   "color": "#3484d2",
+   "fileExtensions": [
+    "neon"
+   ]
+  },
+  {
+   "name": "nesc",
+   "glyph": "tx:Ne",
+   "color": "#94b0c7",
+   "fileExtensions": [
+    "nc"
+   ]
+  },
+  {
+   "name": "netlinx",
+   "glyph": "tx:Ne",
+   "color": "#0aa0ff",
+   "fileExtensions": [
+    "axi",
+    "axs"
+   ]
+  },
+  {
+   "name": "netlinxpluserb",
+   "glyph": "tx:Ne",
+   "color": "#747faa",
+   "fileExtensions": [
+    "axi.erb",
+    "axs.erb"
+   ]
+  },
+  {
+   "name": "netlogo",
+   "glyph": "tx:Ne",
+   "color": "#ff6375",
+   "fileExtensions": [
+    "nlogo"
+   ]
+  },
+  {
+   "name": "newlisp",
+   "glyph": "tx:Ne",
+   "color": "#87aed7",
+   "fileExtensions": [
+    "nl"
+   ]
+  },
+  {
+   "name": "nextflow",
+   "glyph": "si:nextflow",
+   "color": "#0dc09d",
+   "fileExtensions": [
+    "nf"
+   ],
+   "fileNames": [
+    "nextflow.config"
+   ]
+  },
+  {
+   "name": "nginx",
+   "glyph": "si:nginx",
+   "color": "#009639",
+   "fileExtensions": [
+    "nginx",
+    "nginxconf"
+   ],
+   "fileNames": [
+    "nginx.conf"
+   ]
+  },
+  {
+   "name": "nickel",
+   "glyph": "tx:Ni",
+   "color": "#e0c3fc"
+  },
+  {
+   "name": "nim",
+   "glyph": "si:nim",
+   "color": "#ffc200",
+   "fileExtensions": [
+    "nim",
+    "nim.cfg",
+    "nimble",
+    "nimrod",
+    "nims"
+   ],
+   "fileNames": [
+    "nim.cfg"
+   ]
+  },
+  {
+   "name": "ninja",
+   "glyph": "tx:Ni",
+   "color": "#8a9ba8",
+   "fileExtensions": [
+    "ninja"
+   ]
+  },
+  {
+   "name": "nit",
+   "glyph": "tx:Nit",
+   "color": "#009917",
+   "fileExtensions": [
+    "nit"
+   ]
+  },
+  {
+   "name": "nix",
+   "glyph": "si:nixos",
+   "color": "#5277c3",
+   "fileExtensions": [
+    "nix"
+   ]
+  },
+  {
+   "name": "noir",
+   "glyph": "tx:No",
+   "color": "#9a6be0",
+   "fileExtensions": [
+    "nr"
+   ]
+  },
+  {
+   "name": "npm-config",
+   "glyph": "si:npm",
+   "color": "#cb3837",
+   "fileNames": [
+    ".npmrc"
+   ]
+  },
+  {
+   "name": "nsis",
+   "glyph": "si:nsis",
+   "color": "#01b0f0",
+   "fileExtensions": [
+    "nsh",
+    "nsi"
+   ]
+  },
+  {
+   "name": "nu",
+   "glyph": "tx:Nu",
+   "color": "#c9df40",
+   "fileNames": [
+    "Nukefile"
+   ]
+  },
+  {
+   "name": "numpy",
+   "glyph": "si:numpy",
+   "color": "#4dabcf",
+   "fileExtensions": [
+    "numpy",
+    "numpyw",
+    "numsc"
+   ]
+  },
+  {
+   "name": "nunjucks",
+   "glyph": "si:nunjucks",
+   "color": "#3d8137",
+   "fileExtensions": [
+    "njk"
+   ]
+  },
+  {
+   "name": "nushell",
+   "glyph": "si:nushell",
+   "color": "#4e9a06",
+   "fileExtensions": [
+    "nu"
+   ]
+  },
+  {
+   "name": "nwscript",
+   "glyph": "tx:Nw",
+   "color": "#111522",
+   "fileExtensions": [
+    "nss"
+   ]
+  },
+  {
+   "name": "oberon",
+   "glyph": "tx:Ob",
+   "color": "#7a9cc6",
+   "fileExtensions": [
+    "ob2"
+   ]
+  },
+  {
+   "name": "objdump",
+   "glyph": "tx:Ob",
+   "color": "#8a9ba8",
+   "fileExtensions": [
+    "objdump"
+   ]
+  },
+  {
+   "name": "objective-c",
+   "glyph": "tx:OC",
+   "color": "#438eff",
+   "fileExtensions": [
+    "m"
+   ]
+  },
+  {
+   "name": "objective-cpp",
+   "glyph": "tx:OC+",
+   "color": "#6866fb",
+   "fileExtensions": [
+    "mm"
+   ]
+  },
+  {
+   "name": "objective-j",
+   "glyph": "tx:OJ",
+   "color": "#ff0c5a",
+   "fileExtensions": [
+    "sj"
+   ]
+  },
+  {
+   "name": "ocaml",
+   "glyph": "si:ocaml",
+   "color": "#ec6813",
+   "fileExtensions": [
+    "eliom",
+    "eliomi",
+    "ml",
+    "ml4",
+    "mli",
+    "mll",
+    "mly"
+   ]
+  },
+  {
+   "name": "odin",
+   "glyph": "si:odin",
+   "color": "#3882d2",
+   "fileExtensions": [
+    "odin"
+   ]
+  },
+  {
+   "name": "omgrofl",
+   "glyph": "tx:Om",
+   "color": "#cabbff",
+   "fileExtensions": [
+    "omgrofl"
+   ]
+  },
+  {
+   "name": "omnetpp-msg",
+   "glyph": "tx:OM",
+   "color": "#a0e0a0",
+   "fileExtensions": [
+    "msg"
+   ]
+  },
+  {
+   "name": "omnetpp-ned",
+   "glyph": "tx:ON",
+   "color": "#08607c",
+   "fileExtensions": [
+    "ned"
+   ]
+  },
+  {
+   "name": "ooc",
+   "glyph": "tx:ooc",
+   "color": "#b0b77e",
+   "fileExtensions": [
+    "ooc"
+   ]
+  },
+  {
+   "name": "opa",
+   "glyph": "tx:Opa",
+   "color": "#7a9cc6",
+   "fileExtensions": [
+    "opa"
+   ]
+  },
+  {
+   "name": "opal",
+   "glyph": "tx:Op",
+   "color": "#f7ede0",
+   "fileExtensions": [
+    "opal"
+   ]
+  },
+  {
+   "name": "open-policy-agent",
+   "glyph": "tx:OPA",
+   "color": "#7d9199",
+   "fileExtensions": [
+    "rego"
+   ]
+  },
+  {
+   "name": "opencl",
+   "glyph": "tx:Op",
+   "color": "#ed2e2d",
+   "fileExtensions": [
+    "cl",
+    "opencl"
+   ]
+  },
+  {
+   "name": "openedge-abl",
+   "glyph": "si:progress",
+   "color": "#5ce600"
+  },
+  {
+   "name": "openqasm",
+   "glyph": "tx:Op",
+   "color": "#aa70ff",
+   "fileExtensions": [
+    "qasm"
+   ]
+  },
+  {
+   "name": "openscad",
+   "glyph": "si:openscad",
+   "color": "#e5cd45",
+   "fileExtensions": [
+    "scad"
+   ]
+  },
+  {
+   "name": "openstep-property-list",
+   "glyph": "tx:OPL",
+   "color": "#a8b0bb",
+   "fileExtensions": [
+    "glyphs"
+   ]
+  },
+  {
+   "name": "opentype-feature-file",
+   "glyph": "ms:font_download",
+   "color": "#8a9ba8",
+   "fileExtensions": [
+    "fea"
+   ]
+  },
+  {
+   "name": "option-list",
+   "glyph": "tx:OL",
+   "color": "#476732",
+   "fileNames": [
+    ".ackrc",
+    ".ert-runner",
+    ".perltidyrc",
+    ".rspec",
+    ".yardopts",
+    "ackrc",
+    "mocha.opts"
+   ]
+  },
+  {
+   "name": "org",
+   "glyph": "si:org",
+   "color": "#77aa99",
+   "fileExtensions": [
+    "org"
+   ]
+  },
+  {
+   "name": "overpassql",
+   "glyph": "tx:Ov",
+   "color": "#cce2aa",
+   "fileExtensions": [
+    "overpassql"
+   ]
+  },
+  {
+   "name": "overpy",
+   "glyph": "tx:Ov",
+   "color": "#78b355",
+   "fileExtensions": [
+    "opy"
+   ]
+  },
+  {
+   "name": "ox",
+   "glyph": "tx:Ox",
+   "color": "#7a9cc6",
+   "fileExtensions": [
+    "ox",
+    "oxh",
+    "oxo"
+   ]
+  },
+  {
+   "name": "oxygene",
+   "glyph": "tx:Ox",
+   "color": "#cdd0e3",
+   "fileExtensions": [
+    "oxygene"
+   ]
+  },
+  {
+   "name": "oz",
+   "glyph": "tx:Oz",
+   "color": "#fab738",
+   "fileExtensions": [
+    "oz"
+   ]
+  },
+  {
+   "name": "p4",
+   "glyph": "tx:P4",
+   "color": "#7055b5",
+   "fileExtensions": [
+    "p4"
+   ]
+  },
+  {
+   "name": "pact",
+   "glyph": "tx:Pa",
+   "color": "#f7a8b8",
+   "fileExtensions": [
+    "pact"
+   ]
+  },
+  {
+   "name": "pan",
+   "glyph": "tx:Pan",
+   "color": "#cc0000",
+   "fileExtensions": [
+    "pan"
+   ]
+  },
+  {
+   "name": "papyrus",
+   "glyph": "tx:Pa",
+   "color": "#6600cc",
+   "fileExtensions": [
+    "psc"
+   ]
+  },
+  {
+   "name": "parrot",
+   "glyph": "tx:Pa",
+   "color": "#f3ca0a",
+   "fileExtensions": [
+    "parrot"
+   ]
+  },
+  {
+   "name": "parrot-assembly",
+   "glyph": "tx:PA",
+   "color": "#8a9ba8",
+   "fileExtensions": [
+    "pasm"
+   ]
+  },
+  {
+   "name": "parrot-internal-representation",
+   "glyph": "tx:PIR",
+   "color": "#8a9ba8",
+   "fileExtensions": [
+    "pir"
+   ]
+  },
+  {
+   "name": "pascal",
+   "glyph": "si:delphi",
+   "color": "#e62431",
+   "fileExtensions": [
+    "dfm",
+    "dpr",
+    "lpr",
+    "pas",
+    "pascal"
+   ]
+  },
+  {
+   "name": "pawn",
+   "glyph": "tx:Pa",
+   "color": "#dbb284",
+   "fileExtensions": [
+    "pwn",
+    "sma"
+   ]
+  },
+  {
+   "name": "pddl",
+   "glyph": "tx:Pd",
+   "color": "#0d00ff",
+   "fileExtensions": [
+    "pddl"
+   ]
+  },
+  {
+   "name": "peg-js",
+   "glyph": "tx:PJ",
+   "color": "#3fb34f",
+   "fileExtensions": [
+    "peggy",
+    "pegjs"
+   ]
+  },
+  {
+   "name": "pep8",
+   "glyph": "tx:Pe",
+   "color": "#c76f5b",
+   "fileExtensions": [
+    "pep"
+   ]
+  },
+  {
+   "name": "perl",
+   "glyph": "si:perl",
+   "color": "#39a0d8",
+   "fileExtensions": [
+    "al",
+    "perl",
+    "ph",
+    "pl",
+    "plx",
+    "pm",
+    "psgi",
+    "t"
+   ],
+   "fileNames": [
+    ".latexmkrc",
+    "ack",
+    "cpanfile",
+    "latexmkrc",
+    "Makefile.PL",
+    "Rexfile"
+   ]
+  },
+  {
+   "name": "php",
+   "glyph": "si:php",
+   "color": "#777bb4",
+   "fileExtensions": [
+    "aw",
+    "ctp",
+    "php",
+    "php3",
+    "php4",
+    "php5",
+    "phps",
+    "phpt"
+   ],
+   "fileNames": [
+    ".php",
+    ".php_cs",
+    ".php_cs.dist",
+    "Phakefile"
+   ]
+  },
+  {
+   "name": "pic",
+   "glyph": "tx:Pic",
+   "color": "#7a9cc6",
+   "fileExtensions": [
+    "chem",
+    "pic"
+   ]
+  },
+  {
+   "name": "piglatin",
+   "glyph": "tx:Pi",
+   "color": "#fcd7de",
+   "fileExtensions": [
+    "pig"
+   ]
+  },
+  {
+   "name": "pike",
+   "glyph": "tx:Pi",
+   "color": "#005390",
+   "fileExtensions": [
+    "pike",
+    "pmod"
+   ]
+  },
+  {
+   "name": "pip-requirements",
+   "glyph": "si:pypi",
+   "color": "#3775a9",
+   "fileNames": [
+    "dev-requirements.txt",
+    "requirements-dev.txt",
+    "requirements.lock.txt",
+    "requirements.txt"
+   ]
+  },
+  {
+   "name": "pkg-config",
+   "glyph": "tx:PC",
+   "color": "#8a9ba8",
+   "fileExtensions": [
+    "pc",
+    "pc.in"
+   ]
+  },
+  {
+   "name": "pkl",
+   "glyph": "tx:Pkl",
+   "color": "#6d8fbf",
+   "fileExtensions": [
+    "pkl"
+   ]
+  },
+  {
+   "name": "pl-i",
+   "glyph": "tx:PLI",
+   "color": "#0f62fe",
+   "fileExtensions": [
+    "pl1",
+    "pli"
+   ]
+  },
+  {
+   "name": "plantuml",
+   "glyph": "tx:UML",
+   "color": "#a0b4e0",
+   "fileExtensions": [
+    "iuml",
+    "plantuml",
+    "puml"
+   ]
+  },
+  {
+   "name": "plpgsql",
+   "glyph": "si:postgresql",
+   "color": "#4f8cc9",
+   "fileExtensions": [
+    "pgsql"
+   ]
+  },
+  {
+   "name": "plsql",
+   "glyph": "ms:database",
+   "color": "#d84c3e",
+   "fileExtensions": [
+    "bdy",
+    "fnc",
+    "pck",
+    "pkb",
+    "pks",
+    "plb",
+    "pls",
+    "plsql",
+    "prc",
+    "spc",
+    "tpb",
+    "tps",
+    "trg",
+    "vw"
+   ]
+  },
+  {
+   "name": "pod",
+   "glyph": "tx:Pod",
+   "color": "#5a8fc0",
+   "fileExtensions": [
+    "pod"
+   ]
+  },
+  {
+   "name": "pod-6",
+   "glyph": "tx:P6",
+   "color": "#7c5aed",
+   "fileExtensions": [
+    "pod6"
+   ]
+  },
+  {
+   "name": "pogoscript",
+   "glyph": "tx:Po",
+   "color": "#d80074",
+   "fileExtensions": [
+    "pogo"
+   ]
+  },
+  {
+   "name": "polar",
+   "glyph": "tx:Po",
+   "color": "#ae81ff",
+   "fileExtensions": [
+    "polar"
+   ]
+  },
+  {
+   "name": "pony",
+   "glyph": "tx:Po",
+   "color": "#e5a83a",
+   "fileExtensions": [
+    "pony"
+   ]
+  },
+  {
+   "name": "portugol",
+   "glyph": "tx:Po",
+   "color": "#f8bd00",
+   "fileExtensions": [
+    "por"
+   ]
+  },
+  {
+   "name": "postcss",
+   "glyph": "si:postcss",
+   "color": "#dd3a0a",
+   "fileExtensions": [
+    "pcss",
+    "postcss"
+   ]
+  },
+  {
+   "name": "postscript",
+   "glyph": "tx:Po",
+   "color": "#da291c",
+   "fileExtensions": [
+    "eps",
+    "epsi",
+    "pfa",
+    "ps"
+   ]
+  },
+  {
+   "name": "pov-ray-sdl",
+   "glyph": "tx:PRS",
+   "color": "#6bac65",
+   "fileExtensions": [
+    "pov"
+   ]
+  },
+  {
+   "name": "power-query",
+   "glyph": "tx:PQ",
+   "color": "#d38e0d",
+   "fileExtensions": [
+    "pq"
+   ]
+  },
+  {
+   "name": "powerbuilder",
+   "glyph": "tx:Po",
+   "color": "#8f0f8d",
+   "fileExtensions": [
+    "pbt",
+    "sra",
+    "sru",
+    "srw"
+   ]
+  },
+  {
+   "name": "powershell",
+   "glyph": "ms:terminal",
+   "color": "#3e8ed0",
+   "fileExtensions": [
+    "ps1",
+    "psd1",
+    "psm1"
+   ]
+  },
+  {
+   "name": "praat",
+   "glyph": "tx:Pr",
+   "color": "#c8506d",
+   "fileExtensions": [
+    "praat"
+   ]
+  },
+  {
+   "name": "prisma",
+   "glyph": "si:prisma",
+   "color": "#5a67d8",
+   "fileExtensions": [
+    "prisma"
+   ]
+  },
+  {
+   "name": "processing",
+   "glyph": "si:processingfoundation",
+   "color": "#3a8be0",
+   "fileExtensions": [
+    "pde"
+   ]
+  },
+  {
+   "name": "procfile",
+   "glyph": "tx:Pr",
+   "color": "#9a7cd6",
+   "fileNames": [
+    "Procfile"
+   ]
+  },
+  {
+   "name": "proguard",
+   "glyph": "tx:Pr",
+   "color": "#a4c639",
+   "fileExtensions": [
+    "pro"
+   ]
+  },
+  {
+   "name": "prolog",
+   "glyph": "tx:Pr",
+   "color": "#e66b5b",
+   "fileExtensions": [
+    "prolog",
+    "yap"
+   ]
+  },
+  {
+   "name": "promela",
+   "glyph": "tx:Pr",
+   "color": "#de0000",
+   "fileExtensions": [
+    "pml"
+   ]
+  },
+  {
+   "name": "propeller-spin",
+   "glyph": "tx:PS",
+   "color": "#7fa2a7",
+   "fileExtensions": [
+    "spin"
+   ]
+  },
+  {
+   "name": "protocol-buffer",
+   "glyph": "tx:PB",
+   "color": "#4a90e2",
+   "fileExtensions": [
+    "proto"
+   ]
+  },
+  {
+   "name": "protocol-buffer-text-format",
+   "glyph": "tx:PB",
+   "color": "#6aa7e8",
+   "fileExtensions": [
+    "pbtxt",
+    "textproto",
+    "txtpb"
+   ]
+  },
+  {
+   "name": "public-key",
+   "glyph": "ms:key",
+   "color": "#d4a72c",
+   "fileExtensions": [
+    "pub"
+   ]
+  },
+  {
+   "name": "pug",
+   "glyph": "si:pug",
+   "color": "#a86454",
+   "fileExtensions": [
+    "jade",
+    "pug"
+   ]
+  },
+  {
+   "name": "puppet",
+   "glyph": "si:puppet",
+   "color": "#ffae1a",
+   "fileExtensions": [
+    "pp"
+   ],
+   "fileNames": [
+    "Modulefile"
+   ]
+  },
+  {
+   "name": "pure-data",
+   "glyph": "ms:music_note",
+   "color": "#8a9ba8",
+   "fileExtensions": [
+    "pd"
+   ]
+  },
+  {
+   "name": "purebasic",
+   "glyph": "tx:Pu",
+   "color": "#5a6986",
+   "fileExtensions": [
+    "pb",
+    "pbi"
+   ]
+  },
+  {
+   "name": "purescript",
+   "glyph": "si:purescript",
+   "color": "#8c94a9",
+   "fileExtensions": [
+    "purs"
+   ]
+  },
+  {
+   "name": "pyret",
+   "glyph": "tx:Py",
+   "color": "#ee1e10",
+   "fileExtensions": [
+    "arr"
+   ]
+  },
+  {
+   "name": "python",
+   "glyph": "si:python",
+   "color": "#4b8bbe",
+   "fileExtensions": [
+    "cgi",
+    "gyp",
+    "gypi",
+    "lmi",
+    "py",
+    "py3",
+    "pyde",
+    "pyi",
+    "pyp",
+    "pyt",
+    "pyw",
+    "tac",
+    "vpy",
+    "wsgi",
+    "xpy"
+   ],
+   "fileNames": [
+    ".gclient",
+    "DEPS",
+    "SConscript",
+    "SConstruct",
+    "wscript"
+   ]
+  },
+  {
+   "name": "python-console",
+   "glyph": "si:python",
+   "color": "#4b8bbe"
+  },
+  {
+   "name": "python-traceback",
+   "glyph": "si:python",
+   "color": "#4b8bbe",
+   "fileExtensions": [
+    "pytb"
+   ]
+  },
+  {
+   "name": "qsharp",
+   "glyph": "tx:Q#",
+   "color": "#fed659",
+   "fileExtensions": [
+    "qs"
+   ]
+  },
+  {
+   "name": "qmake",
+   "glyph": "si:qt",
+   "color": "#41cd52",
+   "fileExtensions": [
+    "pri"
+   ]
+  },
+  {
+   "name": "qml",
+   "glyph": "si:qt",
+   "color": "#41cd52",
+   "fileExtensions": [
+    "qbs",
+    "qml"
+   ]
+  },
+  {
+   "name": "qt-script",
+   "glyph": "tx:QS",
+   "color": "#00b841",
+   "fileNames": [
+    "installscript.qs",
+    "toolchain_installscript.qs"
+   ]
+  },
+  {
+   "name": "quake",
+   "glyph": "tx:Qu",
+   "color": "#882233",
+   "fileNames": [
+    "m3makefile",
+    "m3overrides"
+   ]
+  },
+  {
+   "name": "quakec",
+   "glyph": "tx:Qu",
+   "color": "#975777",
+   "fileExtensions": [
+    "qc"
+   ]
+  },
+  {
+   "name": "quint",
+   "glyph": "tx:Qu",
+   "color": "#9d6ce5",
+   "fileExtensions": [
+    "qnt"
+   ]
+  },
+  {
+   "name": "r",
+   "glyph": "si:r",
+   "color": "#3b82d9",
+   "fileExtensions": [
+    "r",
+    "rd",
+    "rhistory",
+    "rsx"
+   ],
+   "fileNames": [
+    ".Rapp.history",
+    ".Rhistory",
+    ".Rprofile",
+    "expr-dist"
+   ]
+  },
+  {
+   "name": "racket",
+   "glyph": "si:racket",
+   "color": "#c13e3e",
+   "fileExtensions": [
+    "rkt",
+    "rktd",
+    "rktl",
+    "scrbl"
+   ]
+  },
+  {
+   "name": "ragel",
+   "glyph": "tx:Ra",
+   "color": "#9d5200",
+   "fileExtensions": [
+    "rl"
+   ]
+  },
+  {
+   "name": "raku",
+   "glyph": "tx:Ra",
+   "color": "#7c5aed",
+   "fileExtensions": [
+    "6pl",
+    "6pm",
+    "nqp",
+    "p6",
+    "p6l",
+    "p6m",
+    "pl6",
+    "pm6",
+    "raku",
+    "rakumod"
+   ]
+  },
+  {
+   "name": "raml",
+   "glyph": "tx:Ra",
+   "color": "#77d9fb",
+   "fileExtensions": [
+    "raml"
+   ]
+  },
+  {
+   "name": "rascal",
+   "glyph": "tx:Ra",
+   "color": "#fffaa0",
+   "fileExtensions": [
+    "rsc"
+   ]
+  },
+  {
+   "name": "rascript",
+   "glyph": "tx:Ra",
+   "color": "#2c97fa",
+   "fileExtensions": [
+    "rascript"
+   ]
+  },
+  {
+   "name": "raw-token-data",
+   "glyph": "tx:RTD",
+   "color": "#8a9ba8",
+   "fileExtensions": [
+    "raw"
+   ]
+  },
+  {
+   "name": "rbs",
+   "glyph": "si:ruby",
+   "color": "#cc342d",
+   "fileExtensions": [
+    "rbs"
+   ]
+  },
+  {
+   "name": "rdoc",
+   "glyph": "tx:Rd",
+   "color": "#701516",
+   "fileExtensions": [
+    "rdoc"
+   ]
+  },
+  {
+   "name": "readline-config",
+   "glyph": "ms:settings",
+   "color": "#8a9ba8",
+   "fileNames": [
+    ".inputrc",
+    "inputrc"
+   ]
+  },
+  {
+   "name": "realbasic",
+   "glyph": "tx:Re",
+   "color": "#7a9cc6",
+   "fileExtensions": [
+    "rbbas",
+    "rbfrm",
+    "rbmnu",
+    "rbres",
+    "rbtbar",
+    "rbuistate"
+   ]
+  },
+  {
+   "name": "reason",
+   "glyph": "si:reason",
+   "color": "#dd4b39",
+   "fileExtensions": [
+    "re",
+    "rei"
+   ]
+  },
+  {
+   "name": "reasonligo",
+   "glyph": "tx:Re",
+   "color": "#ff5847",
+   "fileExtensions": [
+    "religo"
+   ]
+  },
+  {
+   "name": "rebol",
+   "glyph": "tx:Re",
+   "color": "#358a5b",
+   "fileExtensions": [
+    "r2",
+    "r3",
+    "reb",
+    "rebol"
+   ]
+  },
+  {
+   "name": "record-jar",
+   "glyph": "tx:RJ",
+   "color": "#0673ba",
+   "fileNames": [
+    "language-subtag-registry.txt"
+   ]
+  },
+  {
+   "name": "red",
+   "glyph": "si:red",
+   "color": "#d42b2b",
+   "fileExtensions": [
+    "red",
+    "reds"
+   ]
+  },
+  {
+   "name": "redcode",
+   "glyph": "tx:Re",
+   "color": "#d04848",
+   "fileExtensions": [
+    "cw"
+   ]
+  },
+  {
+   "name": "redirect-rules",
+   "glyph": "ms:alt_route",
+   "color": "#8a9ba8",
+   "fileNames": [
+    "_redirects"
+   ]
+  },
+  {
+   "name": "regular-expression",
+   "glyph": "ms:regular_expression",
+   "color": "#009a00",
+   "fileExtensions": [
+    "regex",
+    "regexp"
+   ]
+  },
+  {
+   "name": "ren-py",
+   "glyph": "si:renpy",
+   "color": "#ff7f7f",
+   "fileExtensions": [
+    "rpy"
+   ]
+  },
+  {
+   "name": "renderscript",
+   "glyph": "tx:Re",
+   "color": "#a4c639",
+   "fileExtensions": [
+    "rsh"
+   ]
+  },
+  {
+   "name": "rescript",
+   "glyph": "si:rescript",
+   "color": "#e6484f",
+   "fileExtensions": [
+    "res",
+    "resi"
+   ]
+  },
+  {
+   "name": "restructuredtext",
+   "glyph": "tx:RST",
+   "color": "#6b8fb3",
+   "fileExtensions": [
+    "rest",
+    "rest.txt",
+    "rst",
+    "rst.txt"
+   ]
+  },
+  {
+   "name": "rexx",
+   "glyph": "tx:Re",
+   "color": "#d90e09",
+   "fileExtensions": [
+    "pprx",
+    "rex",
+    "rexx"
+   ]
+  },
+  {
+   "name": "rhai",
+   "glyph": "tx:Rh",
+   "color": "#fba63b",
+   "fileExtensions": [
+    "rhai"
+   ]
+  },
+  {
+   "name": "rich-text-format",
+   "glyph": "ms:article",
+   "color": "#5b8fd6",
+   "fileExtensions": [
+    "rtf"
+   ]
+  },
+  {
+   "name": "ring",
+   "glyph": "tx:Ri",
+   "color": "#2d54cb",
+   "fileExtensions": [
+    "ring"
+   ]
+  },
+  {
+   "name": "riot",
+   "glyph": "tx:Ri",
+   "color": "#e0245e",
+   "fileExtensions": [
+    "riot"
+   ]
+  },
+  {
+   "name": "rmarkdown",
+   "glyph": "si:r",
+   "color": "#3b82d9",
+   "fileExtensions": [
+    "qmd",
+    "rmd"
+   ]
+  },
+  {
+   "name": "robotframework",
+   "glyph": "si:robotframework",
+   "color": "#00c0b5",
+   "fileExtensions": [
+    "resource",
+    "robot"
+   ]
+  },
+  {
+   "name": "robots-exclusion-rules",
+   "glyph": "ms:smart_toy",
+   "color": "#8a9ba8",
+   "fileNames": [
+    "robots.txt"
+   ]
+  },
+  {
+   "name": "roc",
+   "glyph": "tx:Roc",
+   "color": "#7c38f5",
+   "fileExtensions": [
+    "roc"
+   ]
+  },
+  {
+   "name": "rocq-prover",
+   "glyph": "tx:Rcq",
+   "color": "#d0b68c",
+   "fileExtensions": [
+    "coq"
+   ]
+  },
+  {
+   "name": "roff",
+   "glyph": "tx:Ro",
+   "color": "#c9b58a",
+   "fileExtensions": [
+    "me",
+    "rno",
+    "roff",
+    "tmac"
+   ],
+   "fileNames": [
+    "eqnrc",
+    "mmn",
+    "mmt",
+    "troffrc",
+    "troffrc-end"
+   ]
+  },
+  {
+   "name": "roff-manpage",
+   "glyph": "ms:menu_book",
+   "color": "#c9b58a",
+   "fileExtensions": [
+    "1",
+    "1in",
+    "1m",
+    "1x",
+    "2",
+    "3",
+    "3in",
+    "3m",
+    "3p",
+    "3pm",
+    "3qt",
+    "3x",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "man",
+    "mdoc"
+   ]
+  },
+  {
+   "name": "ron",
+   "glyph": "tx:RON",
+   "color": "#a62c00",
+   "fileExtensions": [
+    "ron"
+   ]
+  },
+  {
+   "name": "ros-interface",
+   "glyph": "tx:RI",
+   "color": "#22314e",
+   "fileExtensions": [
+    "action",
+    "srv"
+   ]
+  },
+  {
+   "name": "rouge",
+   "glyph": "tx:Ro",
+   "color": "#cc0088",
+   "fileExtensions": [
+    "rg"
+   ]
+  },
+  {
+   "name": "rpgle",
+   "glyph": "tx:Rp",
+   "color": "#2bde21",
+   "fileExtensions": [
+    "rpgle",
+    "sqlrpgle"
+   ]
+  },
+  {
+   "name": "rpm-spec",
+   "glyph": "si:redhat",
+   "color": "#ee0000",
+   "fileExtensions": [
+    "spec"
+   ]
+  },
+  {
+   "name": "ruby",
+   "glyph": "si:ruby",
+   "color": "#cc342d",
+   "fileExtensions": [
+    "builder",
+    "eye",
+    "gemspec",
+    "god",
+    "jbuilder",
+    "mspec",
+    "pluginspec",
+    "podspec",
+    "prawn",
+    "rabl",
+    "rake",
+    "rb",
+    "rbi",
+    "rbuild",
+    "rbw",
+    "rbx",
+    "ru",
+    "ruby",
+    "thor",
+    "watchr"
+   ],
+   "fileNames": [
+    ".irbrc",
+    ".pryrc",
+    ".simplecov",
+    "Appraisals",
+    "Berksfile",
+    "Brewfile",
+    "Buildfile",
+    "Capfile",
+    "Dangerfile",
+    "Deliverfile",
+    "Fastfile",
+    "Gemfile",
+    "Guardfile",
+    "Jarfile",
+    "Mavenfile",
+    "Podfile",
+    "Puppetfile",
+    "Rakefile",
+    "Snapfile",
+    "Steepfile",
+    "Thorfile",
+    "Vagrantfile"
+   ]
+  },
+  {
+   "name": "runoff",
+   "glyph": "tx:Ru",
+   "color": "#665a4e",
+   "fileExtensions": [
+    "rnh"
+   ]
+  },
+  {
+   "name": "rust",
+   "glyph": "si:rust",
+   "color": "#e57324",
+   "fileExtensions": [
+    "rs",
+    "rs.in"
+   ]
+  },
+  {
+   "name": "sage",
+   "glyph": "si:sagemath",
+   "color": "#4e8fd6",
+   "fileExtensions": [
+    "sage",
+    "sagews"
+   ]
+  },
+  {
+   "name": "sail",
+   "glyph": "tx:Sa",
+   "color": "#259dd5",
+   "fileExtensions": [
+    "sail"
+   ]
+  },
+  {
+   "name": "salt",
+   "glyph": "tx:SLS",
+   "color": "#57bcad",
+   "fileExtensions": [
+    "sls"
+   ]
+  },
+  {
+   "name": "sas",
+   "glyph": "tx:SAS",
+   "color": "#b34936",
+   "fileExtensions": [
+    "sas"
+   ]
+  },
+  {
+   "name": "sass",
+   "glyph": "si:sass",
+   "color": "#cc6699",
+   "fileExtensions": [
+    "sass"
+   ]
+  },
+  {
+   "name": "scala",
+   "glyph": "si:scala",
+   "color": "#dc322f",
+   "fileExtensions": [
+    "kojo",
+    "mill",
+    "sbt",
+    "sc",
+    "scala"
+   ]
+  },
+  {
+   "name": "scaml",
+   "glyph": "tx:Sc",
+   "color": "#bd181a",
+   "fileExtensions": [
+    "scaml"
+   ]
+  },
+  {
+   "name": "scenic",
+   "glyph": "tx:Sc",
+   "color": "#fdc700",
+   "fileExtensions": [
+    "scenic"
+   ]
+  },
+  {
+   "name": "scheme",
+   "glyph": "tx:Sc",
+   "color": "#1e4aec",
+   "fileExtensions": [
+    "sch",
+    "scm",
+    "sld",
+    "sps",
+    "ss"
+   ]
+  },
+  {
+   "name": "scilab",
+   "glyph": "si:scilab",
+   "color": "#cd1925",
+   "fileExtensions": [
+    "sce",
+    "sci"
+   ]
+  },
+  {
+   "name": "scss",
+   "glyph": "si:sass",
+   "color": "#cc6699",
+   "fileExtensions": [
+    "scss"
+   ]
+  },
+  {
+   "name": "sed",
+   "glyph": "tx:sed",
+   "color": "#64b970",
+   "fileExtensions": [
+    "sed"
+   ]
+  },
+  {
+   "name": "self",
+   "glyph": "tx:Se",
+   "color": "#0579aa",
+   "fileExtensions": [
+    "self"
+   ]
+  },
+  {
+   "name": "selinux-policy",
+   "glyph": "si:linux",
+   "color": "#c9a227",
+   "fileExtensions": [
+    "te"
+   ],
+   "fileNames": [
+    "file_contexts",
+    "genfs_contexts",
+    "initial_sids",
+    "port_contexts",
+    "security_classes"
+   ]
+  },
+  {
+   "name": "shaderlab",
+   "glyph": "si:unity",
+   "color": "#a8b0bb"
+  },
+  {
+   "name": "shell",
+   "glyph": "si:gnubash",
+   "color": "#4eaa25",
+   "fileExtensions": [
+    "bash",
+    "bats",
+    "command",
+    "ksh",
+    "pacscript",
+    "sbatch",
+    "sh",
+    "sh.in",
+    "slurm",
+    "tmux",
+    "tool",
+    "zsh",
+    "zsh-theme"
+   ],
+   "fileNames": [
+    ".bash_aliases",
+    ".bash_functions",
+    ".bash_history",
+    ".bash_logout",
+    ".bash_profile",
+    ".bashrc",
+    ".cshrc",
+    ".envrc",
+    ".flaskenv",
+    ".kshrc",
+    ".login",
+    ".profile",
+    ".tmux.conf",
+    ".xinitrc",
+    ".xsession",
+    ".zlogin",
+    ".zlogout",
+    ".zprofile",
+    ".zshenv",
+    ".zshrc",
+    "9fs",
+    "bash_aliases",
+    "bash_logout",
+    "bash_profile",
+    "bashrc",
+    "cshrc",
+    "gradlew",
+    "kshrc",
+    "login",
+    "man",
+    "mvnw",
+    "PKGBUILD",
+    "profile",
+    "tmux.conf",
+    "xinitrc",
+    "xsession",
+    "zlogin",
+    "zlogout",
+    "zprofile",
+    "zshenv",
+    "zshrc"
+   ]
+  },
+  {
+   "name": "shellcheck-config",
+   "glyph": "tx:SC",
+   "color": "#cecfcb",
+   "fileNames": [
+    ".shellcheckrc"
+   ]
+  },
+  {
+   "name": "shellsession",
+   "glyph": "ms:terminal",
+   "color": "#8a9ba8",
+   "fileExtensions": [
+    "sh-session"
+   ]
+  },
+  {
+   "name": "shen",
+   "glyph": "tx:Sh",
+   "color": "#120f14",
+   "fileExtensions": [
+    "shen"
+   ]
+  },
+  {
+   "name": "sieve",
+   "glyph": "tx:Si",
+   "color": "#8a9ba8",
+   "fileExtensions": [
+    "sieve"
+   ]
+  },
+  {
+   "name": "simple-file-verification",
+   "glyph": "ms:fingerprint",
+   "color": "#c9bfed",
+   "fileExtensions": [
+    "sfv"
+   ]
+  },
+  {
+   "name": "singularity",
+   "glyph": "tx:Si",
+   "color": "#64e6ad",
+   "fileNames": [
+    "Singularity"
+   ]
+  },
+  {
+   "name": "sip",
+   "glyph": "tx:SIP",
+   "color": "#4e8d83",
+   "fileExtensions": [
+    "sip"
+   ]
+  },
+  {
+   "name": "skip",
+   "glyph": "tx:Sk",
+   "color": "#dea584",
+   "fileExtensions": [
+    "sk"
+   ]
+  },
+  {
+   "name": "slang",
+   "glyph": "tx:Sl",
+   "color": "#1fbec9",
+   "fileExtensions": [
+    "slang"
+   ]
+  },
+  {
+   "name": "slash",
+   "glyph": "tx:Sl",
+   "color": "#007eff",
+   "fileExtensions": [
+    "sl"
+   ]
+  },
+  {
+   "name": "slice",
+   "glyph": "tx:Sl",
+   "color": "#003fa2",
+   "fileExtensions": [
+    "ice"
+   ]
+  },
+  {
+   "name": "slim",
+   "glyph": "tx:Sl",
+   "color": "#2b2b2b",
+   "fileExtensions": [
+    "slim"
+   ]
+  },
+  {
+   "name": "slint",
+   "glyph": "si:slint",
+   "color": "#2379f4",
+   "fileExtensions": [
+    "slint"
+   ]
+  },
+  {
+   "name": "smali",
+   "glyph": "tx:Sm",
+   "color": "#a4c639",
+   "fileExtensions": [
+    "smali"
+   ]
+  },
+  {
+   "name": "smalltalk",
+   "glyph": "tx:Sm",
+   "color": "#596706",
+   "fileExtensions": [
+    "st"
+   ]
+  },
+  {
+   "name": "smarty",
+   "glyph": "tx:Sm",
+   "color": "#f0c040",
+   "fileExtensions": [
+    "tpl"
+   ]
+  },
+  {
+   "name": "smithy",
+   "glyph": "tx:Sm",
+   "color": "#c44536",
+   "fileExtensions": [
+    "smithy"
+   ]
+  },
+  {
+   "name": "smpl",
+   "glyph": "tx:Sm",
+   "color": "#c94949",
+   "fileExtensions": [
+    "cocci"
+   ]
+  },
+  {
+   "name": "smt",
+   "glyph": "tx:SMT",
+   "color": "#8a9ba8",
+   "fileExtensions": [
+    "smt",
+    "smt2",
+    "z3"
+   ]
+  },
+  {
+   "name": "snakemake",
+   "glyph": "tx:Sn",
+   "color": "#419179",
+   "fileExtensions": [
+    "smk",
+    "snakefile"
+   ],
+   "fileNames": [
+    "Snakefile"
+   ]
+  },
+  {
+   "name": "solidity",
+   "glyph": "si:solidity",
+   "color": "#7f8db0",
+   "fileExtensions": [
+    "sol"
+   ]
+  },
+  {
+   "name": "soong",
+   "glyph": "tx:So",
+   "color": "#a4c639",
+   "fileNames": [
+    "Android.bp"
+   ]
+  },
+  {
+   "name": "sourcepawn",
+   "glyph": "tx:So",
+   "color": "#f69e1d",
+   "fileExtensions": [
+    "sp"
+   ]
+  },
+  {
+   "name": "sparql",
+   "glyph": "tx:Sp",
+   "color": "#0c4597",
+   "fileExtensions": [
+    "rq",
+    "sparql"
+   ]
+  },
+  {
+   "name": "spicedb-schema",
+   "glyph": "tx:SS",
+   "color": "#a5318a",
+   "fileExtensions": [
+    "zed"
+   ]
+  },
+  {
+   "name": "spline-font-database",
+   "glyph": "ms:font_download",
+   "color": "#8a9ba8",
+   "fileExtensions": [
+    "sfd"
+   ]
+  },
+  {
+   "name": "sqf",
+   "glyph": "tx:SQF",
+   "color": "#3f3f3f",
+   "fileExtensions": [
+    "hqf",
+    "sqf"
+   ]
+  },
+  {
+   "name": "sql",
+   "glyph": "ms:database",
+   "color": "#e38c00",
+   "fileExtensions": [
+    "ddl",
+    "mysql",
+    "sql",
+    "tab",
+    "udf",
+    "viw"
+   ]
+  },
+  {
+   "name": "sqlpl",
+   "glyph": "ms:database",
+   "color": "#46a1d8",
+   "fileExtensions": [
+    "db2"
+   ]
+  },
+  {
+   "name": "squirrel",
+   "glyph": "tx:Sq",
+   "color": "#800000",
+   "fileExtensions": [
+    "nut"
+   ]
+  },
+  {
+   "name": "ssh-config",
+   "glyph": "ms:key",
+   "color": "#8a9ba8",
+   "fileNames": [
+    "ssh_config",
+    "ssh-config",
+    "sshconfig",
+    "sshconfig.snip",
+    "sshd_config",
+    "sshd-config"
+   ]
+  },
+  {
+   "name": "stan",
+   "glyph": "tx:St",
+   "color": "#b2011d",
+   "fileExtensions": [
+    "stan"
+   ]
+  },
+  {
+   "name": "standard-ml",
+   "glyph": "tx:SM",
+   "color": "#dc566d",
+   "fileExtensions": [
+    "fun",
+    "sig",
+    "sml"
+   ]
+  },
+  {
+   "name": "starlark",
+   "glyph": "si:bazel",
+   "color": "#43a047",
+   "fileExtensions": [
+    "bzl",
+    "module.bazel",
+    "star"
+   ],
+   "fileNames": [
+    "BUCK",
+    "BUILD",
+    "BUILD.bazel",
+    "MODULE.bazel",
+    "Tiltfile",
+    "WORKSPACE",
+    "WORKSPACE.bazel",
+    "WORKSPACE.bzlmod"
+   ]
+  },
+  {
+   "name": "stata",
+   "glyph": "tx:St",
+   "color": "#1a5f91",
+   "fileExtensions": [
+    "ado",
+    "do",
+    "doh",
+    "ihlp",
+    "mata",
+    "matah",
+    "sthlp"
+   ]
+  },
+  {
+   "name": "step",
+   "glyph": "ms:deployed_code",
+   "color": "#7a9cc6",
+   "fileExtensions": [
+    "step",
+    "stp"
+   ]
+  },
+  {
+   "name": "stl",
+   "glyph": "ms:deployed_code",
+   "color": "#7a9cc6",
+   "fileExtensions": [
+    "stl"
+   ]
+  },
+  {
+   "name": "ston",
+   "glyph": "tx:St",
+   "color": "#8a9ba8",
+   "fileExtensions": [
+    "ston"
+   ]
+  },
+  {
+   "name": "stylus",
+   "glyph": "si:stylus",
+   "color": "#c2c2c2",
+   "fileExtensions": [
+    "styl"
+   ]
+  },
+  {
+   "name": "subrip-text",
+   "glyph": "ms:subtitles",
+   "color": "#9e0101",
+   "fileExtensions": [
+    "srt"
+   ]
+  },
+  {
+   "name": "sugarss",
+   "glyph": "si:postcss",
+   "color": "#dd3a0a",
+   "fileExtensions": [
+    "sss"
+   ]
+  },
+  {
+   "name": "supercollider",
+   "glyph": "tx:Su",
+   "color": "#46390b",
+   "fileExtensions": [
+    "scd"
+   ]
+  },
+  {
+   "name": "surrealql",
+   "glyph": "si:surrealdb",
+   "color": "#ff00a0",
+   "fileExtensions": [
+    "surql"
+   ]
+  },
+  {
+   "name": "svelte",
+   "glyph": "si:svelte",
+   "color": "#ff3e00",
+   "fileExtensions": [
+    "svelte"
+   ]
+  },
+  {
+   "name": "svg",
+   "glyph": "si:svg",
+   "color": "#ffb13b",
+   "fileExtensions": [
+    "svg"
+   ]
+  },
+  {
+   "name": "sway",
+   "glyph": "tx:Sw",
+   "color": "#00f58c",
+   "fileExtensions": [
+    "sw"
+   ]
+  },
+  {
+   "name": "sweave",
+   "glyph": "si:r",
+   "color": "#3b82d9",
+   "fileExtensions": [
+    "rnw"
+   ]
+  },
+  {
+   "name": "swift",
+   "glyph": "si:swift",
+   "color": "#f05138",
+   "fileExtensions": [
+    "swift"
+   ]
+  },
+  {
+   "name": "swig",
+   "glyph": "tx:Sw",
+   "color": "#7a9cc6",
+   "fileExtensions": [
+    "i",
+    "swg",
+    "swig"
+   ]
+  },
+  {
+   "name": "sysml",
+   "glyph": "tx:Sy",
+   "color": "#3f51b5",
+   "fileExtensions": [
+    "sysml"
+   ]
+  },
+  {
+   "name": "systemverilog",
+   "glyph": "tx:SV",
+   "color": "#dae1c2",
+   "fileExtensions": [
+    "sv",
+    "svh",
+    "vh"
+   ]
+  },
+  {
+   "name": "tact",
+   "glyph": "si:ton",
+   "color": "#0098ea",
+   "fileExtensions": [
+    "tact"
+   ]
+  },
+  {
+   "name": "talon",
+   "glyph": "tx:Ta",
+   "color": "#333333",
+   "fileExtensions": [
+    "talon"
+   ]
+  },
+  {
+   "name": "tape",
+   "glyph": "tx:Ta",
+   "color": "#7a9cc6",
+   "fileExtensions": [
+    "tape"
+   ]
+  },
+  {
+   "name": "tcl",
+   "glyph": "tx:Tcl",
+   "color": "#e4cc98",
+   "fileExtensions": [
+    "adp",
+    "sdc",
+    "tcl",
+    "tcl.in",
+    "tm",
+    "xdc"
+   ],
+   "fileNames": [
+    "owh",
+    "starfield"
+   ]
+  },
+  {
+   "name": "tcsh",
+   "glyph": "tx:Tc",
+   "color": "#7b8c4e",
+   "fileExtensions": [
+    "csh",
+    "tcsh"
+   ]
+  },
+  {
+   "name": "tea",
+   "glyph": "tx:Tea",
+   "color": "#7a9cc6",
+   "fileExtensions": [
+    "tea"
+   ]
+  },
+  {
+   "name": "teal",
+   "glyph": "tx:Te",
+   "color": "#00b1bc",
+   "fileExtensions": [
+    "tl"
+   ]
+  },
+  {
+   "name": "templ",
+   "glyph": "tx:Te",
+   "color": "#66d0dd",
+   "fileExtensions": [
+    "templ"
+   ]
+  },
+  {
+   "name": "terraform-template",
+   "glyph": "si:terraform",
+   "color": "#844fba",
+   "fileExtensions": [
+    "tftpl"
+   ]
+  },
+  {
+   "name": "tex",
+   "glyph": "si:latex",
+   "color": "#3d9a9a",
+   "fileExtensions": [
+    "aux",
+    "bbx",
+    "cbx",
+    "dtx",
+    "ins",
+    "lbx",
+    "ltx",
+    "mkii",
+    "mkiv",
+    "mkvi",
+    "sty",
+    "tex",
+    "toc"
+   ]
+  },
+  {
+   "name": "texinfo",
+   "glyph": "tx:Te",
+   "color": "#6e8fb5",
+   "fileExtensions": [
+    "texi",
+    "texinfo",
+    "txi"
+   ]
+  },
+  {
+   "name": "text",
+   "glyph": "ms:description",
+   "color": "#8a9ba8",
+   "fileExtensions": [
+    "no",
+    "txt"
+   ],
+   "fileNames": [
+    "CITATION",
+    "CITATIONS",
+    "click.me",
+    "COPYING",
+    "COPYING.regex",
+    "COPYRIGHT.regex",
+    "delete.me",
+    "FONTLOG",
+    "INSTALL",
+    "INSTALL.mysql",
+    "keep.me",
+    "LICENSE",
+    "LICENSE.mysql",
+    "NEWS",
+    "package.mask",
+    "package.use.mask",
+    "package.use.stable.mask",
+    "read.me",
+    "readme.1st",
+    "README.me",
+    "README.mysql",
+    "README.nss",
+    "README.pc",
+    "test.me",
+    "use.mask",
+    "use.stable.mask"
+   ]
+  },
+  {
+   "name": "textgrid",
+   "glyph": "tx:Te",
+   "color": "#c8506d",
+   "fileExtensions": [
+    "textgrid"
+   ]
+  },
+  {
+   "name": "textile",
+   "glyph": "tx:Te",
+   "color": "#ffe7ac",
+   "fileExtensions": [
+    "textile"
+   ]
+  },
+  {
+   "name": "textmate-properties",
+   "glyph": "ms:settings",
+   "color": "#df66e4",
+   "fileNames": [
+    ".tm_properties"
+   ]
+  },
+  {
+   "name": "thrift",
+   "glyph": "tx:Th",
+   "color": "#d12127",
+   "fileExtensions": [
+    "thrift"
+   ]
+  },
+  {
+   "name": "ti-program",
+   "glyph": "tx:TP",
+   "color": "#a0aa87",
+   "fileExtensions": [
+    "8xp",
+    "8xp.txt"
+   ]
+  },
+  {
+   "name": "tl-verilog",
+   "glyph": "tx:TV",
+   "color": "#c40023",
+   "fileExtensions": [
+    "tlv"
+   ]
+  },
+  {
+   "name": "tla",
+   "glyph": "tx:TLA",
+   "color": "#4b0079",
+   "fileExtensions": [
+    "tla"
+   ]
+  },
+  {
+   "name": "tmdl",
+   "glyph": "tx:Tm",
+   "color": "#f0c913",
+   "fileExtensions": [
+    "tmdl"
+   ]
+  },
+  {
+   "name": "toit",
+   "glyph": "tx:To",
+   "color": "#c2c9fb",
+   "fileExtensions": [
+    "toit"
+   ]
+  },
+  {
+   "name": "tolk",
+   "glyph": "si:ton",
+   "color": "#0098ea",
+   "fileExtensions": [
+    "tolk"
+   ]
+  },
+  {
+   "name": "toml",
+   "glyph": "si:toml",
+   "color": "#c2703d",
+   "fileExtensions": [
+    "toml",
+    "toml.example"
+   ],
+   "fileNames": [
+    "Cargo.lock",
+    "Cargo.toml.orig",
+    "Gopkg.lock",
+    "mise.local.lock",
+    "mise.lock",
+    "pdm.lock",
+    "Pipfile",
+    "poetry.lock",
+    "uv.lock"
+   ]
+  },
+  {
+   "name": "tor-config",
+   "glyph": "tx:TC",
+   "color": "#59316b",
+   "fileNames": [
+    "torrc"
+   ]
+  },
+  {
+   "name": "tsql",
+   "glyph": "ms:database",
+   "color": "#c4a000"
+  },
+  {
+   "name": "tsrx",
+   "glyph": "tx:Ts",
+   "color": "#6f00ff",
+   "fileExtensions": [
+    "tsrx"
+   ]
+  },
+  {
+   "name": "tsv",
+   "glyph": "ms:table",
+   "color": "#2e9d5b",
+   "fileExtensions": [
+    "tsv"
+   ]
+  },
+  {
+   "name": "tsx",
+   "glyph": "si:react",
+   "color": "#3178c6",
+   "fileExtensions": [
+    "tsx"
+   ]
+  },
+  {
+   "name": "turing",
+   "glyph": "tx:Tu",
+   "color": "#cf142b",
+   "fileExtensions": [
+    "tu"
+   ]
+  },
+  {
+   "name": "turtle",
+   "glyph": "tx:Tu",
+   "color": "#5b8fd6",
+   "fileExtensions": [
+    "ttl"
+   ]
+  },
+  {
+   "name": "twig",
+   "glyph": "si:symfony",
+   "color": "#a1b51c",
+   "fileExtensions": [
+    "twig"
+   ]
+  },
+  {
+   "name": "txl",
+   "glyph": "tx:TXL",
+   "color": "#0178b8",
+   "fileExtensions": [
+    "txl"
+   ]
+  },
+  {
+   "name": "typescript",
+   "glyph": "si:typescript",
+   "color": "#3178c6",
+   "fileExtensions": [
+    "cts",
+    "mts",
+    "ts"
+   ]
+  },
+  {
+   "name": "typespec",
+   "glyph": "tx:Ty",
+   "color": "#4a3665",
+   "fileExtensions": [
+    "tsp"
+   ]
+  },
+  {
+   "name": "typst",
+   "glyph": "si:typst",
+   "color": "#239dad",
+   "fileExtensions": [
+    "typ"
+   ]
+  },
+  {
+   "name": "ucode",
+   "glyph": "tx:Uc",
+   "color": "#00b8d4",
+   "fileExtensions": [
+    "uc"
+   ]
+  },
+  {
+   "name": "uiua",
+   "glyph": "tx:Ui",
+   "color": "#c87dff",
+   "fileExtensions": [
+    "ua"
+   ]
+  },
+  {
+   "name": "unified-parallel-c",
+   "glyph": "tx:UPC",
+   "color": "#4e3617",
+   "fileExtensions": [
+    "upc"
+   ]
+  },
+  {
+   "name": "unity3d-asset",
+   "glyph": "si:unity",
+   "color": "#a8b0bb",
+   "fileExtensions": [
+    "anim",
+    "asset",
+    "mat",
+    "meta",
+    "prefab",
+    "unity"
+   ]
+  },
+  {
+   "name": "uno",
+   "glyph": "tx:Uno",
+   "color": "#9933cc",
+   "fileExtensions": [
+    "uno"
+   ]
+  },
+  {
+   "name": "untyped-plutus-core",
+   "glyph": "si:cardano",
+   "color": "#3d6fd6",
+   "fileExtensions": [
+    "uplc"
+   ]
+  },
+  {
+   "name": "urweb",
+   "glyph": "tx:Ur",
+   "color": "#ccccee",
+   "fileExtensions": [
+    "ur",
+    "urs"
+   ]
+  },
+  {
+   "name": "v",
+   "glyph": "si:v",
+   "color": "#5d87bf"
+  },
+  {
+   "name": "vala",
+   "glyph": "si:vala",
+   "color": "#a56de2",
+   "fileExtensions": [
+    "vala",
+    "vapi"
+   ]
+  },
+  {
+   "name": "valve-data-format",
+   "glyph": "tx:VDF",
+   "color": "#f26025",
+   "fileExtensions": [
+    "vdf",
+    "vmf"
+   ]
+  },
+  {
+   "name": "vba",
+   "glyph": "tx:VBA",
+   "color": "#867db1",
+   "fileExtensions": [
+    "vba"
+   ]
+  },
+  {
+   "name": "vbscript",
+   "glyph": "tx:VBS",
+   "color": "#15dcdc",
+   "fileExtensions": [
+    "vbs"
+   ]
+  },
+  {
+   "name": "vcard",
+   "glyph": "ms:contact_page",
+   "color": "#ee2647",
+   "fileExtensions": [
+    "vcf"
+   ]
+  },
+  {
+   "name": "vcl",
+   "glyph": "tx:VCL",
+   "color": "#148aa8",
+   "fileExtensions": [
+    "vcl"
+   ]
+  },
+  {
+   "name": "velocity-template-language",
+   "glyph": "tx:VTL",
+   "color": "#507cff",
+   "fileExtensions": [
+    "vtl"
+   ]
+  },
+  {
+   "name": "vento",
+   "glyph": "tx:Ve",
+   "color": "#ff0080",
+   "fileExtensions": [
+    "vto"
+   ]
+  },
+  {
+   "name": "verilog",
+   "glyph": "tx:Ve",
+   "color": "#b2b7f8",
+   "fileExtensions": [
+    "v",
+    "veo"
+   ]
+  },
+  {
+   "name": "verse",
+   "glyph": "tx:Ve",
+   "color": "#518ef8",
+   "fileExtensions": [
+    "verse"
+   ]
+  },
+  {
+   "name": "veryl",
+   "glyph": "tx:Ve",
+   "color": "#27a357",
+   "fileExtensions": [
+    "veryl"
+   ]
+  },
+  {
+   "name": "vespa-schema-definition",
+   "glyph": "tx:VSD",
+   "color": "#61d790",
+   "fileExtensions": [
+    "sd"
+   ]
+  },
+  {
+   "name": "vhdl",
+   "glyph": "tx:Vh",
+   "color": "#adb2cb",
+   "fileExtensions": [
+    "vhd",
+    "vhdl",
+    "vhf",
+    "vhi",
+    "vho",
+    "vhs",
+    "vht",
+    "vhw"
+   ]
+  },
+  {
+   "name": "vim-script",
+   "glyph": "si:vim",
+   "color": "#199f4b",
+   "fileExtensions": [
+    "vim",
+    "vimrc",
+    "vmb"
+   ],
+   "fileNames": [
+    "_vimrc",
+    ".exrc",
+    ".gvimrc",
+    ".nvimrc",
+    ".vimrc",
+    "gvimrc",
+    "nvimrc",
+    "vimrc"
+   ]
+  },
+  {
+   "name": "vim-snippet",
+   "glyph": "si:vim",
+   "color": "#199f4b",
+   "fileExtensions": [
+    "snip",
+    "snippet",
+    "snippets"
+   ]
+  },
+  {
+   "name": "vim9-script",
+   "glyph": "si:vim",
+   "color": "#199f4b",
+   "fileExtensions": [
+    "vim9"
+   ]
+  },
+  {
+   "name": "visual-basic-net",
+   "glyph": "tx:VB",
+   "color": "#945db7",
+   "fileExtensions": [
+    "vb",
+    "vbhtml"
+   ]
+  },
+  {
+   "name": "visual-basic-6-0",
+   "glyph": "tx:VB6",
+   "color": "#2c6353",
+   "fileExtensions": [
+    "bas",
+    "ctl",
+    "dsr",
+    "frm"
+   ]
+  },
+  {
+   "name": "volt",
+   "glyph": "tx:Vo",
+   "color": "#1f1f1f",
+   "fileExtensions": [
+    "volt"
+   ]
+  },
+  {
+   "name": "vue",
+   "glyph": "si:vuedotjs",
+   "color": "#41b883",
+   "fileExtensions": [
+    "vue"
+   ]
+  },
+  {
+   "name": "vyper",
+   "glyph": "tx:Vy",
+   "color": "#9f4cf2",
+   "fileExtensions": [
+    "vy"
+   ]
+  },
+  {
+   "name": "wavefront-material",
+   "glyph": "ms:texture",
+   "color": "#8a9ba8",
+   "fileExtensions": [
+    "mtl"
+   ]
+  },
+  {
+   "name": "wavefront-object",
+   "glyph": "ms:deployed_code",
+   "color": "#8a9ba8",
+   "fileExtensions": [
+    "obj"
+   ]
+  },
+  {
+   "name": "wdl",
+   "glyph": "tx:WDL",
+   "color": "#42f1f4",
+   "fileExtensions": [
+    "wdl"
+   ]
+  },
+  {
+   "name": "web-ontology-language",
+   "glyph": "tx:WOL",
+   "color": "#5b70bd",
+   "fileExtensions": [
+    "owl"
+   ]
+  },
+  {
+   "name": "webassembly",
+   "glyph": "si:webassembly",
+   "color": "#654ff0",
+   "fileExtensions": [
+    "wast",
+    "wat"
+   ]
+  },
+  {
+   "name": "webassembly-interface-type",
+   "glyph": "si:webassembly",
+   "color": "#654ff0",
+   "fileExtensions": [
+    "wit"
+   ]
+  },
+  {
+   "name": "webidl",
+   "glyph": "tx:We",
+   "color": "#7a9cc6",
+   "fileExtensions": [
+    "webidl"
+   ]
+  },
+  {
+   "name": "webvtt",
+   "glyph": "ms:subtitles",
+   "color": "#6b9bd2",
+   "fileExtensions": [
+    "vtt"
+   ]
+  },
+  {
+   "name": "wesl",
+   "glyph": "si:webgpu",
+   "color": "#3d8fd1",
+   "fileExtensions": [
+    "wesl"
+   ]
+  },
+  {
+   "name": "wget-config",
+   "glyph": "ms:settings",
+   "color": "#8a9ba8",
+   "fileNames": [
+    ".wgetrc"
+   ]
+  },
+  {
+   "name": "wgsl",
+   "glyph": "si:webgpu",
+   "color": "#3d8fd1",
+   "fileExtensions": [
+    "wgsl"
+   ]
+  },
+  {
+   "name": "whiley",
+   "glyph": "tx:Wh",
+   "color": "#d5c397",
+   "fileExtensions": [
+    "whiley"
+   ]
+  },
+  {
+   "name": "wikitext",
+   "glyph": "si:wikipedia",
+   "color": "#a8b0bb",
+   "fileExtensions": [
+    "mediawiki",
+    "wiki",
+    "wikitext"
+   ]
+  },
+  {
+   "name": "windows-registry-entries",
+   "glyph": "ms:app_registration",
+   "color": "#52d5ff",
+   "fileExtensions": [
+    "reg"
+   ]
+  },
+  {
+   "name": "wisp",
+   "glyph": "tx:Wi",
+   "color": "#7582d1",
+   "fileExtensions": [
+    "wisp"
+   ]
+  },
+  {
+   "name": "witcher-script",
+   "glyph": "tx:WS",
+   "color": "#ff0000",
+   "fileExtensions": [
+    "ws"
+   ]
+  },
+  {
+   "name": "wolfram-language",
+   "glyph": "si:wolframlanguage",
+   "color": "#dd1100",
+   "fileExtensions": [
+    "cdf",
+    "ma",
+    "mathematica",
+    "mt",
+    "nb",
+    "nbp",
+    "wl",
+    "wls",
+    "wlt"
+   ]
+  },
+  {
+   "name": "wollok",
+   "glyph": "tx:Wo",
+   "color": "#a23738",
+   "fileExtensions": [
+    "wlk"
+   ]
+  },
+  {
+   "name": "wren",
+   "glyph": "tx:Wr",
+   "color": "#383838",
+   "fileExtensions": [
+    "wren"
+   ]
+  },
+  {
+   "name": "x-bitmap",
+   "glyph": "ms:image",
+   "color": "#8a9ba8",
+   "fileExtensions": [
+    "xbm"
+   ]
+  },
+  {
+   "name": "x-font-directory-index",
+   "glyph": "ms:font_download",
+   "color": "#8a9ba8",
+   "fileNames": [
+    "encodings.dir",
+    "fonts.alias",
+    "fonts.dir",
+    "fonts.scale"
+   ]
+  },
+  {
+   "name": "x-pixmap",
+   "glyph": "ms:image",
+   "color": "#8a9ba8",
+   "fileExtensions": [
+    "xpm"
+   ]
+  },
+  {
+   "name": "x10",
+   "glyph": "tx:X10",
+   "color": "#4b6bef",
+   "fileExtensions": [
+    "x10"
+   ]
+  },
+  {
+   "name": "xbase",
+   "glyph": "tx:Xb",
+   "color": "#403a40",
+   "fileExtensions": [
+    "prg",
+    "prw"
+   ]
+  },
+  {
+   "name": "xc",
+   "glyph": "tx:XC",
+   "color": "#99da07",
+   "fileExtensions": [
+    "xc"
+   ]
+  },
+  {
+   "name": "xcompose",
+   "glyph": "ms:settings",
+   "color": "#8a9ba8",
+   "fileNames": [
+    ".XCompose",
+    "XCompose"
+   ]
+  },
+  {
+   "name": "xmake",
+   "glyph": "tx:Xm",
+   "color": "#22a079",
+   "fileNames": [
+    "xmake.lua"
+   ]
+  },
+  {
+   "name": "xml",
+   "glyph": "si:xml",
+   "color": "#3d8fd1",
+   "fileExtensions": [
+    "adml",
+    "admx",
+    "ant",
+    "axaml",
+    "axml",
+    "builds",
+    "ccproj",
+    "ccxml",
+    "clixml",
+    "cproject",
+    "cscfg",
+    "csdef",
+    "csproj",
+    "ct",
+    "depproj",
+    "dita",
+    "ditamap",
+    "ditaval",
+    "dll.config",
+    "dotsettings",
+    "filters",
+    "fsproj",
+    "fxml",
+    "glade",
+    "gmx",
+    "gpx",
+    "grxml",
+    "hzp",
+    "icls",
+    "iml",
+    "ivy",
+    "jelly",
+    "jsproj",
+    "kml",
+    "launch",
+    "mdpolicy",
+    "meta4",
+    "mjml",
+    "mxml",
+    "natvis",
+    "ndproj",
+    "nproj",
+    "nuspec",
+    "odd",
+    "osm",
+    "pkgproj",
+    "proj",
+    "props",
+    "ps1xml",
+    "psc1",
+    "pt",
+    "pubxml",
+    "qhelp",
+    "rbxmx",
+    "rdf",
+    "resx",
+    "rss",
+    "scxml",
+    "sfproj",
+    "shproj",
+    "slnx",
+    "srdf",
+    "storyboard",
+    "sublime-snippet",
+    "targets",
+    "tml",
+    "ui",
+    "urdf",
+    "ux",
+    "vbproj",
+    "vcxproj",
+    "vsixmanifest",
+    "vssettings",
+    "vstemplate",
+    "vxml",
+    "wixproj",
+    "wsb",
+    "wsdl",
+    "wsf",
+    "wxi",
+    "wxl",
+    "wxs",
+    "x3d",
+    "xacro",
+    "xaml",
+    "xib",
+    "xlf",
+    "xliff",
+    "xmi",
+    "xml",
+    "xml.dist",
+    "xmp",
+    "xproj",
+    "xsd",
+    "xspec",
+    "xul",
+    "zcml"
+   ],
+   "fileNames": [
+    ".classpath",
+    ".cproject",
+    ".project",
+    "App.config",
+    "NuGet.config",
+    "packages.config",
+    "Settings.StyleCop",
+    "Web.config",
+    "Web.Debug.config",
+    "Web.Release.config"
+   ]
+  },
+  {
+   "name": "xml-property-list",
+   "glyph": "ms:settings",
+   "color": "#a8b0bb",
+   "fileExtensions": [
+    "plist",
+    "sttheme",
+    "tmcommand",
+    "tmlanguage",
+    "tmpreferences",
+    "tmsnippet",
+    "tmtheme"
+   ]
+  },
+  {
+   "name": "xojo",
+   "glyph": "tx:Xo",
+   "color": "#81bd41",
+   "fileExtensions": [
+    "xojo_code",
+    "xojo_menu",
+    "xojo_report",
+    "xojo_script",
+    "xojo_toolbar",
+    "xojo_window"
+   ]
+  },
+  {
+   "name": "xonsh",
+   "glyph": "tx:Xo",
+   "color": "#285eef",
+   "fileExtensions": [
+    "xsh"
+   ]
+  },
+  {
+   "name": "xpages",
+   "glyph": "tx:Xp",
+   "color": "#8a9ba8",
+   "fileExtensions": [
+    "xsp-config",
+    "xsp.metadata"
+   ]
+  },
+  {
+   "name": "xproc",
+   "glyph": "tx:Xp",
+   "color": "#8a9ba8",
+   "fileExtensions": [
+    "xpl",
+    "xproc"
+   ]
+  },
+  {
+   "name": "xquery",
+   "glyph": "tx:Xq",
+   "color": "#5232e7",
+   "fileExtensions": [
+    "xq",
+    "xql",
+    "xqm",
+    "xquery",
+    "xqy"
+   ]
+  },
+  {
+   "name": "xs",
+   "glyph": "tx:XS",
+   "color": "#7a9cc6",
+   "fileExtensions": [
+    "xs"
+   ]
+  },
+  {
+   "name": "xslt",
+   "glyph": "ms:account_tree",
+   "color": "#eb8ceb",
+   "fileExtensions": [
+    "xsl",
+    "xslt"
+   ]
+  },
+  {
+   "name": "xtend",
+   "glyph": "tx:Xt",
+   "color": "#24255d",
+   "fileExtensions": [
+    "xtend"
+   ]
+  },
+  {
+   "name": "yacc",
+   "glyph": "tx:Ya",
+   "color": "#4b6c4b",
+   "fileExtensions": [
+    "y",
+    "yacc",
+    "yy"
+   ]
+  },
+  {
+   "name": "yaml",
+   "glyph": "si:yaml",
+   "color": "#d9353b",
+   "fileExtensions": [
+    "mir",
+    "reek",
+    "rviz",
+    "sublime-syntax",
+    "syntax",
+    "yaml",
+    "yaml-tmlanguage",
+    "yaml.sed",
+    "yml",
+    "yml.mysql"
+   ],
+   "fileNames": [
+    ".clang-format",
+    ".clang-tidy",
+    ".clangd",
+    ".gemrc",
+    "CITATION.cff",
+    "glide.lock",
+    "pixi.lock",
+    "yarn.lock"
+   ]
+  },
+  {
+   "name": "yang",
+   "glyph": "tx:Ya",
+   "color": "#6d9cc4",
+   "fileExtensions": [
+    "yang"
+   ]
+  },
+  {
+   "name": "yara",
+   "glyph": "tx:Ya",
+   "color": "#220000",
+   "fileExtensions": [
+    "yar",
+    "yara"
+   ]
+  },
+  {
+   "name": "yasnippet",
+   "glyph": "tx:Ya",
+   "color": "#32ab90",
+   "fileExtensions": [
+    "yasnippet"
+   ]
+  },
+  {
+   "name": "yul",
+   "glyph": "tx:Yul",
+   "color": "#7f8db0",
+   "fileExtensions": [
+    "yul"
+   ]
+  },
+  {
+   "name": "zap",
+   "glyph": "tx:ZAP",
+   "color": "#0d665e",
+   "fileExtensions": [
+    "xzap",
+    "zap"
+   ]
+  },
+  {
+   "name": "zeek",
+   "glyph": "tx:Ze",
+   "color": "#7a9cc6",
+   "fileExtensions": [
+    "bro",
+    "zeek"
+   ]
+  },
+  {
+   "name": "zenscript",
+   "glyph": "tx:Ze",
+   "color": "#00bcd1",
+   "fileExtensions": [
+    "zs"
+   ]
+  },
+  {
+   "name": "zephir",
+   "glyph": "tx:Ze",
+   "color": "#118f9e",
+   "fileExtensions": [
+    "zep"
+   ]
+  },
+  {
+   "name": "zig",
+   "glyph": "si:zig",
+   "color": "#f7a41d",
+   "fileExtensions": [
+    "zig",
+    "zig.zon"
+   ]
+  },
+  {
+   "name": "zil",
+   "glyph": "tx:ZIL",
+   "color": "#dc75e5",
+   "fileExtensions": [
+    "mud",
+    "zil"
+   ]
+  },
+  {
+   "name": "zimpl",
+   "glyph": "tx:Zi",
+   "color": "#d67711",
+   "fileExtensions": [
+    "zimpl",
+    "zmpl",
+    "zpl"
+   ]
+  },
+  {
+   "name": "zmodel",
+   "glyph": "tx:Zm",
+   "color": "#ff7100",
+   "fileExtensions": [
+    "zmodel"
+   ]
+  }
+ ],
+ "languageIds": {
+  "abap": "abap",
+  "abapcds": "abap-cds",
+  "ada": "ada",
+  "agda": "agda",
+  "aiken": "aiken",
+  "apacheconf": "apacheconf",
+  "apex": "apex",
+  "applescript": "applescript",
+  "arm": "arm-assembly",
+  "asciidoc": "asciidoc",
+  "asm": "assembly",
+  "astro": "astro",
+  "ahk": "autohotkey",
+  "autohotkey": "autohotkey",
+  "autoit": "autoit",
+  "avro": "avro-idl",
+  "awk": "awk",
+  "bat": "batchfile",
+  "bibtex": "bibtex",
+  "bicep": "bicep",
+  "bitbake": "bitbake",
+  "blade": "blade",
+  "blueprint-gtk": "blueprint",
+  "browserslist": "browserslist",
+  "c": "c",
+  "csharp": "csharp",
+  "cpp": "cpp",
+  "c3": "c3",
+  "cabal": "cabal-config",
+  "caddyfile": "caddyfile",
+  "cadence": "cadence",
+  "cairo": "cairo",
+  "cds": "cap-cds",
+  "capnp": "cap-n-proto",
+  "carbon": "carbon",
+  "cedar": "cedar",
+  "circom": "circom",
+  "clarity": "clarity",
+  "clojure": "clojure",
+  "firestorerules": "cloud-firestore-security-rules",
+  "cmake": "cmake",
+  "cobol": "cobol",
+  "codeowners": "codeowners",
+  "coffeescript": "coffeescript",
+  "commonlisp": "common-lisp",
+  "lisp": "common-lisp",
+  "cwl": "common-workflow-language",
+  "crontab": "crontab",
+  "crystal": "crystal",
+  "css": "css",
+  "csv": "csv",
+  "cuda-cpp": "cuda",
+  "cuda": "cuda",
+  "cue": "cue",
+  "cypher": "cypher",
+  "cython": "cython",
+  "d": "d",
+  "d2": "d2",
+  "dart": "dart",
+  "desktop": "desktop",
+  "dhall": "dhall",
+  "diff": "diff",
+  "dockerfile": "dockerfile",
+  "dockercompose": "dockerfile",
+  "dotenv": "dotenv",
+  "eml": "e-mail",
+  "edge": "edge",
+  "edgeql": "edgeql",
+  "editorconfig": "editorconfig",
+  "ejs": "ejs",
+  "elixir": "elixir",
+  "elm": "elm",
+  "elvish": "elvish",
+  "elisp": "emacs-lisp",
+  "emacs-lisp": "emacs-lisp",
+  "erlang": "erlang",
+  "fsharp": "fsharp",
+  "fennel": "fennel",
+  "fish": "fish",
+  "flatbuffers": "flatbuffers",
+  "fortran": "fortran",
+  "FortranFreeForm": "fortran-free-form",
+  "fortran-modern": "fortran-free-form",
+  "gcode": "g-code",
+  "gml": "game-maker-language",
+  "gdscript": "gdscript",
+  "gdshader": "gdshader",
+  "po": "gettext-catalog",
+  "gherkin": "gherkin",
+  "feature": "gherkin",
+  "gitattributes": "git-attributes",
+  "git-commit": "git-commit",
+  "git-rebase": "git-commit",
+  "gitconfig": "git-config",
+  "gleam": "gleam",
+  "glimmer-js": "glimmer-js",
+  "glimmer-ts": "glimmer-ts",
+  "glsl": "glsl",
+  "go": "go",
+  "go.sum": "go-checksums",
+  "go.mod": "go-module",
+  "gotmpl": "go-template",
+  "go.work": "go-workspace",
+  "gdresource": "godot-resource",
+  "gradle": "gradle",
+  "graphql": "graphql",
+  "dot": "graphviz-dot",
+  "groovy": "groovy",
+  "hack": "hack",
+  "haml": "haml",
+  "handlebars": "handlebars",
+  "haproxy": "haproxy",
+  "hare": "hare",
+  "haskell": "haskell",
+  "haxe": "haxe",
+  "terraform": "hcl",
+  "hcl": "hcl",
+  "terraform-vars": "hcl",
+  "hlsl": "hlsl",
+  "hocon": "hocon",
+  "hosts": "hosts-file",
+  "html": "html",
+  "html-eex": "htmlpluseex",
+  "erb": "htmlpluserb",
+  "razor": "htmlplusrazor",
+  "aspnetcorerazor": "htmlplusrazor",
+  "http": "http",
+  "hxml": "hxml",
+  "idris": "idris",
+  "ignore": "ignore-list",
+  "ini": "ini",
+  "innosetup": "inno-setup",
+  "java": "java",
+  "properties": "java-properties",
+  "jsp": "java-server-pages",
+  "javascript": "javascript",
+  "javascriptreact": "javascript",
+  "jest-snapshot": "jest-snapshot",
+  "jinja": "jinja",
+  "jinja-html": "jinja",
+  "jq": "jq",
+  "json": "json",
+  "jsonl": "json",
+  "jsonc": "json-with-comments",
+  "snippets": "json-with-comments",
+  "json5": "json5",
+  "jsonnet": "jsonnet",
+  "julia": "julia",
+  "jupyter": "jupyter-notebook",
+  "just": "just",
+  "kcl": "kcl",
+  "kdl": "kdl",
+  "koka": "koka",
+  "kotlin": "kotlin",
+  "kusto": "kusto",
+  "latte": "latte",
+  "lean4": "lean-4",
+  "lean": "lean-4",
+  "less": "less",
+  "liquid": "liquid",
+  "literate haskell": "literate-haskell",
+  "livescript": "livescript",
+  "llvm": "llvm",
+  "tablegen": "llvm-tablegen",
+  "lookml": "lookml",
+  "lua": "lua",
+  "luau": "luau",
+  "makefile": "makefile",
+  "markdown": "markdown",
+  "marko": "marko",
+  "matlab": "matlab",
+  "octave": "matlab",
+  "mdx": "mdx",
+  "mermaid": "mermaid",
+  "meson": "meson",
+  "metal": "metal",
+  "sln": "microsoft-visual-studio-solution",
+  "mlir": "mlir",
+  "mojo": "mojo",
+  "moonscript": "moonscript",
+  "motoko": "motoko",
+  "move": "move",
+  "mustache": "mustache",
+  "neon": "neon",
+  "nextflow": "nextflow",
+  "nginx": "nginx",
+  "nickel": "nickel",
+  "nim": "nim",
+  "ninja": "ninja",
+  "nix": "nix",
+  "noir": "noir",
+  "npmrc": "npm-config",
+  "nsis": "nsis",
+  "nunjucks": "nunjucks",
+  "nushell": "nushell",
+  "nu": "nushell",
+  "objective-c": "objective-c",
+  "objective-cpp": "objective-cpp",
+  "ocaml": "ocaml",
+  "odin": "odin",
+  "rego": "open-policy-agent",
+  "opencl": "opencl",
+  "abl": "openedge-abl",
+  "openscad": "openscad",
+  "scad": "openscad",
+  "org": "org",
+  "pascal": "pascal",
+  "objectpascal": "pascal",
+  "perl": "perl",
+  "php": "php",
+  "pip-requirements": "pip-requirements",
+  "pkl": "pkl",
+  "plantuml": "plantuml",
+  "plpgsql": "plpgsql",
+  "plsql": "plsql",
+  "oraclesql": "plsql",
+  "postcss": "postcss",
+  "powershell": "powershell",
+  "prisma": "prisma",
+  "processing": "processing",
+  "prolog": "prolog",
+  "proto": "protocol-buffer",
+  "proto3": "protocol-buffer",
+  "protobuf": "protocol-buffer",
+  "textproto": "protocol-buffer-text-format",
+  "prototxt": "protocol-buffer-text-format",
+  "jade": "pug",
+  "pug": "pug",
+  "puppet": "puppet",
+  "purescript": "purescript",
+  "python": "python",
+  "pycon": "python-console",
+  "qml": "qml",
+  "r": "r",
+  "racket": "racket",
+  "perl6": "raku",
+  "raku": "raku",
+  "rbs": "rbs",
+  "reason": "reason",
+  "red": "red",
+  "renpy": "ren-py",
+  "rescript": "rescript",
+  "restructuredtext": "restructuredtext",
+  "rmd": "rmarkdown",
+  "robotframework": "robotframework",
+  "robots-txt": "robots-exclusion-rules",
+  "roc": "roc",
+  "coq": "rocq-prover",
+  "rocq": "rocq-prover",
+  "ron": "ron",
+  "rpm-spec": "rpm-spec",
+  "ruby": "ruby",
+  "rust": "rust",
+  "sass": "sass",
+  "scala": "scala",
+  "scheme": "scheme",
+  "scss": "scss",
+  "shaderlab": "shaderlab",
+  "shellscript": "shell",
+  "shellsession": "shellsession",
+  "slim": "slim",
+  "slint": "slint",
+  "smithy": "smithy",
+  "snakemake": "snakemake",
+  "solidity": "solidity",
+  "sparql": "sparql",
+  "sql": "sql",
+  "ssh_config": "ssh-config",
+  "sml": "standard-ml",
+  "starlark": "starlark",
+  "bazel": "starlark",
+  "stylus": "stylus",
+  "srt": "subrip-text",
+  "surrealql": "surrealql",
+  "svelte": "svelte",
+  "svg": "svg",
+  "swift": "swift",
+  "systemverilog": "systemverilog",
+  "tact": "tact",
+  "tcl": "tcl",
+  "teal": "teal",
+  "templ": "templ",
+  "latex": "tex",
+  "tex": "tex",
+  "context": "tex",
+  "plaintext": "text",
+  "textile": "textile",
+  "thrift": "thrift",
+  "tolk": "tolk",
+  "toml": "toml",
+  "tsql": "tsql",
+  "tsv": "tsv",
+  "typescriptreact": "tsx",
+  "twig": "twig",
+  "typescript": "typescript",
+  "typespec": "typespec",
+  "typst": "typst",
+  "v": "v",
+  "vala": "vala",
+  "vbscript": "vbscript",
+  "verilog": "verilog",
+  "vhdl": "vhdl",
+  "viml": "vim-script",
+  "vim": "vim-script",
+  "vb": "visual-basic-net",
+  "vue": "vue",
+  "vue-html": "vue",
+  "vyper": "vyper",
+  "wat": "webassembly",
+  "wit": "webassembly-interface-type",
+  "vtt": "webvtt",
+  "wgsl": "wgsl",
+  "wikitext": "wikitext",
+  "wolfram": "wolfram-language",
+  "xmake": "xmake",
+  "xml": "xml",
+  "xonsh": "xonsh",
+  "xsl": "xslt",
+  "yaml": "yaml",
+  "yul": "yul",
+  "zig": "zig"
+ }
+}

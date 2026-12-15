@@ -8,7 +8,7 @@ const distDir = join(process.cwd(), 'dist');
 const manifest = generateManifest();
 
 await mkdir(distDir, { recursive: true });
-await writeFile(join(distDir, manifestFileName), JSON.stringify(manifest, null, 2) + '\n', 'utf8');
+await writeFile(join(distDir, manifestFileName), JSON.stringify(manifest) + '\n', 'utf8');
 
 console.log(
   `✔ dist/${manifestFileName}: ${Object.keys(manifest.iconDefinitions).length} icons, ` +

@@ -1,7 +1,7 @@
 /** Renders `icons/*.svg` with default settings (the icons shipped in the package). */
 import { mkdir, readdir, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { buildIcons } from '../design/buildIcons';
+import { buildIcons } from '../vector/buildIcons';
 
 const iconsDir = join(process.cwd(), 'icons');
 await mkdir(iconsDir, { recursive: true });

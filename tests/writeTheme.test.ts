@@ -1,4 +1,4 @@
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { cpSync, existsSync, readdirSync, readFileSync } from 'node:fs';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -11,6 +11,8 @@ import { writeTheme } from '../src/runtime/writeTheme';
 let root: string;
 beforeEach(async () => {
   root = await mkdtemp(join(tmpdir(), 'piksel-'));
+  // Custom icons are made from the shipped ones, as in the installed extension
+  cpSync('icons', join(root, 'icons'), { recursive: true });
 });
 afterEach(async () => {
   await rm(root, { recursive: true, force: true });
@@ -20,7 +22,8 @@ const readManifest = (): Manifest =>
   JSON.parse(readFileSync(join(root, 'dist', manifestFileName), 'utf8'));
 const customDirs = () => readdirSync(join(root, 'dist')).filter((f) => f.startsWith('custom-'));
 
-describe('writeTheme', () => {
+// Real file I/O on ~1,600 icons: generous timeout for slow disks and virus scanners
+describe('writeTheme', { timeout: 30_000 }, () => {
   it('default settings point at the bundled icons/ and create no custom folder', async () => {
     const r = await writeTheme(root, normalizeConfig({}));
     expect(r.iconBase).toBe('../icons/');

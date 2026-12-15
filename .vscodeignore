@@ -5,6 +5,7 @@
 !README.md
 !CHANGELOG.md
 !LICENSE
+!THIRD_PARTY_NOTICES.md
 !dist/piksel-icon-theme.json
 !dist/extension.cjs
 !icons/*.svg
