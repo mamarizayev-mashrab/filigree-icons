@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1
+
+- A one-time, polite request to rate the extension, shown only after a week and five sessions with the theme active. "No, thanks" or closing it means it never appears again, on any synced machine.
+
 ## 1.0.0
 
 First public release.

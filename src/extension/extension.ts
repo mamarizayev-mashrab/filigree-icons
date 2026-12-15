@@ -1,10 +1,43 @@
-import { type ExtensionContext, window, workspace } from 'vscode';
+import { env, type ExtensionContext, ExtensionMode, Uri, window, workspace } from 'vscode';
 import { findConfigProblems } from '../core/generateManifest';
+import { reviewUrl, shouldAskForRating } from '../core/rating';
 import { writeTheme } from '../runtime/writeTheme';
 import { registerCommands } from './commands';
 import { activateTheme, isThemeActive, readConfig, section } from './settings';
 
 const WELCOME_KEY = 'welcomeShown';
+const FIRST_USE_KEY = 'firstUseAt';
+const SESSIONS_KEY = 'sessions';
+const RATING_KEY = 'ratingAsked';
+
+/**
+ * Asks once for a Marketplace rating, after a week and a few sessions of real use.
+ * Not in development or tests. The "asked" flag is synced, so other machines do not ask again.
+ */
+const maybeAskForRating = (context: ExtensionContext) => {
+  const state = context.globalState;
+  state.setKeysForSync([RATING_KEY]);
+  const now = Date.now();
+  if (state.get<number>(FIRST_USE_KEY) === undefined) void state.update(FIRST_USE_KEY, now);
+  const sessions = (state.get<number>(SESSIONS_KEY) ?? 0) + 1;
+  void state.update(SESSIONS_KEY, sessions);
+
+  if (context.extensionMode !== ExtensionMode.Production) return;
+  const ask = shouldAskForRating(
+    { firstUseAt: state.get<number>(FIRST_USE_KEY), sessions, asked: state.get<boolean>(RATING_KEY) ?? false },
+    now,
+    isThemeActive(),
+  );
+  if (!ask) return;
+
+  void state.update(RATING_KEY, true);
+  const rate = 'Rate Filigree Icons';
+  const no = 'No, thanks';
+  // Not awaited: activate() must not wait for the user
+  void window
+    .showInformationMessage('Enjoying Filigree Icons? A rating helps other developers find it.', rate, no)
+    .then((answer) => (answer === rate ? env.openExternal(Uri.parse(reviewUrl(env.uriScheme))) : undefined));
+};
 
 export const activate = async (context: ExtensionContext) => {
   const log = window.createOutputChannel('Filigree Icons', { log: true });
@@ -44,6 +77,8 @@ export const activate = async (context: ExtensionContext) => {
     void window
       .showInformationMessage('Filigree Icons is installed. Activate it as your file icon theme?', activate)
       .then((answer) => (answer === activate ? activateTheme() : undefined));
+  } else {
+    maybeAskForRating(context);
   }
 };
 
