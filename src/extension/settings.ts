@@ -4,7 +4,7 @@ import { themeId } from '../core/constants';
 
 export const section = themeId;
 
-/** Joriy sozlamalar (workspace > user > default), tekshirilgan holda. */
+/** Current settings (workspace > user > default), validated. */
 export const readConfig = (): Config => {
   const cfg = workspace.getConfiguration(section);
   const raw: Record<string, unknown> = {};
@@ -12,7 +12,7 @@ export const readConfig = (): Config => {
   return normalizeConfig(raw);
 };
 
-/** Sozlamani foydalanuvchi (global) darajasida o'zgartiradi. */
+/** Updates a setting at the user (global) level. */
 export const updateSetting = (key: (typeof configKeys)[number], value: unknown) =>
   workspace.getConfiguration(section).update(key, value, ConfigurationTarget.Global);
 

@@ -8,11 +8,11 @@ import { applySvgEffects, buildIcons } from '../src/design/buildIcons';
 const pkg = JSON.parse(readFileSync('package.json', 'utf8'));
 
 describe('normalizeConfig', () => {
-  it('bo\'sh kirishda standart sozlamalar', () => {
+  it('empty input gives the default settings', () => {
     expect(normalizeConfig({})).toEqual(getDefaultConfig());
   });
 
-  it('noto\'g\'ri qiymatlar standartga qaytadi, chegaralar kesiladi', () => {
+  it('invalid values fall back to defaults, ranges are clamped', () => {
     const c = normalizeConfig({
       'folders.theme': 'nonsense',
       'folders.color': 'red',
@@ -29,14 +29,14 @@ describe('normalizeConfig', () => {
     expect(c.files.associations).toEqual({});
   });
 
-  it('package.json dagi sozlamalar configKeys bilan bir xil', () => {
+  it('package.json settings match configKeys', () => {
     const props = Object.keys(pkg.contributes.configuration.properties).map((k: string) =>
       k.replace('piksel-icon-theme.', '')
     );
     expect(props.sort()).toEqual([...configKeys].sort());
   });
 
-  it('package.json dagi standart ranglar kod bilan bir xil', () => {
+  it('package.json default colors match the code', () => {
     const p = pkg.contributes.configuration.properties;
     const d = getDefaultConfig();
     expect(p['piksel-icon-theme.folders.color'].default).toBe(d.folders.color);
@@ -44,7 +44,7 @@ describe('normalizeConfig', () => {
     expect(p['piksel-icon-theme.files.color'].default).toBe(d.files.color);
   });
 
-  it('package.json dagi buyruqlar commands.ts dagi handler\'lar bilan bir xil', () => {
+  it('package.json commands match the handlers in commands.ts', () => {
     const source = readFileSync('src/extension/commands.ts', 'utf8');
     const handlerBlock = source.slice(source.indexOf('const handlers'), source.indexOf('export const commandNames'));
     const inCode = [...handlerBlock.matchAll(/^ {2}(\w+): async/gm)].map((m) => m[1]).sort();
@@ -52,34 +52,34 @@ describe('normalizeConfig', () => {
     expect(inCode).toEqual(inPkg);
   });
 
-  it('hash barqaror va farqli', () => {
+  it('hash is stable and distinct', () => {
     expect(hash('a')).toBe(hash('a'));
     expect(hash('a')).not.toBe(hash('b'));
     expect(hash('abc')).toMatch(/^[0-9a-f]{8}$/);
   });
 });
 
-describe('generateManifest + sozlamalar', () => {
+describe('generateManifest + settings', () => {
   const withConfig = (raw: Record<string, unknown>) => generateManifest({ config: normalizeConfig(raw) });
 
-  it('classic: papka nomlari xaritasi yo\'q, standart papka bor', () => {
+  it('classic: no folder name map, default folder present', () => {
     const m = withConfig({ 'folders.theme': 'classic' });
     expect(m.folderNames).toEqual({});
     expect(m.folder).toBe('folder');
   });
 
-  it('none: papka ikonlari umuman yo\'q', () => {
+  it('none: no folder icons at all', () => {
     const m = withConfig({ 'folders.theme': 'none' });
     expect(m.folder).toBeUndefined();
     expect(m.rootFolder).toBeUndefined();
     expect(m.iconDefinitions['folder']).toBeUndefined();
   });
 
-  it('hidesExplorerArrows manifestga o\'tadi', () => {
+  it('hidesExplorerArrows is passed to the manifest', () => {
     expect(withConfig({ hidesExplorerArrows: true }).hidesExplorerArrows).toBe(true);
   });
 
-  it('fayl bog\'lamalari: *.ext va fayl nomi, standartdan ustun', () => {
+  it('file associations: *.ext and file name, override defaults', () => {
     const m = withConfig({
       'files.associations': { '*.mdx': 'markdown', 'Makefile': 'settings', '*.ts': 'javascript' },
     });
@@ -88,7 +88,7 @@ describe('generateManifest + sozlamalar', () => {
     expect(m.fileExtensions['ts']).toBe('javascript');
   });
 
-  it('papka bog\'lamalari: "server" va "folder-server" ikkalasi ishlaydi, classic da ham', () => {
+  it('folder associations: both "server" and "folder-server" work, also in classic', () => {
     const m = withConfig({
       'folders.theme': 'classic',
       'folders.associations': { packages: 'node', Backend: 'folder-server', misc: '' },
@@ -100,11 +100,11 @@ describe('generateManifest + sozlamalar', () => {
     expect(m.iconDefinitions['folder-node']).toBeDefined();
   });
 
-  it('til bog\'lamalari', () => {
+  it('language associations', () => {
     expect(withConfig({ 'languages.associations': { jsonc: 'settings' } }).languageIds['jsonc']).toBe('settings');
   });
 
-  it('noma\'lum ikon nomlari e\'tiborsiz qoldiriladi va xabar qilinadi', () => {
+  it('unknown icon names are ignored and reported', () => {
     const raw = {
       'files.associations': { '*.foo': 'no-such-icon' },
       'folders.associations': { stuff: 'nope' },
@@ -115,26 +115,26 @@ describe('generateManifest + sozlamalar', () => {
     expect(findConfigProblems(normalizeConfig(raw))).toHaveLength(2);
   });
 
-  it('iconBase ikon yo\'llariga qo\'llanadi', () => {
+  it('iconBase is applied to icon paths', () => {
     const m = generateManifest({ iconBase: './custom-x/' });
     expect(m.iconDefinitions['typescript'].iconPath).toBe('./custom-x/typescript.svg');
   });
 });
 
-describe('rang effektlari', () => {
-  it('saturate(0) kulrang qiladi, saturate(1) o\'zgartirmaydi', () => {
+describe('color effects', () => {
+  it('saturate(0) makes grayscale, saturate(1) changes nothing', () => {
     const [r, g, b] = [1, 3, 5].map((i) => saturate('#1e88e5', 0).slice(i, i + 2));
     expect(r).toBe(g);
     expect(g).toBe(b);
     expect(saturate('#1E88E5', 1)).toBe('#1e88e5');
   });
 
-  it('applySvgEffects shaffoflik qo\'shadi', () => {
+  it('applySvgEffects adds opacity', () => {
     const out = applySvgEffects('<svg viewBox="0 0 16 16"><path fill="#1e88e5"/></svg>', 0.5, 1);
     expect(out).toMatch(/^<svg opacity="0.5" /);
   });
 
-  it('buildIcons standart fayl rangini almashtiradi', () => {
+  it('buildIcons swaps the default file color', () => {
     const d = svgOptions(getDefaultConfig());
     expect(isDefaultSvgOptions(d)).toBe(true);
     const icons = buildIcons({ ...d, fileColor: '#ef5350' });

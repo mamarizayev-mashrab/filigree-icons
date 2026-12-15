@@ -1,8 +1,8 @@
 import type { LanguageIcon } from '../models';
 
 /**
- * VS Code til ID'lari bo'yicha ikonlar. Kengaytma yoki nom mos kelmaganda ishlaydi
- * (masalan foydalanuvchi faylga tilni qo'lda tanlaganda). Faqat mavjud fayl ikonlaridan foydalanadi.
+ * Icons by VS Code language ID. Used when no extension or file name matches
+ * (e.g. when the user picks a language for a file manually). Only reuses existing file icons.
  */
 export const languageIcons: LanguageIcon[] = [
   { name: 'typescript', ids: ['typescript'] },

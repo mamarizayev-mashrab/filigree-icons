@@ -4,8 +4,8 @@ import * as m from './motives';
 import type { FolderDesign } from './types';
 
 /**
- * Papka ikonlari dizayni. Kalit = `src/core/icons/folderIcons.ts` dagi `name`,
- * shuningdek standart `folder` va `folder-root`.
+ * Folder icon designs. Key = `name` in `src/core/icons/folderIcons.ts`,
+ * plus the default `folder` and `folder-root`.
  */
 const base: Record<string, FolderDesign> = {
   folder: { color: DEFAULT_FOLDER_COLOR },
@@ -43,7 +43,7 @@ const base: Record<string, FolderDesign> = {
   'folder-temp': { color: '#9e9e9e', motive: { grid: m.HOURGLASS } }, // grey 500
 };
 
-/** Icon pack papkalari: ko'pchiligi build vaqtidagi clone (shakl o'sha, rang boshqa). */
+/** Icon pack folders: mostly build-time clones (same shape, different color). */
 const packs: Record<string, FolderDesign> = {
   'folder-react-components': cloneFolderDesign(base['folder-components'], '#00bcd4'), // cyan 500
   'folder-redux': { color: '#7e57c2', motive: { text: 'RX' } }, // deep-purple 400

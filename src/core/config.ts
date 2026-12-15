@@ -1,4 +1,4 @@
-/** Foydalanuvchi sozlamalari (`piksel-icon-theme.*`). vscode'ga bog'liq emas. */
+/** User settings (`piksel-icon-theme.*`). Independent of the vscode API. */
 
 import { type IconPack, iconPacks } from './models';
 
@@ -7,7 +7,7 @@ export const folderThemes: readonly FolderTheme[] = ['specific', 'classic', 'non
 
 export type Associations = Record<string, string>;
 
-/** Foydalanuvchi clone'i: mavjud ikon (`base`) boshqa rangda, o'z nomlari bilan. */
+/** A user clone: an existing icon (`base`) in another color, with its own names. */
 export type FileClone = {
   name: string;
   base: string;
@@ -17,7 +17,7 @@ export type FileClone = {
 };
 export type FolderClone = { name: string; base: string; color: string; folderNames: string[] };
 
-/** Clone ikon nomlari (o'rnatilgan ikonlar bilan to'qnashmasligi uchun prefiks bilan). */
+/** Clone icon names (prefixed so they never collide with built-in icons). */
 export const fileCloneIconName = (name: string) => `clone-${name}`;
 export const folderCloneIconName = (name: string) => `folder-clone-${name}`;
 
@@ -51,7 +51,7 @@ const HEX = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i;
 
 export const isHexColor = (v: unknown): v is string => typeof v === 'string' && HEX.test(v);
 
-/** `#abc` → `#aabbcc`, kichik harfda. */
+/** `#abc` → `#aabbcc`, lowercase. */
 export const normalizeHex = (hex: string): string => {
   const h = hex.toLowerCase();
   return h.length === 4 ? `#${h[1]}${h[1]}${h[2]}${h[2]}${h[3]}${h[3]}` : h;
@@ -76,7 +76,7 @@ const strings = (v: unknown): string[] =>
 
 const CLONE_NAME = /^[a-z0-9][a-z0-9-]*$/;
 
-/** Clone'ning umumiy qismi; noto'g'ri bo'lsa `undefined` (e'tiborsiz qoldiriladi). */
+/** Shared part of a clone; `undefined` if invalid (the clone is ignored). */
 const cloneBase = (v: unknown) => {
   if (!v || typeof v !== 'object') return undefined;
   const o = v as Record<string, unknown>;
@@ -116,7 +116,7 @@ const folderClones = (v: unknown): FolderClone[] =>
 const packs = (v: unknown): IconPack[] =>
   Array.isArray(v) ? iconPacks.filter((p) => v.includes(p)) : [];
 
-/** Har qanday (ehtimol noto'g'ri) qiymatdan to'liq va to'g'ri `Config` yasaydi. */
+/** Builds a complete, valid `Config` from any (possibly invalid) raw values. */
 export const normalizeConfig = (raw: Partial<Record<string, unknown>> = {}): Config => {
   const d = getDefaultConfig();
   const get = (key: string) => raw[key];
@@ -142,7 +142,7 @@ export const normalizeConfig = (raw: Partial<Record<string, unknown>> = {}): Con
   };
 };
 
-/** Sozlamalar kalitlari (package.json dagi `piksel-icon-theme.` dan keyingi qism). */
+/** Setting keys (the part after `piksel-icon-theme.` in package.json). */
 export const configKeys = [
   'folders.theme',
   'folders.color',
@@ -159,7 +159,7 @@ export const configKeys = [
   'hidesExplorerArrows',
 ] as const;
 
-/** SVG ko'rinishiga ta'sir qiladigan qism (ranglar, shaffoflik, to'yinganlik). */
+/** The part that affects how SVGs look (colors, opacity, saturation, clones). */
 export const svgOptions = (c: Config) => ({
   fileColor: c.files.color,
   folderColor: c.folders.color,
@@ -175,7 +175,7 @@ export type SvgOptions = ReturnType<typeof svgOptions>;
 export const isDefaultSvgOptions = (o: SvgOptions): boolean =>
   JSON.stringify(o) === JSON.stringify(svgOptions(getDefaultConfig()));
 
-/** Qisqa, barqaror hash (FNV-1a, 32-bit, hex). */
+/** Short, stable hash (FNV-1a, 32-bit, hex). */
 export const hash = (value: string): string => {
   let h = 0x811c9dc5;
   for (let i = 0; i < value.length; i++) {

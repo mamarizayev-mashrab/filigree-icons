@@ -1,8 +1,8 @@
 import type { Grid } from './pixel';
 
 /*
- * Papka ustidagi belgilar (motive), ko'pi bilan 7×7. Papkaning pastki o'ng burchagiga
- * joylashtiriladi. '#' = belgi rangi (papka rangining och tusi).
+ * Folder motives, at most 7×7. Placed in the bottom-right corner of the folder.
+ * '#' = motive color (a light tint of the folder color).
  */
 
 export const CODE: Grid = ['..#.#..', '.#...#.', '#.....#', '.#...#.', '..#.#..'];

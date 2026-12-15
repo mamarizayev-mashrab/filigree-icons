@@ -8,7 +8,7 @@ import { folderDesigns } from './folderDesigns';
 import { renderFile, renderFolder } from './render';
 import type { FileDesign, FolderDesign } from './types';
 
-/** SVG ichidagi barcha `fill` ranglariga to'yinganlikni, ildizga shaffoflikni qo'llaydi. */
+/** Applies saturation to every `fill` color in the SVG and opacity to its root. */
 export const applySvgEffects = (svg: string, opacity: number, saturation: number): string => {
   let out = svg;
   if (saturation !== 1) {
@@ -20,7 +20,7 @@ export const applySvgEffects = (svg: string, opacity: number, saturation: number
   return out;
 };
 
-/** Sozlamalardagi ranglar qo'llangan barcha dizaynlar: fayl va papka (yopiq holat). */
+/** All designs with the configured colors applied: files and folders (closed state). */
 export const resolveDesigns = (options: SvgOptions = svgOptions(getDefaultConfig())) => {
   const files: Record<string, FileDesign> = {
     ...fileDesigns,
@@ -43,8 +43,8 @@ export const resolveDesigns = (options: SvgOptions = svgOptions(getDefaultConfig
 };
 
 /**
- * Barcha ikonlarni SVG matn sifatida yasaydi: nom → svg.
- * Standart ranglar, clone'lar, shaffoflik va to'yinganlik sozlamalardan olinadi.
+ * Renders every icon as SVG text: name → svg.
+ * Default colors, clones, opacity and saturation come from the settings.
  */
 export const buildIcons = (options: SvgOptions = svgOptions(getDefaultConfig())): Map<string, string> => {
   const icons = new Map<string, string>();

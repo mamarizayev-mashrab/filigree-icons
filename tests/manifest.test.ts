@@ -19,35 +19,35 @@ const findDuplicates = (values: string[]) => {
   return [...dups];
 };
 
-describe('ikonlar ro\'yxati', () => {
-  it('har bir fayl ikonining dizayni bor', () => {
+describe('icon lists', () => {
+  it('every file icon has a design', () => {
     const missing = fileIcons.map((i) => i.name).filter((n) => !fileDesigns[n]);
     expect(missing).toEqual([]);
   });
 
-  it('har bir papka ikonining dizayni bor', () => {
+  it('every folder icon has a design', () => {
     const missing = folderIcons.map((i) => i.name).filter((n) => !folderDesigns[n]);
     expect(missing).toEqual([]);
   });
 
-  it('til ikonlari faqat mavjud fayl dizaynlariga ishora qiladi', () => {
+  it('language icons only point at existing file designs', () => {
     const missing = languageIcons.map((i) => i.name).filter((n) => !fileDesigns[n]);
     expect(missing).toEqual([]);
   });
 
-  it('ikon nomlari takrorlanmaydi', () => {
+  it('icon names are unique', () => {
     expect(findDuplicates(fileIcons.map((i) => i.name))).toEqual([]);
     expect(findDuplicates(folderIcons.map((i) => i.name))).toEqual([]);
   });
 
-  // Paket ikonlari standartni ataylab qayta belgilaydi, shuning uchun har bir guruh alohida tekshiriladi:
-  // standart ikonlar o'zaro, va har bir paket ichidagi ikonlar o'zaro.
+  // Pack icons intentionally override the defaults, so each group is checked separately:
+  // default icons among themselves, and the icons of each pack among themselves.
   const groups = [
-    { label: 'standart', filter: (i: { enabledFor?: IconPack[] }) => !i.enabledFor },
+    { label: 'default', filter: (i: { enabledFor?: IconPack[] }) => !i.enabledFor },
     ...iconPacks.map((p) => ({ label: p, filter: (i: { enabledFor?: IconPack[] }) => !!i.enabledFor?.includes(p) })),
   ];
   for (const g of groups) {
-    it(`[${g.label}] bitta kengaytma / fayl nomi / papka nomi ikki ikonga berilmagan`, () => {
+    it(`[${g.label}] no extension / file name / folder name is assigned twice`, () => {
       const files = fileIcons.filter(g.filter);
       expect(findDuplicates(files.flatMap((i) => i.fileExtensions ?? []))).toEqual([]);
       expect(findDuplicates(files.flatMap(fileNamesOf))).toEqual([]);
@@ -56,16 +56,16 @@ describe('ikonlar ro\'yxati', () => {
     });
   }
 
-  it('til ID\'lari takrorlanmaydi', () => {
+  it('language IDs are unique', () => {
     expect(findDuplicates(languageIcons.flatMap((i) => i.ids))).toEqual([]);
   });
 
-  it('ikon nomlari takrorlanmaydi', () => {
+  it('icon names are unique', () => {
     expect(findDuplicates(fileIcons.map((i) => i.name))).toEqual([]);
     expect(findDuplicates(folderIcons.map((i) => i.name))).toEqual([]);
   });
 
-  it('kengaytmalar nuqtasiz yoziladi', () => {
+  it('extensions are written without a leading dot', () => {
     const bad = fileIcons.flatMap((i) => i.fileExtensions ?? []).filter((e) => e.startsWith('.'));
     expect(bad).toEqual([]);
   });
@@ -74,39 +74,39 @@ describe('ikonlar ro\'yxati', () => {
 describe('generateManifest', () => {
   const manifest = generateManifest();
 
-  it('standart ikonlar o\'rnatilgan', () => {
+  it('default icons are set', () => {
     expect(manifest.file).toBe('file');
     expect(manifest.folder).toBe('folder');
     expect(manifest.folderExpanded).toBe('folder-open');
     expect(manifest.rootFolder).toBe('folder-root');
   });
 
-  it('papka nomlari variantlari bilan kengaytiriladi', () => {
+  it('folder names are expanded with variants', () => {
     expect(expandFolderName('src')).toEqual(['src', '.src', '_src', '-src', '__src__']);
     expect(manifest.folderNames['__tests__']).toBe('folder-test');
     expect(manifest.folderNames['.git']).toBe('folder-git');
     expect(manifest.folderNamesExpanded['.vscode']).toBe('folder-vscode-open');
   });
 
-  it('kalitlar kichik harfda', () => {
+  it('keys are lowercase', () => {
     expect(manifest.fileNames['dockerfile']).toBe('docker');
     expect(manifest.fileNames['readme.md']).toBe('readme');
   });
 
-  it('ko\'p nuqtali kengaytmalar alohida ikon oladi', () => {
+  it('multi-dot extensions get their own icon', () => {
     expect(manifest.fileExtensions['d.ts']).toBe('typescript-def');
     expect(manifest.fileExtensions['spec.ts']).toBe('test');
     expect(manifest.fileExtensions['ts']).toBe('typescript');
   });
 
-  it('har bir ikon ta\'rifi uchun SVG fayl mavjud (avval `npm run draw`)', () => {
+  it('every icon definition has an SVG file (run `npm run draw` first)', () => {
     const missing = Object.values(manifest.iconDefinitions)
       .map((d) => join(process.cwd(), 'dist', d.iconPath))
       .filter((p) => !existsSync(p));
     expect(missing).toEqual([]);
   });
 
-  it('barcha moslamalar mavjud ikon ta\'rifiga ishora qiladi', () => {
+  it('every mapping points at a defined icon', () => {
     const targets = [
       manifest.file,
       manifest.folder,

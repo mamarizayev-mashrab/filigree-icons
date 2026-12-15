@@ -1,8 +1,8 @@
 import type { Grid } from './pixel';
 
-/* Barcha shakllar 16×16. 'a' = asosiy rang, 'b' = ikkinchi rang. */
+/* All shapes are 16×16. 'a' = main color, 'b' = secondary color. */
 
-/** Yumaloq burchakli kvadrat (12×12) — yorliqli fayl ikonlari uchun. */
+/** Rounded square (12×12) for labeled file icons. */
 export const BOX: Grid = [
   '................',
   '................',
@@ -22,7 +22,7 @@ export const BOX: Grid = [
   '................',
 ];
 
-/** Kengroq kvadrat (14×12) — 3 harfli yorliqlar uchun. */
+/** Wider square (14×12) for 3-letter labels. */
 export const WIDE_BOX: Grid = [
   '................',
   '................',
@@ -42,7 +42,7 @@ export const WIDE_BOX: Grid = [
   '................',
 ];
 
-/** Standart fayl: buklangan burchakli varaq. */
+/** Default file: a page with a folded corner. */
 export const DOCUMENT: Grid = [
   '................',
   '...aaaaaab......',
@@ -62,7 +62,7 @@ export const DOCUMENT: Grid = [
   '................',
 ];
 
-/** Yopiq papka. */
+/** Closed folder. */
 export const FOLDER: Grid = [
   '................',
   '................',
@@ -82,7 +82,7 @@ export const FOLDER: Grid = [
   '................',
 ];
 
-/** Ochiq papka: 'b' = orqa devor (to'qroq), 'a' = old qopqoq. */
+/** Open folder: 'b' = back wall (darker), 'a' = front flap. */
 export const FOLDER_OPEN: Grid = [
   '................',
   '................',
@@ -102,7 +102,7 @@ export const FOLDER_OPEN: Grid = [
   '................',
 ];
 
-/** Tishli g'ildirak (sozlama fayllari). */
+/** Gear (settings files). */
 export const GEAR: Grid = [
   '................',
   '......aaaa......',
@@ -122,7 +122,7 @@ export const GEAR: Grid = [
   '................',
 ];
 
-/** Qulf (lock fayllar). */
+/** Padlock (lock files). */
 export const LOCK: Grid = [
   '................',
   '......aaaa......',

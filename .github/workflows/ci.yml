@@ -30,7 +30,7 @@ jobs:
       - name: Generated files are committed and up to date
         run: |
           if [ -n "$(git status --porcelain -- icons images)" ]; then
-            echo "::error::icons/ yoki images/ eskirgan. 'npm run build' ni ishga tushirib, natijani commit qiling."
+            echo "::error::icons/ or images/ is out of date. Run 'npm run build' and commit the result."
             git status --porcelain -- icons images
             exit 1
           fi

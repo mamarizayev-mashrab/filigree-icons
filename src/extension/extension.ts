@@ -1,4 +1,4 @@
-import { type ExtensionContext, l10n, window, workspace } from 'vscode';
+import { type ExtensionContext, window, workspace } from 'vscode';
 import { findConfigProblems } from '../core/generateManifest';
 import { writeTheme } from '../runtime/writeTheme';
 import { registerCommands } from './commands';
@@ -10,7 +10,7 @@ export const activate = async (context: ExtensionContext) => {
   const log = window.createOutputChannel('Piksel Icon Theme', { log: true });
   context.subscriptions.push(log, ...registerCommands());
 
-  // Sozlamalar tez-tez o'zgarishi mumkin: navbatda faqat bitta yozish bo'lsin
+  // Settings may change in quick succession: serialize writes through a queue
   let queue: Promise<void> = Promise.resolve();
   const apply = (reason: string) => {
     queue = queue.then(async () => {
@@ -36,13 +36,13 @@ export const activate = async (context: ExtensionContext) => {
     })
   );
 
-  // Birinchi o'rnatishda mavzuni yoqishni taklif qilamiz (faqat bir marta).
-  // Xabarni KUTMAYMIZ: aks holda foydalanuvchi bosmaguncha activate() tugamaydi.
+  // On first install, offer to activate the theme (only once).
+  // Do NOT await the message: otherwise activate() would not finish until the user clicks.
   if (!isThemeActive() && !context.globalState.get(WELCOME_KEY)) {
     void context.globalState.update(WELCOME_KEY, true);
-    const activate = l10n.t('Activate');
+    const activate = 'Activate';
     void window
-      .showInformationMessage(l10n.t('Piksel Icon Theme is installed. Activate it as your file icon theme?'), activate)
+      .showInformationMessage('Piksel Icon Theme is installed. Activate it as your file icon theme?', activate)
       .then((answer) => (answer === activate ? activateTheme() : undefined));
   }
 };

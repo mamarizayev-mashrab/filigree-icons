@@ -1,4 +1,4 @@
-# Allowlist: avval hammasi chiqariladi, keyin faqat keraklilari qo'shiladi
+# Allowlist: exclude everything, then include only what the package needs
 **/*
 
 !package.json
@@ -8,6 +8,4 @@
 !dist/piksel-icon-theme.json
 !dist/extension.cjs
 !icons/*.svg
-!package.nls*.json
-!l10n/*.json
 !images/icon.png

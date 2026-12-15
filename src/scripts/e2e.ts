@@ -1,6 +1,6 @@
 /**
- * End-to-end test: o'rnatilgan VS Code'ni izolyatsiyalangan profil bilan ochib,
- * `tests/e2e/index.cjs` ni ichida ishga tushiradi. Asosiy VS Code sozlamalariga tegmaydi.
+ * End-to-end test: launches VS Code with an isolated profile and runs
+ * `tests/e2e/index.cjs` inside it. Never touches the main VS Code settings.
  */
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
@@ -8,7 +8,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { downloadAndUnzipVSCode } from '@vscode/test-electron';
 
-/** VS Code: VSCODE_EXE → o'rnatilgan `code` → (CI'da) rasmiy stable versiyani yuklab olish. */
+/** VS Code: VSCODE_EXE → installed `code` → (on CI) download the official stable build. */
 const findCode = async (): Promise<string> => {
   if (process.env.VSCODE_EXE) return process.env.VSCODE_EXE;
   const which = spawnSync(process.platform === 'win32' ? 'where' : 'which', ['code'], { encoding: 'utf8' });
@@ -19,7 +19,7 @@ const findCode = async (): Promise<string> => {
     if (existsSync(exe)) return exe;
   }
   if (cli && process.platform !== 'win32' && !process.env.CI) return cli;
-  console.log('VS Code yuklab olinmoqda (@vscode/test-electron)...');
+  console.log('Downloading VS Code (@vscode/test-electron)...');
   return downloadAndUnzipVSCode('stable');
 };
 
@@ -47,9 +47,9 @@ rmSync(tmp, { recursive: true, force: true });
 
 if (run.status === 0 && result && !result.includes('✖')) {
   console.log(result.trimEnd());
-  console.log('✔ E2E test o\'tdi');
+  console.log('✔ E2E test passed');
 } else {
-  console.error(result || "Natija yo'q: test boshlanmadi (VS Code logini tekshiring)");
-  console.error(`✖ E2E test o'tmadi (exit: ${run.status ?? run.signal})`);
+  console.error(result || 'No result: the test did not start (check the VS Code log)');
+  console.error(`✖ E2E test failed (exit: ${run.status ?? run.signal})`);
   process.exit(1);
 }

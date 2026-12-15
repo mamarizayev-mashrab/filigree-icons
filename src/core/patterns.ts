@@ -1,6 +1,6 @@
 /**
- * Fayl nomi naqshlari: bitta asosiy nomdan ko'p fayl nomlarini yasaydi.
- * VS Code glob'larni qo'llamaydi, shuning uchun har bir variant alohida yoziladi.
+ * File name patterns: generate many file names from one base name.
+ * VS Code does not support globs, so every variant is listed explicitly.
  */
 export type FileNamePattern = 'ecmascript' | 'configuration' | 'nodeEcosystem' | 'cosmiconfig' | 'dotfile';
 
@@ -13,7 +13,7 @@ const generators: Record<FileNamePattern, (name: string) => string[]> = {
   /** `turbo` → `turbo.json`, `.jsonc`, `.json5`, `.yaml`, `.yml`, `.toml` */
   configuration: (n) => configExts.map((e) => `${n}.${e}`),
   nodeEcosystem: (n) => [...generators.ecmascript(n), ...generators.configuration(n)],
-  /** cosmiconfig qoidalari: `.namerc`, `.namerc.*`, `.config/namerc*`, `name.config.*` */
+  /** cosmiconfig conventions: `.namerc`, `.namerc.*`, `.config/namerc*`, `name.config.*` */
   cosmiconfig: (n) => {
     const rcExts = ['json', 'yaml', 'yml', 'json5', ...ecmaExts];
     return [

@@ -4,10 +4,10 @@ import { type ColorMap, type Grid, gridToPaths, overlay, SIZE, svg } from './pix
 import { BOX, FOLDER, FOLDER_OPEN, WIDE_BOX } from './shapes';
 import type { FileDesign, FolderDesign } from './types';
 
-/** Bitta qatlam: to'r + ranglar + siljish. Ikon = qatlamlar ketma-ketligi. */
+/** One layer: grid + colors + offset. An icon is a list of layers. */
 export type Layer = { grid: Grid; colors: ColorMap; ox?: number; oy?: number };
 
-/** Yorliq matni boshlanadigan qator (BOX ichida vertikal markaz). */
+/** Row where label text starts (vertically centered in the BOX). */
 const LABEL_TOP = 6;
 
 export const fileLayers = (design: FileDesign): Layer[] => {
@@ -21,7 +21,7 @@ export const fileLayers = (design: FileDesign): Layer[] => {
       ];
     case 'label': {
       const wide = design.text.length >= 3;
-      // 2 harf: 2px oraliq → 8px kenglik, kvadratda aniq markazda turadi
+      // 2 letters: 2px gap → 8px wide, exactly centered in the square
       const text = textToGrid(design.text, design.text.length === 2 ? 2 : 1);
       return [
         { grid: wide ? WIDE_BOX : BOX, colors: { a: design.color } },
@@ -41,7 +41,7 @@ const motiveGrid = (design: FolderDesign): Grid | undefined => {
   return 'grid' in design.motive ? design.motive.grid : textToGrid(design.motive.text, 1);
 };
 
-/** Papka ikoni. Belgi pastki o'ng burchakka (ustun 13, qator 12 gacha) joylashadi. */
+/** Folder icon. The motive sits in the bottom-right corner (up to column 13, row 12). */
 export const folderLayers = (design: FolderDesign, open: boolean): Layer[] => {
   const shape = open ? FOLDER_OPEN : FOLDER;
   const motive = motiveGrid(design);

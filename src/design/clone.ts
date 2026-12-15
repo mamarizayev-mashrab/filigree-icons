@@ -2,8 +2,8 @@ import { lighten } from './color';
 import type { FileDesign, FolderDesign } from './types';
 
 /**
- * Clone: mavjud dizaynning shakli o'zgarmaydi, faqat asosiy rangi almashadi.
- * Matn/belgi rangi yangi fonga qarab avtomatik tanlanadi.
+ * Clone: keeps the shape of an existing design and only swaps its main color.
+ * The text/mark color is picked automatically for the new background.
  */
 export const cloneFileDesign = (base: FileDesign, color: string): FileDesign => {
   switch (base.kind) {

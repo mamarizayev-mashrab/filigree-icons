@@ -33,7 +33,7 @@ export const defaultIconSet: IconSet = {
 
 export type ManifestOptions = {
   config?: Config;
-  /** Ikonlar papkasining manifestga nisbatan yo'li, `/` bilan tugaydi. */
+  /** Path of the icons folder relative to the manifest, ending with `/`. */
   iconBase?: string;
   icons?: IconSet;
 };
@@ -44,30 +44,30 @@ export const expandFolderName = (name: string): string[] => {
   return [n, `.${n}`, `_${n}`, `-${n}`, `__${n}__`];
 };
 
-/** Ikon egallaydigan barcha fayl nomlari (to'g'ridan-to'g'ri + naqshlardan). */
+/** All file names an icon claims (explicit + expanded from patterns). */
 export const fileNamesOf = (icon: FileIcon): string[] => [
   ...(icon.fileNames ?? []),
   ...expandPatterns(icon.patterns),
 ];
 
-/** `*.ext` ko'rinishidagi kalitdan kengaytmani ajratadi, aks holda `undefined`. */
+/** Extracts the extension from a `*.ext` key, otherwise `undefined`. */
 const extensionKey = (key: string): string | undefined => {
   const m = /^\*{1,2}\.(.+)$/.exec(key);
   return m ? m[1].toLowerCase() : undefined;
 };
 
-/** Papka nomi qiymati: `"src"` yoki `"folder-src"` → `"folder-src"`; `""`/`"folder"` → standart papka. */
+/** Folder icon value: `"src"` or `"folder-src"` → `"folder-src"`; `""`/`"folder"` → the default folder. */
 export const folderIconName = (value: string): string => {
   const v = value.toLowerCase();
   if (v === '' || v === defaultFolderIcon) return defaultFolderIcon;
   return v.startsWith('folder-') ? v : `folder-${v}`;
 };
 
-/** Paket bo'yicha filtr: oddiy ikonlar har doim, paket ikonlari faqat paket yoqilganda. */
+/** Pack filter: regular icons always, pack icons only when their pack is enabled. */
 const isActive = (icon: { enabledFor?: IconPack[] }, packs: IconPack[]) =>
   !icon.enabledFor || icon.enabledFor.some((p) => packs.includes(p));
 
-/** Oddiy ikonlar birinchi, paket ikonlari keyin — shunda paketlar standartdan ustun turadi. */
+/** Regular icons first, pack icons after — so packs override the defaults. */
 const ordered = <T extends { enabledFor?: IconPack[] }>(icons: T[], packs: IconPack[]): T[] => [
   ...icons.filter((i) => !i.enabledFor),
   ...icons.filter((i) => i.enabledFor && isActive(i, packs)),
@@ -77,7 +77,7 @@ const fileIconNameSet = (icons: IconSet) => new Set([defaultFileIcon, ...icons.f
 const folderIconNameSet = (icons: IconSet) =>
   new Set([defaultFolderIcon, rootFolderIcon, ...icons.folders.map((i) => i.name)]);
 
-/** Clone asosi mavjud ikonmi; bo'lsa uning nomi. */
+/** Whether the clone base is a known icon; returns its name if so. */
 export const fileCloneBase = (clone: Pick<FileClone, 'base'>, icons: IconSet = defaultIconSet) =>
   fileIconNameSet(icons).has(clone.base) ? clone.base : undefined;
 
@@ -86,7 +86,7 @@ export const folderCloneBase = (clone: Pick<FolderClone, 'base'>, icons: IconSet
   return folderIconNameSet(icons).has(name) ? name : undefined;
 };
 
-/** Ikonlar ro'yxati va sozlamalardan VS Code manifestini yasaydi. */
+/** Builds the VS Code manifest from the icon lists and the settings. */
 export const generateManifest = ({
   config = getDefaultConfig(),
   iconBase = iconPathPrefix,
@@ -108,7 +108,7 @@ export const generateManifest = ({
     manifest.iconDefinitions[name] = { iconPath: `${iconBase}${name}.svg` };
   };
 
-  // --- Fayllar ---
+  // --- Files ---
   const mapFile = (icon: FileIcon) => {
     define(icon.name);
     for (const ext of icon.fileExtensions ?? []) manifest.fileExtensions[ext.toLowerCase()] = icon.name;
@@ -126,7 +126,7 @@ export const generateManifest = ({
     for (const id of icon.ids) manifest.languageIds[id] = icon.name;
   }
 
-  // Foydalanuvchi clone'lari paketlardan ham ustun
+  // User clones override packs too
   for (const clone of config.files.customClones) {
     if (!fileCloneBase(clone, icons)) continue;
     const name = fileCloneIconName(clone.name);
@@ -134,7 +134,7 @@ export const generateManifest = ({
     usableFiles.add(name);
   }
 
-  // Bog'lamalar hammasidan ustun. O'chiq paketdagi ikonni ham tanlasa bo'ladi.
+  // Associations override everything. Icons from disabled packs may be used too.
   const knownFiles = new Set([...fileIconNameSet(icons), ...usableFiles]);
   const useFile = (name: string) => {
     if (!manifest.iconDefinitions[name]) define(name);
@@ -154,7 +154,7 @@ export const generateManifest = ({
     manifest.languageIds[id] = name;
   }
 
-  // --- Papkalar ---
+  // --- Folders ---
   if (config.folders.theme === 'none') return manifest;
 
   const defineFolder = (name: string) => {
@@ -183,7 +183,7 @@ export const generateManifest = ({
   }
 
   const knownFolders = folderIconNameSet(icons);
-  // Clone'lar foydalanuvchining aniq tanlovi: classic mavzuda ham ishlaydi
+  // Clones are an explicit user choice: they also apply in the classic theme
   for (const clone of config.folders.customClones) {
     if (!folderCloneBase(clone, icons)) continue;
     const name = folderCloneIconName(clone.name);
@@ -201,7 +201,7 @@ export const generateManifest = ({
   return manifest;
 };
 
-/** Sozlamalardagi xatolar (noma'lum ikon nomlari) — foydalanuvchiga ogohlantirish uchun. */
+/** Problems in the settings (unknown icon names), for warning the user. */
 export const findConfigProblems = (config: Config, icons: IconSet = defaultIconSet): string[] => {
   const files = fileIconNameSet(icons);
   const folders = folderIconNameSet(icons);

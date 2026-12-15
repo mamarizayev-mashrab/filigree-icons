@@ -1,6 +1,6 @@
 import type { Grid } from './pixel';
 
-/** 3×5 piksel shrift. Har bir belgi 5 qator, har qatorda 3 ustun. */
+/** 3×5 pixel font. Every glyph has 5 rows of 3 columns. */
 export const font: Record<string, Grid> = {
   A: ['.#.', '#.#', '###', '#.#', '#.#'],
   B: ['##.', '#.#', '##.', '#.#', '##.'],
@@ -49,11 +49,11 @@ export const font: Record<string, Grid> = {
   ' ': ['...', '...', '...', '...', '...'],
 };
 
-/** Matnni 5 qatorli to'rga aylantiradi. */
+/** Converts text into a 5-row grid. */
 export const textToGrid = (text: string, gap = 1): string[] => {
   const glyphs = [...text.toUpperCase()].map((ch) => {
     const g = font[ch];
-    if (!g) throw new Error(`Shriftda belgi yo'q: '${ch}'`);
+    if (!g) throw new Error(`Glyph missing from font: '${ch}'`);
     return g;
   });
   const spacer = '.'.repeat(gap);

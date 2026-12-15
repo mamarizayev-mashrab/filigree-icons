@@ -12,14 +12,14 @@ const label = (text: string, color: string, textColor?: string): FileDesign => (
 });
 
 /**
- * Fayl ikonlari dizayni. Ranglar Material Design palitrasidan (shade nomi izohda).
- * Kalit = `src/core/icons/fileIcons.ts` dagi `name`.
+ * File icon designs. Colors come from the Material Design palette (shade name in the comment).
+ * Key = `name` in `src/core/icons/fileIcons.ts`.
  */
 export const fileDesigns: Record<string, FileDesign> = {
-  // Standart fayl
+  // Default file
   file: { kind: 'shape', grid: DOCUMENT, colors: { a: DEFAULT_FILE_COLOR, b: lighten(DEFAULT_FILE_COLOR, 0.5) } },
 
-  // Dasturlash tillari
+  // Programming languages
   typescript: label('TS', '#1e88e5'), // blue 600
   'typescript-def': label('DTS', '#0288d1'), // light-blue 700
   javascript: label('JS', '#fdd835'), // yellow 600
@@ -49,7 +49,7 @@ export const fileDesigns: Record<string, FileDesign> = {
   vue: label('VUE', '#66bb6a'), // green 400
   svelte: label('SV', '#f4511e'), // deep-orange 600
 
-  // Ma'lumot / hujjat
+  // Data / documents
   json: label('{}', '#ffb300'), // amber 600
   yaml: label('YML', '#ef5350'), // red 400
   xml: label('XML', '#f57c00'), // orange 700
@@ -58,12 +58,12 @@ export const fileDesigns: Record<string, FileDesign> = {
   pdf: label('PDF', '#c62828'), // red 800
   log: label('LOG', '#78909c'), // blue-grey 400
 
-  // Media / arxiv
+  // Media / archives
   image: { kind: 'mark', mark: mark.IMAGE, color: '#009688' }, // teal 500
   font: label('AA', '#e57373'), // red 300
   archive: { kind: 'mark', mark: mark.ZIPPER, color: '#ffa000' }, // amber 700
 
-  // Maxsus fayllar
+  // Special files
   git: { kind: 'mark', mark: mark.BRANCH, color: '#f4511e' }, // deep-orange 600
   npm: label('NPM', '#e53935'), // red 600
   lock: { kind: 'shape', grid: LOCK, colors: { a: '#ffca28' } }, // amber 400
@@ -76,7 +76,7 @@ export const fileDesigns: Record<string, FileDesign> = {
   settings: { kind: 'shape', grid: GEAR, colors: { a: '#90a4ae' } }, // blue-grey 300
   test: { kind: 'mark', mark: mark.CHECK, color: '#7cb342' }, // light-green 600
 
-  // Asboblar konfiguratsiyasi
+  // Tool configs
   eslint: label('ESL', '#5e35b1'), // deep-purple 600
   prettier: label('PRT', '#f06292'), // pink 300
   babel: label('BBL', '#ffc107'), // amber 500
@@ -97,7 +97,7 @@ export const fileDesigns: Record<string, FileDesign> = {
   biome: label('BIO', '#64b5f6'), // blue 300
   browserslist: label('BRL', '#ffa726'), // orange 400
 
-  // Icon pack'lar
+  // Icon packs
   angular: label('NG', '#dd2c00'), // deep-orange A700
   'angular-component': label('CMP', '#1e88e5'), // blue 600
   'angular-directive': label('DIR', '#8e24aa'), // purple 600

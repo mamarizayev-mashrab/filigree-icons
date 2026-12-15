@@ -1,6 +1,6 @@
 /**
- * `preview.html` yasaydi: barcha ikonlar haqiqiy o'lchamda (16px) va kattalashtirilgan holda,
- * to'q va yorug' fonda. Brauzerda ochib ko'rish uchun.
+ * Generates `preview.html`: every icon at actual size (16px) and enlarged,
+ * on dark and light backgrounds. Open it in a browser.
  */
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -17,7 +17,7 @@ const cells = await Promise.all(
 );
 
 const html = `<!DOCTYPE html>
-<html lang="uz"><head><meta charset="utf-8"><title>Piksel Icon Theme — preview</title>
+<html lang="en"><head><meta charset="utf-8"><title>Piksel Icon Theme — preview</title>
 <style>
   body { font: 12px system-ui, sans-serif; margin: 0; }
   section { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; padding: 16px; }
@@ -26,9 +26,9 @@ const html = `<!DOCTYPE html>
   .big { image-rendering: pixelated; }
   h2 { margin: 0; padding: 12px 16px 0; font-size: 14px; }
 </style></head><body>
-<div class="dark"><h2>Dark (${files.length} ta)</h2><section>${cells.join('')}</section></div>
+<div class="dark"><h2>Dark (${files.length} icons)</h2><section>${cells.join('')}</section></div>
 <div class="light"><h2>Light</h2><section>${cells.join('')}</section></div>
 </body></html>`;
 
 await writeFile(join(process.cwd(), 'preview.html'), html, 'utf8');
-console.log(`✔ preview.html (${files.length} ikon)`);
+console.log(`✔ preview.html (${files.length} icons)`);

@@ -6,8 +6,6 @@ Pixel-perfect file and folder icons for Visual Studio Code. Every icon is drawn 
 
 ![Preview](https://raw.githubusercontent.com/mamarizayev-mashrab/piksel-icon-theme/main/images/preview.png)
 
-Available in English, O'zbekcha and Русский (follows the VS Code display language).
-
 ## Usage
 
 1. Install the extension.
@@ -107,7 +105,6 @@ Press `F5` in VS Code to try the theme in an Extension Development Host.
 - Icons are designed as ASCII pixel art in `src/design/` and rendered to SVG by `npm run draw`.
 - File, folder and language associations live in `src/core/icons/`. Config files use name patterns (`src/core/patterns.ts`): one entry like `{ eslint: 'cosmiconfig' }` covers `.eslintrc`, `.eslintrc.json`, `eslint.config.js` and more.
 - `images/*.png` are rendered straight from the pixel grids by `npm run images` (no browser needed).
-- Translations: `package.nls*.json` (settings, commands) and `l10n/` (messages).
 - When colors, opacity or saturation change, the extension re-renders all icons into `dist/custom-<hash>/` and rewrites the manifest; VS Code reloads it automatically.
 
 ## License

@@ -1,9 +1,9 @@
 import type { FolderIcon } from '../models';
 
 /**
- * Papka ikonlari. Har bir nom avtomatik `.x`, `_x`, `-x`, `__x__` variantlariga kengaytiriladi
- * (masalan `tests` → `__tests__`, `git` → `.git`).
- * Har bir `name` uchun `src/design/folderDesigns.ts` da dizayn bo'lishi shart.
+ * Folder icons. Every name is expanded automatically to `.x`, `_x`, `-x`, `__x__` variants
+ * (e.g. `tests` → `__tests__`, `git` → `.git`).
+ * Every `name` must have a design in `src/design/folderDesigns.ts`.
  */
 export const folderIcons: FolderIcon[] = [
   { name: 'folder-src', folderNames: ['src', 'source', 'sources', 'code'] },
@@ -37,7 +37,7 @@ export const folderIcons: FolderIcon[] = [
   { name: 'folder-client', folderNames: ['client', 'frontend'] },
   { name: 'folder-temp', folderNames: ['temp', 'tmp', 'cache'] },
 
-  // --- Icon pack'lar: standart nomlarni qayta belgilaydi ---
+  // --- Icon packs: override default folder names ---
   { name: 'folder-react-components', folderNames: ['components', 'component'], enabledFor: ['react'] },
   { name: 'folder-redux', folderNames: ['redux', 'store', 'slices', 'reducers'], enabledFor: ['react'] },
   { name: 'folder-vue-components', folderNames: ['components', 'component'], enabledFor: ['vue'] },

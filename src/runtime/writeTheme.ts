@@ -1,10 +1,10 @@
 /**
- * Sozlamalarga mos ikon mavzusini diskka yozadi. vscode'ga bog'liq emas (test qilsa bo'ladi).
+ * Writes the icon theme for the current settings to disk. Independent of the vscode API (testable).
  *
- * - Ranglar/shaffoflik/to'yinganlik standart bo'lsa: manifest paket bilan kelgan `icons/` ga ishora qiladi.
- * - Aks holda: ikonlar `dist/custom-<hash>/` ga qayta chiziladi. Yangi papka nomi = yangi yo'llar,
- *   shuning uchun VS Code eski (keshlangan) ikonlarni emas, yangilarini ko'rsatadi.
- * - Manifest faqat o'zgargan bo'lsa yoziladi; `_watch: true` tufayli VS Code uni o'zi qayta yuklaydi.
+ * - Default colors/opacity/saturation/no clones: the manifest points at the bundled `icons/`.
+ * - Otherwise: icons are re-rendered into `dist/custom-<hash>/`. A new folder name means new paths,
+ *   so VS Code shows the new icons instead of stale cached ones.
+ * - The manifest is only written when it changed; thanks to `_watch: true` VS Code reloads it itself.
  */
 import { existsSync } from 'node:fs';
 import { mkdir, readdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
@@ -17,9 +17,9 @@ import { buildIcons } from '../design/buildIcons';
 const CUSTOM_PREFIX = 'custom-';
 
 export type WriteResult = {
-  /** Manifest fayli qayta yozildimi. */
+  /** Whether the manifest file was rewritten. */
   manifestChanged: boolean;
-  /** Ishlatilayotgan ikonlar papkasi (manifestga nisbatan). */
+  /** Icons folder in use (relative to the manifest). */
   iconBase: string;
 };
 
@@ -36,7 +36,7 @@ export const writeTheme = async (extensionRoot: string, config: Config): Promise
     iconBase = `./${keepDir}/`;
     const target = join(distDir, keepDir);
     if (!existsSync(target)) {
-      // Avval vaqtinchalik papkaga yozib, keyin nomini o'zgartiramiz: yarim yozilgan papka qolmaydi
+      // Write to a temp folder first, then rename: no half-written folder is ever visible
       const tmp = `${target}.tmp-${process.pid}`;
       await rm(tmp, { recursive: true, force: true });
       await mkdir(tmp, { recursive: true });
@@ -56,7 +56,7 @@ export const writeTheme = async (extensionRoot: string, config: Config): Promise
     await writeFile(manifestPath, json, 'utf8');
   }
 
-  // Eski custom papkalarni manifest yangilangandan KEYIN o'chiramiz
+  // Remove old custom folders only AFTER the manifest has been updated
   for (const entry of await readdir(distDir)) {
     if (entry.startsWith(CUSTOM_PREFIX) && entry !== keepDir) {
       await rm(join(distDir, entry), { recursive: true, force: true });

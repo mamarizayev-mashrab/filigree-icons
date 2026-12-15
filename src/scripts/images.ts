@@ -1,6 +1,6 @@
 /**
- * `images/icon.png` (Marketplace ikoni, 128×128) va `images/preview.png` (README uchun) yasaydi.
- * Ikonlar piksel to'r bo'lgani uchun to'g'ridan-to'g'ri PNG'ga chiziladi — brauzer kerak emas.
+ * Generates `images/icon.png` (Marketplace icon, 128×128) and `images/preview.png` (for the README).
+ * The icons are pixel grids, so they are drawn straight into PNG — no browser needed.
  */
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -13,12 +13,12 @@ import { Canvas } from './png';
 const outDir = join(process.cwd(), 'images');
 await mkdir(outDir, { recursive: true });
 
-// --- Marketplace ikoni: ko'k papka + "PX", 16×16 → 128×128 ---
+// --- Marketplace icon: blue folder + "PX", 16×16 → 128×128 ---
 const logo = new Canvas(128, 128);
 logo.drawPixels(layersToPixels(folderLayers({ color: '#42a5f5', motive: { text: 'PX' } }, false)), 0, 0, 8);
 await writeFile(join(outDir, 'icon.png'), logo.toPng());
 
-// --- Preview: to'q va yorug' panel, barcha ikonlar 3× kattalikda ---
+// --- Preview: dark and light panels, every icon at 3× ---
 const { files, folders } = resolveDesigns();
 const icons = [
   ...Object.keys(files)
@@ -39,7 +39,7 @@ const width = PAD * 2 + COLS * CELL + (COLS - 1) * GAP;
 const gridHeight = rows * CELL + (rows - 1) * GAP;
 const title = textToGrid('PIKSEL ICON THEME');
 const subtitle = textToGrid(`${icons.length} ICONS`);
-const headerHeight = 5 * 4 + 12 + 5 * 2 + 24; // sarlavha (4×) + oraliq + izoh (2×) + oraliq
+const headerHeight = 5 * 4 + 12 + 5 * 2 + 24; // title (4×) + gap + subtitle (2×) + gap
 const panelHeight = PAD * 2 + headerHeight + gridHeight;
 
 const preview = new Canvas(width, panelHeight * 2);
@@ -62,4 +62,4 @@ for (const p of panels) {
 }
 await writeFile(join(outDir, 'preview.png'), preview.toPng());
 
-console.log(`✔ images/icon.png (128×128), images/preview.png (${width}×${panelHeight * 2}, ${icons.length} ikon)`);
+console.log(`✔ images/icon.png (128×128), images/preview.png (${width}×${panelHeight * 2}, ${icons.length} icons)`);

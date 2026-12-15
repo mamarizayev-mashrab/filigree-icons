@@ -1,11 +1,11 @@
 import type { FileIcon } from '../models';
 
 /**
- * Fayl ikonlari. Har bir `name` uchun `src/design/fileDesigns.ts` da dizayn bo'lishi shart
- * (testlar buni tekshiradi).
+ * File icons. Every `name` must have a design in `src/design/fileDesigns.ts`
+ * (enforced by tests).
  */
 export const fileIcons: FileIcon[] = [
-  // --- Dasturlash tillari ---
+  // --- Programming languages ---
   { name: 'typescript', fileExtensions: ['ts', 'mts', 'cts'] },
   { name: 'typescript-def', fileExtensions: ['d.ts', 'd.mts', 'd.cts'] },
   { name: 'javascript', fileExtensions: ['js', 'mjs', 'cjs'] },
@@ -39,7 +39,7 @@ export const fileIcons: FileIcon[] = [
   { name: 'vue', fileExtensions: ['vue'], patterns: { 'vue.config': 'ecmascript' } },
   { name: 'svelte', fileExtensions: ['svelte'], patterns: { 'svelte.config': 'ecmascript' } },
 
-  // --- Ma'lumot / hujjat formatlari ---
+  // --- Data / document formats ---
   { name: 'json', fileExtensions: ['json', 'jsonc', 'json5'] },
   { name: 'yaml', fileExtensions: ['yml', 'yaml'] },
   { name: 'xml', fileExtensions: ['xml', 'xsd', 'xsl'] },
@@ -48,7 +48,7 @@ export const fileIcons: FileIcon[] = [
   { name: 'pdf', fileExtensions: ['pdf'] },
   { name: 'log', fileExtensions: ['log'] },
 
-  // --- Media / arxiv ---
+  // --- Media / archives ---
   {
     name: 'image',
     fileExtensions: ['png', 'jpg', 'jpeg', 'gif', 'webp', 'bmp', 'ico', 'svg', 'avif', 'tif', 'tiff'],
@@ -56,7 +56,7 @@ export const fileIcons: FileIcon[] = [
   { name: 'font', fileExtensions: ['ttf', 'otf', 'woff', 'woff2', 'eot'] },
   { name: 'archive', fileExtensions: ['zip', 'rar', '7z', 'tar', 'gz', 'tgz', 'bz2', 'xz', 'jar'] },
 
-  // --- Maxsus fayllar ---
+  // --- Special files ---
   {
     name: 'git',
     fileNames: ['.gitignore', '.gitattributes', '.gitmodules', '.gitkeep', '.mailmap'],
@@ -128,7 +128,7 @@ export const fileIcons: FileIcon[] = [
     ],
   },
 
-  // --- Asboblar konfiguratsiyasi (naqshlar orqali) ---
+  // --- Tool configs (via patterns) ---
   { name: 'eslint', patterns: { eslint: 'cosmiconfig' }, fileNames: ['.eslintignore'] },
   { name: 'prettier', patterns: { prettier: 'cosmiconfig' }, fileNames: ['.prettierignore'] },
   { name: 'babel', patterns: { babel: 'cosmiconfig' }, fileNames: ['babel.config.json'] },
@@ -157,7 +157,7 @@ export const fileIcons: FileIcon[] = [
   { name: 'biome', fileNames: ['biome.json', 'biome.jsonc'] },
   { name: 'browserslist', patterns: { browserslist: 'dotfile' }, fileNames: ['.browserslistrc'] },
 
-  // --- Icon pack'lar: faqat `activeIconPacks` da yoqilganda ---
+  // --- Icon packs: only when enabled in `activeIconPacks` ---
   { name: 'angular', fileNames: ['angular.json', '.angular-cli.json'], enabledFor: ['angular'] },
   { name: 'angular-component', fileExtensions: ['component.ts'], enabledFor: ['angular'] },
   { name: 'angular-directive', fileExtensions: ['directive.ts'], enabledFor: ['angular'] },

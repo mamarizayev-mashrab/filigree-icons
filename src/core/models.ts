@@ -1,42 +1,42 @@
 import type { FileNamePattern } from './patterns';
 
-/** Faqat tanlangan freymvork paketlari yoqilganda ishlaydigan ikonlar uchun. */
+/** Framework packs: their icons only apply when the pack is enabled. */
 export const iconPacks = ['angular', 'nest', 'react', 'vue'] as const;
 export type IconPack = (typeof iconPacks)[number];
 
-/** Fayl ikoni: qaysi kengaytma va fayl nomlariga tegishli. */
+/** A file icon and the extensions and file names it applies to. */
 export type FileIcon = {
-  /** Ikon nomi = `icons/<name>.svg` */
+  /** Icon name = `icons/<name>.svg` */
   name: string;
-  /** Nuqtasiz kengaytmalar, masalan `['ts', 'd.ts']` */
+  /** Extensions without the leading dot, e.g. `['ts', 'd.ts']` */
   fileExtensions?: string[];
-  /** To'liq fayl nomlari, masalan `['package.json']` */
+  /** Full file names, e.g. `['package.json']` */
   fileNames?: string[];
-  /** Fayl nomi naqshlari: `{ eslint: 'cosmiconfig' }` → `.eslintrc`, `eslint.config.js`, ... */
+  /** File name patterns: `{ eslint: 'cosmiconfig' }` → `.eslintrc`, `eslint.config.js`, ... */
   patterns?: Record<string, FileNamePattern>;
-  /** Berilsa, ikon faqat shu paketlardan biri yoqilganda ishlaydi va standartdan ustun turadi. */
+  /** If set, the icon only applies when one of these packs is enabled, and overrides the defaults. */
   enabledFor?: IconPack[];
 };
 
-/** Papka ikoni. Nomlar avtomatik `.x`, `_x`, `-x`, `__x__` variantlari bilan kengaytiriladi. */
+/** A folder icon. Names are expanded automatically to `.x`, `_x`, `-x`, `__x__` variants. */
 export type FolderIcon = {
-  /** Ikon nomi = `icons/<name>.svg` va `icons/<name>-open.svg` */
+  /** Icon name = `icons/<name>.svg` and `icons/<name>-open.svg` */
   name: string;
   folderNames: string[];
   enabledFor?: IconPack[];
 };
 
-/** VS Code til ID'lari (masalan `typescript`) uchun ikon. */
+/** An icon for VS Code language IDs (e.g. `typescript`). */
 export type LanguageIcon = {
   name: string;
   ids: string[];
 };
 
-/** VS Code file icon theme manifesti (kerakli qismi). */
+/** VS Code file icon theme manifest (the parts we use). */
 export type Manifest = {
   iconDefinitions: Record<string, { iconPath: string }>;
   file: string;
-  /** `folders.theme = "none"` bo'lsa yo'q — VS Code papka ikonini ko'rsatmaydi. */
+  /** Absent when `folders.theme = "none"`, so VS Code shows no folder icons. */
   folder?: string;
   folderExpanded?: string;
   rootFolder?: string;

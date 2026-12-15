@@ -1,12 +1,12 @@
 export const themeId = 'piksel-icon-theme';
 
-/** Manifest fayli nomi (`*icon-theme.json` — VS Code unda validatsiya beradi). */
+/** Manifest file name (`*icon-theme.json` gets schema validation in VS Code). */
 export const manifestFileName = `${themeId}.json`;
 
-/** Ikonlar papkasi manifestga nisbatan (manifest `dist/` ichida). */
+/** Icons folder relative to the manifest (the manifest lives in `dist/`). */
 export const iconPathPrefix = '../icons/';
 
-/** Ochiq papka ikonlari qo'shimchasi. */
+/** Suffix for expanded (open) folder icons. */
 export const openSuffix = '-open';
 
 export const defaultFileIcon = 'file';

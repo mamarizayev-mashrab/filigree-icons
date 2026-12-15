@@ -1,8 +1,8 @@
 import type { Grid } from './pixel';
 
 /*
- * Kvadrat (BOX) ustiga chiziladigan belgilar, 16×16. '#' = belgi rangi.
- * Belgi BOX ichida (ustun 2..13, qator 2..13) qolishi kerak.
+ * Marks drawn on top of the square (BOX), 16×16. '#' = mark color.
+ * A mark must stay inside the BOX (columns 2..13, rows 2..13).
  */
 
 export const IMAGE: Grid = [

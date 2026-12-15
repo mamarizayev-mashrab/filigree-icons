@@ -1,4 +1,4 @@
-/** Minimal PNG yozuvchi (RGBA, 8-bit) — faqat Node `zlib`, tashqi kutubxonasiz. */
+/** Minimal PNG writer (RGBA, 8-bit) — Node `zlib` only, no external libraries. */
 import { crc32, deflateSync } from 'node:zlib';
 import type { Pixels } from '../design/raster';
 
@@ -13,7 +13,7 @@ export class Canvas {
     readonly width: number,
     readonly height: number
   ) {
-    this.data = Buffer.alloc(width * height * 4); // shaffof
+    this.data = Buffer.alloc(width * height * 4); // transparent
   }
 
   fillRect(x: number, y: number, w: number, h: number, hex: string) {
@@ -29,7 +29,7 @@ export class Canvas {
     }
   }
 
-  /** Piksellar matritsasini `scale` marta kattalashtirib chizadi (har piksel = scale×scale kvadrat). */
+  /** Draws a pixel matrix scaled up `scale` times (each pixel = a scale×scale square). */
   drawPixels(pixels: Pixels, x: number, y: number, scale: number) {
     pixels.forEach((row, py) =>
       row.forEach((c, px) => {
@@ -52,7 +52,7 @@ export class Canvas {
     ihdr.writeUInt32BE(this.height, 4);
     ihdr[8] = 8; // bit depth
     ihdr[9] = 6; // RGBA
-    // Har qator oldida filtr bayti (0 = filtrsiz)
+    // Each row is prefixed with a filter byte (0 = no filter)
     const stride = this.width * 4;
     const raw = Buffer.alloc((stride + 1) * this.height);
     for (let y = 0; y < this.height; y++) this.data.copy(raw, y * (stride + 1) + 1, y * stride, (y + 1) * stride);
