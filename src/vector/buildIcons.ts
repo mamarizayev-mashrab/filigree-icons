@@ -14,7 +14,7 @@ import {
 import { defaultIconSet, type IconSet } from '../core/icons';
 import { colorLogos } from '../core/icons/colorLogos';
 import type { GlyphRef } from '../core/models';
-import { DARK_BG, readableOn, themedColors } from './color';
+import { DARK_BG, readableOn, themedColors, toPalette } from './color';
 import { loadGlyph, loadLogo, monogramPath } from './glyphs';
 import { type Glyph, mapPaint, recolorSvg, renderFile, renderFolder, renderLogo, renderMonogram } from './render';
 
@@ -31,7 +31,7 @@ export const renderFileIcon = (ref: GlyphRef, color: string): string =>
 
 /** Adds an icon in its dark-theme color, and its light-theme variant when that differs. */
 const addThemed = (icons: Map<string, string>, name: string, color: string, render: (c: string) => string) => {
-  const { dark, light } = themedColors(color.toLowerCase());
+  const { dark, light } = themedColors(toPalette(color));
   const svg = render(dark);
   icons.set(name, svg);
   if (light !== dark) icons.set(name + lightSuffix, recolorSvg(svg, light));
@@ -43,7 +43,8 @@ const addThemed = (icons: Map<string, string>, name: string, color: string, rend
  */
 const addLogo = (icons: Map<string, string>, name: string, file: string) => {
   const { glyph, main } = loadLogo(file);
-  const light = renderLogo(glyph, main);
+  // Brand colors are taken from the Material palette, as for one-color icons
+  const light = mapPaint(renderLogo(glyph, toPalette(main)), toPalette);
   const dark = mapPaint(light, (c) => readableOn(c, DARK_BG));
   icons.set(name, dark);
   if (light !== dark) icons.set(name + lightSuffix, light);

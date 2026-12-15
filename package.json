@@ -1,8 +1,8 @@
 {
   "name": "filigree-icons",
   "displayName": "Filigree Icons",
-  "description": "File and folder icons for every language GitHub knows: full-color logos, 14 framework packs, crisp at 16 px on dark and light themes",
-  "version": "1.0.1",
+  "description": "File and folder icons for every language GitHub knows: flat Material-style colors, 14 framework packs, crisp at 16 px on dark and light themes",
+  "version": "1.1.0",
   "publisher": "mamarizayev-mashrab",
   "author": {
     "name": "Mashrab Mamarizayev",
@@ -56,6 +56,7 @@
     "virtualWorkspaces": true
   },
   "main": "./dist/extension.cjs",
+  "browser": "./dist/web.cjs",
   "activationEvents": [
     "onStartupFinished"
   ],
@@ -169,6 +170,14 @@
           "default": "#78909c",
           "description": "Color of the workspace root folder icon."
         },
+        "filigree-icons.rootFolders.associations": {
+          "type": "object",
+          "default": {},
+          "additionalProperties": {
+            "type": "string"
+          },
+          "markdownDescription": "Give workspace root folders their own icon by name. Key: root folder name. Value: a folder icon name (`server`, `client`, `docs`, ...) or the absolute path of your own SVG file (`~/icons/api.svg`), e.g. `{ \"backend\": \"server\" }`."
+        },
         "filigree-icons.files.color": {
           "type": "string",
           "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$",
@@ -182,7 +191,7 @@
           "additionalProperties": {
             "type": "string"
           },
-          "markdownDescription": "Assign icons to files. Key: a file name (`build.config`) or an extension pattern (`*.mdx`). Value: an icon name, e.g. `{ \"*.mdx\": \"markdown\", \"Makefile\": \"settings\" }`."
+          "markdownDescription": "Assign icons to files. Key: a file name (`build.config`) or an extension pattern (`*.mdx`). Value: an icon name, e.g. `{ \"*.mdx\": \"markdown\", \"Makefile\": \"settings\" }`. The value can also be the absolute path of your own SVG file, e.g. `\"~/icons/my-icon.svg\"` (for folders, an optional `my-icon-open.svg` next to it is used for the open state)."
         },
         "filigree-icons.folders.associations": {
           "type": "object",
@@ -190,7 +199,7 @@
           "additionalProperties": {
             "type": "string"
           },
-          "markdownDescription": "Assign icons to folders. Key: folder name. Value: folder icon name without the `folder-` prefix, e.g. `{ \"packages\": \"node\", \"backend\": \"server\" }`."
+          "markdownDescription": "Assign icons to folders. Key: folder name. Value: folder icon name without the `folder-` prefix, e.g. `{ \"packages\": \"node\", \"backend\": \"server\" }`. The value can also be the absolute path of your own SVG file, e.g. `\"~/icons/my-icon.svg\"` (for folders, an optional `my-icon-open.svg` next to it is used for the open state)."
         },
         "filigree-icons.languages.associations": {
           "type": "object",
@@ -198,7 +207,7 @@
           "additionalProperties": {
             "type": "string"
           },
-          "markdownDescription": "Assign icons to language IDs, e.g. `{ \"jsonc\": \"settings\" }`."
+          "markdownDescription": "Assign icons to language IDs, e.g. `{ \"jsonc\": \"settings\" }`. The value can also be the absolute path of your own SVG file, e.g. `\"~/icons/my-icon.svg\"` (for folders, an optional `my-icon-open.svg` next to it is used for the open state)."
         },
         "filigree-icons.files.customClones": {
           "type": "array",
@@ -324,6 +333,11 @@
           "type": "boolean",
           "default": false,
           "description": "Hide the arrows next to folders in the Explorer."
+        },
+        "filigree-icons.projectDetection": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Suggest the icon packs of the frameworks found in the opened project (Next.js, Django, Flutter, ...). Nothing changes without your confirmation."
         }
       }
     }
@@ -331,7 +345,7 @@
   "scripts": {
     "draw": "tsx src/scripts/drawIcons.ts",
     "generate": "tsx src/scripts/generateJson.ts",
-    "bundle": "esbuild src/extension/extension.ts --bundle --platform=node --format=cjs --target=node18 --external:vscode --minify --outfile=dist/extension.cjs",
+    "bundle": "esbuild src/extension/extension.ts --bundle --platform=node --format=cjs --target=node18 --external:vscode --minify --outfile=dist/extension.cjs && esbuild src/extension/web.ts --bundle --platform=browser --format=cjs --target=es2022 --external:vscode --minify --outfile=dist/web.cjs",
     "build": "npm run draw && npm run images && npm run generate && npm run bundle",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",

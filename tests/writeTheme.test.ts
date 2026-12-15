@@ -1,9 +1,9 @@
-import { cpSync, existsSync, readdirSync, readFileSync } from 'node:fs';
+import { cpSync, existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { normalizeConfig } from '../src/core/config';
+import { normalizeConfig, userIconName } from '../src/core/config';
 import { manifestFileName } from '../src/core/constants';
 import type { Manifest } from '../src/core/models';
 import { writeTheme } from '../src/runtime/writeTheme';
@@ -73,5 +73,45 @@ describe('writeTheme', { timeout: 30_000 }, () => {
     const m = readManifest();
     expect(m.fileExtensions['rep']).toBe('clone-report');
     expect(existsSync(join(root, 'dist', m.iconDefinitions['clone-report'].iconPath))).toBe(true);
+  });
+
+  it("the user's own SVG files become icons: files, folders (with open state) and root folders", async () => {
+    const svg = (fill: string) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><rect width="16" height="16" fill="${fill}"/></svg>`;
+    const fileSvg = join(root, 'my.svg');
+    const folderSvg = join(root, 'box.svg');
+    writeFileSync(fileSvg, svg('#123456'));
+    writeFileSync(folderSvg, svg('#654321'));
+    writeFileSync(join(root, 'box-open.svg'), svg('#abcdef'));
+    const r = await writeTheme(
+      root,
+      normalizeConfig({
+        'files.associations': { '*.foo': fileSvg, 'bad.txt': join(root, 'missing.svg'), 'rel.txt': 'icons/x.svg' },
+        'folders.associations': { crates: folderSvg },
+        'rootFolders.associations': { backend: folderSvg, api: 'server' },
+      }),
+    );
+    const m = readManifest();
+    const file = userIconName(fileSvg, false);
+    const folder = userIconName(folderSvg, true);
+    expect(m.fileExtensions['foo']).toBe(file);
+    expect(m.folderNames['crates']).toBe(folder);
+    expect(m.folderNamesExpanded['crates']).toBe(`${folder}-open`);
+    expect(m.rootFolderNames?.['backend']).toBe(folder);
+    expect(m.rootFolderNamesExpanded?.['api']).toBe('folder-server-open');
+    const path = m.iconDefinitions[file].iconPath;
+    expect(path).toMatch(/^\.\/user-[0-9a-f]{8}\//);
+    expect(readFileSync(join(root, 'dist', path), 'utf8')).toContain('#123456');
+    expect(readFileSync(join(root, 'dist', m.iconDefinitions[`${folder}-open`].iconPath), 'utf8')).toContain('#abcdef');
+    // Unusable files are reported and skipped, not mapped
+    expect(m.fileNames['bad.txt']).toBeUndefined();
+    expect(m.fileNames['rel.txt']).toBeUndefined();
+    expect(r.problems).toHaveLength(2);
+
+    // Editing the SVG gives a new folder (VS Code would otherwise show a cached picture)
+    writeFileSync(fileSvg, svg('#00ff00'));
+    await writeTheme(root, normalizeConfig({ 'files.associations': { '*.foo': fileSvg } }));
+    const dirs = readdirSync(join(root, 'dist')).filter((f) => f.startsWith('user-'));
+    expect(dirs).toHaveLength(1);
+    expect(readFileSync(join(root, 'dist', readManifest().iconDefinitions[file].iconPath), 'utf8')).toContain('#00ff00');
   });
 });

@@ -24,7 +24,7 @@ Press `F5` in VS Code to try your change in an Extension Development Host.
    - `folders.ts`: folder icons (`folderNames`, `symbol`)
    - `packs.ts`: framework-specific icons (`enabledFor`)
    - `languageOverrides.ts`: logo, color or VS Code language IDs of a GitHub Linguist language
-2. Pick a glyph: `si:<slug>` ([Simple Icons](https://simpleicons.org)), `ms:<name>` ([Material Symbols](https://fonts.google.com/icons), rounded), or `tx:<1–3 letters>`. Full-color logos come from Devicon and are listed in `colorLogos.ts`.
+2. Pick a glyph: `si:<slug>` ([Simple Icons](https://simpleicons.org)), `ms:<name>` ([Material Symbols](https://fonts.google.com/icons), rounded), or `tx:<1–3 letters>`. Two-color logos (flat, no gradients or grey parts) are listed in `colorLogos.ts`. Colors are snapped to the Material Design palette at build time.
 3. Use a color that reads on both dark and light backgrounds. The build adds a light-theme variant automatically when needed.
 4. Run `npm run build` and `npm test`, and check the result with `npm run preview`.
 5. Commit the regenerated `icons/` and `images/` with your change: CI fails if they are out of date.

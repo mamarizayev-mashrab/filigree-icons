@@ -66,6 +66,8 @@ export type ManifestMaps = {
   rootFolderExpanded?: string;
   folderNames?: Record<string, string>;
   folderNamesExpanded?: Record<string, string>;
+  rootFolderNames?: Record<string, string>;
+  rootFolderNamesExpanded?: Record<string, string>;
   fileExtensions?: Record<string, string>;
   fileNames?: Record<string, string>;
   languageIds?: Record<string, string>;
@@ -82,6 +84,9 @@ export type Manifest = {
   rootFolderExpanded?: string;
   folderNames: Record<string, string>;
   folderNamesExpanded: Record<string, string>;
+  /** Workspace root folders by name (`rootFolders.associations`). */
+  rootFolderNames?: Record<string, string>;
+  rootFolderNamesExpanded?: Record<string, string>;
   fileExtensions: Record<string, string>;
   fileNames: Record<string, string>;
   languageIds: Record<string, string>;

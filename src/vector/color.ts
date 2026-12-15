@@ -80,22 +80,111 @@ export const LIGHT_BG = '#ffffff';
  * Minimum contrast of an icon color against the explorer background. Lower on light themes:
  * brand yellows (JavaScript, Amber) stay recognizable there while white or black logos still get fixed.
  */
-export const MIN_CONTRAST_DARK = 2;
+export const MIN_CONTRAST_DARK = 2.4;
 export const MIN_CONTRAST_LIGHT = 1.5;
 
 /**
- * The color moved towards white (on dark themes) or black (on light themes)
- * just enough to reach `MIN_CONTRAST`. Unchanged when it already does.
+ * The color made lighter (on dark themes) or darker (on light themes) just enough to reach
+ * `MIN_CONTRAST`; unchanged when it already does. Only the lightness moves: hue and saturation
+ * stay, so a deep blue becomes a bright blue instead of a washed-out pastel.
  */
 export const readableOn = (color: string, bg: string): string => {
   const dark = luminance(bg) < 0.5;
-  const target = dark ? '#ffffff' : '#000000';
   const min = dark ? MIN_CONTRAST_DARK : MIN_CONTRAST_LIGHT;
-  for (let t = 0; t <= 1.0001; t += 0.02) {
-    const c = mix(color, target, t);
+  if (contrast(color, bg) >= min) return color.toLowerCase();
+  const [h, s, l] = rgbToHsl(toRgb(color));
+  for (let step = 1; step <= 100; step++) {
+    const ll = dark ? l + ((1 - l) * step) / 100 : l - (l * step) / 100;
+    const c = toHex(hslToRgb([h, s, ll]));
     if (contrast(c, bg) >= min) return c;
   }
-  return target;
+  return dark ? '#ffffff' : '#000000';
+};
+
+// --- OKLCH: a perceptual color space (lightness, chroma = colorfulness, hue) ---
+
+const toLinear = (v: number) => {
+  const s = v / 255;
+  return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+};
+
+const toOklch = (hex: string): [number, number, number] => {
+  const [r, g, b] = toRgb(hex).map(toLinear);
+  const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+  const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+  const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+  const L = 0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s;
+  const A = 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s;
+  const B = 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s;
+  return [L, Math.hypot(A, B), Math.atan2(B, A)];
+};
+
+
+/** Distance between two colors as the eye sees it (Euclidean in OKLab). */
+const distance = (a: string, b: string): number => {
+  const [la, ca, ha] = toOklch(a);
+  const [lb, cb, hb] = toOklch(b);
+  return Math.hypot(la - lb, ca * Math.cos(ha) - cb * Math.cos(hb), ca * Math.sin(ha) - cb * Math.sin(hb));
+};
+
+/**
+ * The Material Design color palette (shades 300–800, plus A200–A700 accents for the colorful hues):
+ * one family of clear, flat colors that every icon color is taken from.
+ */
+const PALETTE = [
+  // red
+  '#e57373', '#ef5350', '#f44336', '#e53935', '#d32f2f', '#c62828', '#ff5252', '#ff1744', '#d50000',
+  // pink
+  '#f06292', '#ec407a', '#e91e63', '#d81b60', '#c2185b', '#ad1457', '#ff4081', '#f50057', '#c51162',
+  // purple
+  '#ba68c8', '#ab47bc', '#9c27b0', '#8e24aa', '#7b1fa2', '#6a1b9a', '#e040fb', '#d500f9', '#aa00ff',
+  // deep purple
+  '#9575cd', '#7e57c2', '#673ab7', '#5e35b1', '#512da8', '#4527a0', '#7c4dff', '#651fff', '#6200ea',
+  // indigo
+  '#7986cb', '#5c6bc0', '#3f51b5', '#3949ab', '#303f9f', '#283593', '#536dfe', '#3d5afe', '#304ffe',
+  // blue
+  '#64b5f6', '#42a5f5', '#2196f3', '#1e88e5', '#1976d2', '#1565c0', '#448aff', '#2979ff', '#2962ff',
+  // light blue
+  '#4fc3f7', '#29b6f6', '#03a9f4', '#039be5', '#0288d1', '#0277bd', '#40c4ff', '#00b0ff', '#0091ea',
+  // cyan
+  '#4dd0e1', '#26c6da', '#00bcd4', '#00acc1', '#0097a7', '#00838f', '#18ffff', '#00e5ff', '#00b8d4',
+  // teal
+  '#4db6ac', '#26a69a', '#009688', '#00897b', '#00796b', '#00695c', '#64ffda', '#1de9b6', '#00bfa5',
+  // green
+  '#81c784', '#66bb6a', '#4caf50', '#43a047', '#388e3c', '#2e7d32', '#69f0ae', '#00e676', '#00c853',
+  // light green
+  '#aed581', '#9ccc65', '#8bc34a', '#7cb342', '#689f38', '#558b2f', '#b2ff59', '#76ff03', '#64dd17',
+  // lime
+  '#dce775', '#d4e157', '#cddc39', '#c0ca33', '#afb42b', '#9e9d24', '#eeff41', '#c6ff00', '#aeea00',
+  // yellow
+  '#fff176', '#ffee58', '#ffeb3b', '#fdd835', '#fbc02d', '#f9a825', '#ffff00', '#ffea00', '#ffd600',
+  // amber
+  '#ffd54f', '#ffca28', '#ffc107', '#ffb300', '#ffa000', '#ff8f00', '#ffd740', '#ffc400', '#ffab00',
+  // orange
+  '#ffb74d', '#ffa726', '#ff9800', '#fb8c00', '#f57c00', '#ef6c00', '#ffab40', '#ff9100', '#ff6d00',
+  // deep orange
+  '#ff8a65', '#ff7043', '#ff5722', '#f4511e', '#e64a19', '#d84315', '#ff6e40', '#ff3d00', '#dd2c00',
+  // brown, grey, blue grey (no accents)
+  '#a1887f', '#8d6e63', '#795548', '#6d4c41', '#5d4037', '#4e342e',
+  '#e0e0e0', '#bdbdbd', '#9e9e9e', '#757575', '#616161', '#424242',
+  '#90a4ae', '#78909c', '#607d8b', '#546e7a', '#455a64', '#37474f',
+];
+
+const paletteCache = new Map<string, string>();
+
+/**
+ * The nearest Material Design palette color, so every icon shares one clear, flat color family
+ * (a brand's blue becomes a Material blue, its grey a Material grey). Pure white and black stay.
+ */
+export const toPalette = (hex: string): string => {
+  const c = hex.toLowerCase();
+  if (c === '#ffffff' || c === '#000000') return c;
+  let best = paletteCache.get(c);
+  if (!best) {
+    best = PALETTE.reduce((x, y) => (distance(c, y) < distance(c, x) ? y : x));
+    paletteCache.set(c, best);
+  }
+  return best;
 };
 
 /** Icon colors for dark themes (the default icon) and for light themes. */

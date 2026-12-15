@@ -3,6 +3,7 @@ import { findConfigProblems } from '../core/generateManifest';
 import { reviewUrl, shouldAskForRating } from '../core/rating';
 import { writeTheme } from '../runtime/writeTheme';
 import { registerCommands } from './commands';
+import { suggestIconPacks } from './detectProject';
 import { activateTheme, isThemeActive, readConfig, section } from './settings';
 
 const WELCOME_KEY = 'welcomeShown';
@@ -11,10 +12,10 @@ const SESSIONS_KEY = 'sessions';
 const RATING_KEY = 'ratingAsked';
 
 /**
- * Asks once for a Marketplace rating, after a week and a few sessions of real use.
+ * Counts sessions and asks once for a Marketplace rating, after a week and a few sessions of real use.
  * Not in development or tests. The "asked" flag is synced, so other machines do not ask again.
  */
-const maybeAskForRating = (context: ExtensionContext) => {
+const maybeAskForRating = (context: ExtensionContext, quiet: boolean) => {
   const state = context.globalState;
   state.setKeysForSync([RATING_KEY]);
   const now = Date.now();
@@ -22,7 +23,7 @@ const maybeAskForRating = (context: ExtensionContext) => {
   const sessions = (state.get<number>(SESSIONS_KEY) ?? 0) + 1;
   void state.update(SESSIONS_KEY, sessions);
 
-  if (context.extensionMode !== ExtensionMode.Production) return;
+  if (quiet || context.extensionMode !== ExtensionMode.Production) return;
   const ask = shouldAskForRating(
     { firstUseAt: state.get<number>(FIRST_USE_KEY), sessions, asked: state.get<boolean>(RATING_KEY) ?? false },
     now,
@@ -53,6 +54,7 @@ export const activate = async (context: ExtensionContext) => {
           log.warn(`Unknown icon name, ignored: ${problem}`);
         }
         const result = await writeTheme(context.extensionPath, config);
+        for (const problem of result.problems) log.warn(`Custom SVG icon not used: ${problem}`);
         if (result.manifestChanged) log.info(`Theme updated (${reason}), icons: ${result.iconBase}`);
       } catch (error) {
         log.error(error instanceof Error ? error : String(error));
@@ -77,8 +79,17 @@ export const activate = async (context: ExtensionContext) => {
     void window
       .showInformationMessage('Filigree Icons is installed. Activate it as your file icon theme?', activate)
       .then((answer) => (answer === activate ? activateTheme() : undefined));
+  } else if (isThemeActive() && context.extensionMode !== ExtensionMode.Test) {
+    // One message at a time: a pack suggestion first, the rating request only on a quiet start
+    void suggestIconPacks(context, log).then(
+      (shown) => maybeAskForRating(context, shown),
+      (error: unknown) => {
+        log.error(`Project detection failed: ${error instanceof Error ? error.message : String(error)}`);
+        maybeAskForRating(context, false);
+      },
+    );
   } else {
-    maybeAskForRating(context);
+    maybeAskForRating(context, false);
   }
 };
 

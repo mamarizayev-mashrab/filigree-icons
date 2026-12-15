@@ -5,8 +5,8 @@
  * Every SVG carries `data-kind` and `data-color` on its root, so its colors can be swapped
  * later without the original glyph (`recolorSvg`): custom colors, clones, light-theme variants.
  */
-import { darken, lighten, luminance, mix } from './color';
-import { FOLDER_CLOSED, FOLDER_OPEN_BACK, FOLDER_OPEN_FRONT } from './folder';
+import { darken, lighten, luminance } from './color';
+import { FOLDER_CLOSED, FOLDER_OPEN_BACK, FOLDER_OPEN_FRONT, FOLDER_OPEN_GAP } from './folder';
 
 /** Glyph geometry: `viewBox` = [minX, minY, width, height], `body` = inner SVG markup. */
 export type Glyph = { viewBox: [number, number, number, number]; body: string; padded?: boolean };
@@ -23,9 +23,16 @@ const glyphTransform = (glyph: Glyph, x: number, y: number, size: number): strin
   return `translate(${r(ox)} ${r(oy)}) scale(${r(s)})`;
 };
 
-/** A glyph placed into a square box of the canvas, filled with one color. */
-export const placeGlyph = (glyph: Glyph, x: number, y: number, size: number, fill: string): string =>
-  `<g fill="${fill}" transform="${glyphTransform(glyph, x, y, size)}">${glyph.body}</g>`;
+/**
+ * A glyph placed into a square box of the canvas, filled with one color.
+ * `bold` thickens its strokes by that many canvas pixels (an outline in the same color).
+ */
+export const placeGlyph = (glyph: Glyph, x: number, y: number, size: number, fill: string, bold = 0): string => {
+  const outline = bold
+    ? ` stroke="${fill}" stroke-width="${Number(((bold * Math.max(glyph.viewBox[2], glyph.viewBox[3])) / size).toFixed(3))}" stroke-linejoin="round"`
+    : '';
+  return `<g fill="${fill}"${outline} transform="${glyphTransform(glyph, x, y, size)}">${glyph.body}</g>`;
+};
 
 /**
  * Box of a file glyph. Material Symbols already have a 2/24 margin built in,
@@ -39,11 +46,11 @@ const root = (kind: IconKind, color: string, inner: string) =>
 /** Text color on a monogram tile. */
 const textOn = (tile: string) => (luminance(tile) > 0.42 ? darken(tile, 0.78) : lighten(tile, 0.9));
 
-/** Back wall of an open folder. */
-const folderBack = (color: string) => mix(color, '#000000', 0.28);
-
-/** Folder symbol color: a deep shade on light folders, a light tint on dark ones. */
-const folderSymbol = (color: string) => (luminance(color) > 0.22 ? darken(color, 0.55) : lighten(color, 0.7));
+/**
+ * Folder symbol color: a light tint of the folder color (like Material Design's 100 shade),
+ * or a deep shade on very light folders (yellow, lime), where a tint would not show.
+ */
+const folderSymbol = (color: string) => (luminance(color) > 0.5 ? darken(color, 0.5) : lighten(color, 0.72));
 
 /** The colors an icon of this kind uses, derived from its main color (order matters for recoloring). */
 export const paletteOf = (kind: IconKind, color: string): string[] => {
@@ -54,9 +61,8 @@ export const paletteOf = (kind: IconKind, color: string): string[] => {
     case 'mono':
       return [color, textOn(color)];
     case 'folder':
-      return [color, folderSymbol(color)];
     case 'folder-open':
-      return [color, folderSymbol(color), folderBack(color)];
+      return [color, folderSymbol(color)];
   }
 };
 
@@ -88,27 +94,25 @@ export const renderMonogram = (textPath: string, color: string): string =>
     `<rect x="1" y="2" width="14" height="12" rx="2.5" fill="${color}"/><path fill="${textOn(color)}" d="${textPath}"/>`,
   );
 
-/** Symbol box on a folder: bottom right, overlapping the edge, with a transparent gap around it. */
-const symbolBox = (glyph: Glyph) => (glyph.padded ? { x: 4.4, y: 4.4, size: 12.5 } : { x: 6, y: 6, size: 10 });
+/**
+ * Symbol box on a folder: bottom right, overlapping the folder's bottom edge (like Material Icon Theme).
+ * Material Symbols have a 2/24 margin built in, so they get a box that is 24/20 larger.
+ */
+const symbolBox = (glyph: Glyph) => (glyph.padded ? { x: 5, y: 4.6, size: 11.6 } : { x: 6.3, y: 6, size: 9.4 });
 
+/** Open folder: one color, the front flap separated from the back wall by a transparent gap. */
+const openFolder = (color: string) =>
+  `<mask id="f"><rect width="16" height="16" fill="#fff"/>` +
+  `<path d="${FOLDER_OPEN_FRONT}" fill="#000" stroke="#000" stroke-width="${FOLDER_OPEN_GAP * 2}" stroke-linejoin="round"/></mask>` +
+  `<path fill="${color}" mask="url(#f)" d="${FOLDER_OPEN_BACK}"/><path fill="${color}" d="${FOLDER_OPEN_FRONT}"/>`;
+
+/** Folder icon: a flat folder in one color, with an optional symbol in a light tint of it drawn over its corner. */
 export const renderFolder = (color: string, symbol: Glyph | undefined, open: boolean): string => {
   const kind: IconKind = open ? 'folder-open' : 'folder';
-  const shapes = open
-    ? `<path fill="${folderBack(color)}" d="${FOLDER_OPEN_BACK}"/><path fill="${color}" d="${FOLDER_OPEN_FRONT}"/>`
-    : `<path fill="${color}" d="${FOLDER_CLOSED}"/>`;
+  const shapes = open ? openFolder(color) : `<path fill="${color}" d="${FOLDER_CLOSED}"/>`;
   if (!symbol) return root(kind, color, shapes);
-
-  // The symbol is defined once and used twice: as the cut-out (with a stroke for the gap) and drawn on top
   const box = symbolBox(symbol);
-  const gap = Number(((1.1 * Math.max(symbol.viewBox[2], symbol.viewBox[3])) / box.size).toFixed(3));
-  return root(
-    kind,
-    color,
-    `<defs><g id="s" transform="${glyphTransform(symbol, box.x, box.y, box.size)}">${symbol.body}</g></defs>` +
-      `<mask id="m"><rect width="16" height="16" fill="#fff"/>` +
-      `<use href="#s" fill="#000" stroke="#000" stroke-width="${gap}" stroke-linejoin="round"/></mask>` +
-      `<g mask="url(#m)">${shapes}</g><use href="#s" fill="${folderSymbol(color)}"/>`,
-  );
+  return root(kind, color, shapes + placeGlyph(symbol, box.x, box.y, box.size, folderSymbol(color), symbol.padded ? 0.45 : 0));
 };
 
 const ROOT_ATTRS = /<svg [^>]*data-kind="([a-z-]+)" data-color="(#[0-9a-f]{6})"/;

@@ -10,3 +10,4 @@
 !dist/extension.cjs
 !icons/*.svg
 !images/icon.png
+!dist/web.cjs

@@ -9,7 +9,7 @@ import { packFiles, packFolders } from '../src/core/icons/packs';
 import { colorLogos } from '../src/core/icons/colorLogos';
 import { type IconPack, iconPacks } from '../src/core/models';
 import { languageData } from '../src/scripts/languageData';
-import { hasLightVariant } from '../src/vector/color';
+import { hasLightVariant, toPalette } from '../src/vector/color';
 
 /** Every folder icon: the defaults and all packs. */
 const folders = [...defaultFolders, ...packFolders];
@@ -172,7 +172,7 @@ describe('generateManifest', () => {
     const colorOf = new Map(defaultIconSet.files.map((i) => [i.name, i.color]));
     for (const [ext, name] of Object.entries(withLight.fileExtensions)) {
       const color = colorOf.get(name);
-      if (color && !colorLogos[name] && hasLightVariant(color))
+      if (color && !colorLogos[name] && hasLightVariant(toPalette(color)))
         expect(light.fileExtensions?.[ext], ext).toBe(name + lightSuffix);
     }
   });

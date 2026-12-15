@@ -6,7 +6,7 @@
 
 Clean, flat file and folder icons for Visual Studio Code, built for the size VS Code actually draws them: 16×16 pixels.
 
-- **Every language GitHub knows.** Icons for all 780+ languages in [GitHub Linguist](https://github.com/github-linguist/linguist): 2,100+ file extensions and 1,700+ file names. 220+ popular languages and tools get their full-color logo, hundreds more a one-color logo, and the rest a crisp lettered tile in the language's color.
+- **Every language GitHub knows.** Icons for all 780+ languages in [GitHub Linguist](https://github.com/github-linguist/linguist): 2,100+ file extensions and 1,700+ file names. Popular languages and tools get their logo as a flat, one- or two-color shape, and the rest a crisp lettered tile. All colors come from the Material Design palette, so the icons look like one family.
 - **Tools and configs.** 260+ icons for package managers, linters, bundlers, test runners, CI, containers, cloud and more, including every config file variant (`.eslintrc.json`, `eslint.config.mjs`, `.config/eslintrc`, ...).
 - **Folders.** 230+ folder icons covering 1,900+ names from JavaScript, Python, Java, Go, Rust, .NET, PHP, Ruby, mobile, game, data and DevOps projects (`src`, `__tests__`, `.github`, `node_modules`, `venv`, `migrations`, ...).
 - **Framework packs.** 14 opt-in packs (Angular, NestJS, React, Vue, Next.js, Nuxt, SvelteKit, Astro, Django, Rails, Laravel, Spring, Flutter, Redux) give each file role its own icon: pages, layouts, routes, controllers, models, migrations, slices, ...
@@ -37,6 +37,8 @@ Clean, flat file and folder icons for Visual Studio Code, built for the size VS 
 | `filigree-icons.files.associations` | `{}` | Assign icons to files |
 | `filigree-icons.folders.associations` | `{}` | Assign icons to folders |
 | `filigree-icons.languages.associations` | `{}` | Assign icons to language IDs |
+| `filigree-icons.rootFolders.associations` | `{}` | Give workspace root folders their own icon by name |
+| `filigree-icons.projectDetection` | `true` | Suggest the icon packs of the frameworks found in the opened project |
 | `filigree-icons.activeIconPacks` | `[]` | Framework icon packs: `angular`, `nest`, `react`, `vue`, `next`, `nuxt`, `svelte`, `astro`, `django`, `rails`, `laravel`, `spring`, `flutter`, `redux` |
 | `filigree-icons.files.customClones` | `[]` | New file icons made by recoloring existing ones |
 | `filigree-icons.folders.customClones` | `[]` | New folder icons made by recoloring existing ones |
@@ -58,6 +60,11 @@ Clean, flat file and folder icons for Visual Studio Code, built for the size VS 
   // key: language ID — value: icon name
   "filigree-icons.languages.associations": {
     "jsonc": "json"
+  },
+  // key: workspace root folder name — value: folder icon name (multi-root workspaces)
+  "filigree-icons.rootFolders.associations": {
+    "api": "server",
+    "web": "client"
   }
 }
 ```
@@ -65,6 +72,27 @@ Clean, flat file and folder icons for Visual Studio Code, built for the size VS 
 Icon names are the file names in the `icons/` folder without `.svg` (for folders, also without the `folder-` prefix). Unknown names are ignored and reported in the **Filigree Icons** output channel.
 
 Changes apply immediately, no reload needed.
+
+### Your own SVG icons
+
+Any association value can be the path of your own SVG file instead of an icon name. Use an absolute path or one that starts with `~/`:
+
+```jsonc
+{
+  "filigree-icons.files.associations": { "*.acme": "~/icons/acme.svg" },
+  "filigree-icons.folders.associations": { "crates": "~/icons/crate.svg" }
+}
+```
+
+For a folder, a `crate-open.svg` next to `crate.svg` is used for the open state if it exists. Files are used as they are (no recoloring) and must be under 256 KB. After editing an SVG, change any setting or reload the window to see the new version. Files that can't be read are listed in the **Filigree Icons** output channel.
+
+### Project detection
+
+When you open a project, Filigree Icons looks at its root files (`package.json`, `manage.py`, `Gemfile`, `composer.json`, `pom.xml`, `pubspec.yaml`, framework config files, ...) and offers to enable the matching icon packs, for example: *This project uses Next.js and React. Enable the Filigree Icons packs for them?* Nothing changes until you choose **Enable**; **Not now** is remembered for that project, and **Don't ask again** turns detection off (`filigree-icons.projectDetection`).
+
+### In the browser
+
+Filigree Icons also works on [vscode.dev](https://vscode.dev) and [github.dev](https://github.dev) with its default look and project detection. Colors, clones, associations and icon packs need desktop VS Code, which re-renders the theme.
 
 ### Icon packs
 
@@ -123,7 +151,7 @@ npm run preview    # preview.html — all icons on dark and light backgrounds
 
 Press `F5` in VS Code to try the theme in an Extension Development Host. Releases: see [docs/PUBLISHING.md](https://github.com/mamarizayev-mashrab/filigree-icons/blob/main/docs/PUBLISHING.md).
 
-- The catalogs live in `src/core/icons/`: `files.ts` (tools and file types), `folders.ts`, `packs.ts` (framework packs), `colorLogos.ts` (full-color Devicon logos, vendored in `vendor/devicon/`), and `languageOverrides.ts` (logos, colors, VS Code language IDs and tie-breaks for the Linguist languages). `npm run languages` regenerates `languages.generated.json` from Linguist.
+- The catalogs live in `src/core/icons/`: `files.ts` (tools and file types), `folders.ts`, `packs.ts` (framework packs), `colorLogos.ts` (two-color logos, vendored in `vendor/devicon/`), and `languageOverrides.ts` (logos, colors, VS Code language IDs and tie-breaks for the Linguist languages). `npm run languages` regenerates `languages.generated.json` from Linguist.
 - An icon is a glyph and a color: `si:<slug>` (a [Simple Icons](https://simpleicons.org) logo), `ms:<name>` (a [Material Symbol](https://fonts.google.com/icons)) or `tx:<text>` (a lettered tile). `src/vector/` renders them on the 16×16 canvas.
 - Config files use name patterns (`src/core/patterns.ts`): one entry like `{ eslint: 'cosmiconfig' }` covers `.eslintrc`, `.eslintrc.json`, `eslint.config.js` and more.
 - `images/*.png` are rasterized from the SVGs with resvg by `npm run images`.

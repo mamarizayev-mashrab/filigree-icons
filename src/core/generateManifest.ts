@@ -5,6 +5,8 @@ import {
   fileCloneIconName,
   folderCloneIconName,
   getDefaultConfig,
+  isSvgPath,
+  userIconName,
 } from './config';
 import {
   defaultFileIcon,
@@ -31,8 +33,17 @@ export type ManifestOptions = {
    * manifest's `light` section; without this option the manifest has no light section.
    */
   lightVariants?: ReadonlySet<string>;
+  /**
+   * The user's own SVG icons that could be read (`userIconName`s; folder icons also with `-open`).
+   * Associations with an SVG path that is not in this set are ignored.
+   */
+  userIcons?: ReadonlySet<string>;
+  /** Path of the user icons folder relative to the manifest, ending with `/`. */
+  userIconBase?: string;
   icons?: IconSet;
 };
+
+const isUserIcon = (name: string) => name.startsWith('user-') || name.startsWith('folder-user-');
 
 /** `src` → `src`, `.src`, `_src`, `-src`, `__src__` */
 export const expandFolderName = (name: string): string[] => {
@@ -88,6 +99,8 @@ export const generateManifest = ({
   iconBase = iconPathPrefix,
   customIcons,
   lightVariants,
+  userIcons = new Set<string>(),
+  userIconBase = iconPathPrefix,
   icons = defaultIconSet,
 }: ManifestOptions = {}): Manifest => {
   const packs = config.activeIconPacks;
@@ -103,7 +116,11 @@ export const generateManifest = ({
   };
 
   const define = (name: string) => {
-    const base = !customIcons || customIcons.has(name) ? iconBase : iconPathPrefix;
+    const base = isUserIcon(name)
+      ? userIconBase
+      : !customIcons || customIcons.has(name)
+        ? iconBase
+        : iconPathPrefix;
     manifest.iconDefinitions[name] = { iconPath: `${base}${name}.svg` };
   };
 
@@ -137,29 +154,44 @@ export const generateManifest = ({
   const useFile = (name: string) => {
     if (!manifest.iconDefinitions[name]) define(name);
   };
-  for (const [key, value] of Object.entries(config.files.associations)) {
+  /** Icon name of an association value: a known icon name, or the user's own SVG file. */
+  const fileTarget = (value: string): string | undefined => {
+    if (isSvgPath(value)) {
+      const name = userIconName(value, false);
+      return userIcons.has(name) ? name : undefined;
+    }
     const name = value.toLowerCase();
-    if (!knownFiles.has(name)) continue;
+    return knownFiles.has(name) ? name : undefined;
+  };
+  for (const [key, value] of Object.entries(config.files.associations)) {
+    const name = fileTarget(value);
+    if (!name) continue;
     useFile(name);
     const ext = extensionKey(key);
     if (ext) manifest.fileExtensions[ext] = name;
     else manifest.fileNames[key.toLowerCase()] = name;
   }
   for (const [id, value] of Object.entries(config.languages.associations)) {
-    const name = value.toLowerCase();
-    if (!knownFiles.has(name)) continue;
+    const name = fileTarget(value);
+    if (!name) continue;
     useFile(name);
     manifest.languageIds[id] = name;
   }
 
   // --- Folders ---
-  if (config.folders.theme !== 'none') mapFolders(manifest, config, icons, define);
+  if (config.folders.theme !== 'none') mapFolders(manifest, config, icons, define, userIcons);
 
   if (lightVariants) addLightVariants(manifest, lightVariants, define);
   return manifest;
 };
 
-const mapFolders = (manifest: Manifest, config: Config, icons: IconSet, define: (name: string) => void) => {
+const mapFolders = (
+  manifest: Manifest,
+  config: Config,
+  icons: IconSet,
+  define: (name: string) => void,
+  userIcons: ReadonlySet<string>,
+) => {
   const packs = config.activeIconPacks;
 
   const defineFolder = (name: string) => {
@@ -196,11 +228,32 @@ const mapFolders = (manifest: Manifest, config: Config, icons: IconSet, define: 
     mapFolderIcon({ name, folderNames: clone.folderNames });
   }
 
+  /** Folder icon of an association value: a known folder icon, or the user's own SVG file. */
+  const folderTarget = (value: string): string | undefined => {
+    if (isSvgPath(value)) {
+      const name = userIconName(value, true);
+      return userIcons.has(name) ? name : undefined;
+    }
+    const name = value.toLowerCase() === 'root' ? rootFolderIcon : folderIconName(value);
+    return knownFolders.has(name) ? name : undefined;
+  };
+
   for (const [folderName, value] of Object.entries(config.folders.associations)) {
-    const name = folderIconName(value);
-    if (!knownFolders.has(name)) continue;
+    const name = folderTarget(value);
+    if (!name) continue;
     defineFolder(name);
     mapFolder(folderName.toLowerCase(), name);
+  }
+
+  // Workspace root folders by name: the one place a root can get its own icon
+  for (const [rootName, value] of Object.entries(config.rootFolders.associations)) {
+    const name = folderTarget(value);
+    if (!name) continue;
+    defineFolder(name);
+    manifest.rootFolderNames ??= {};
+    manifest.rootFolderNamesExpanded ??= {};
+    manifest.rootFolderNames[rootName.toLowerCase()] = name;
+    manifest.rootFolderNamesExpanded[rootName.toLowerCase()] = name + openSuffix;
   }
 };
 
@@ -221,9 +274,17 @@ const addLightVariants = (manifest: Manifest, variants: ReadonlySet<string>, def
     const v = name ? variant(name) : undefined;
     if (v) light[key] = v;
   }
-  const maps = ['fileExtensions', 'fileNames', 'languageIds', 'folderNames', 'folderNamesExpanded'] as const;
+  const maps = [
+    'fileExtensions',
+    'fileNames',
+    'languageIds',
+    'folderNames',
+    'folderNamesExpanded',
+    'rootFolderNames',
+    'rootFolderNamesExpanded',
+  ] as const;
   for (const key of maps) {
-    const entries = Object.entries(manifest[key]).flatMap(([k, name]) => {
+    const entries = Object.entries(manifest[key] ?? {}).flatMap(([k, name]) => {
       const v = variant(name);
       return v ? [[k, v] as const] : [];
     });
@@ -245,14 +306,21 @@ export const findConfigProblems = (config: Config, icons: IconSet = defaultIconS
     if (folderCloneBase(c, icons)) folders.add(folderCloneIconName(c.name));
     else problems.push(`folders.customClones "${c.name}": unknown base "${c.base}"`);
   }
+  // SVG paths are checked when the files are read (writeTheme), not here
+  const unknownFile = (v: string) => !isSvgPath(v) && !files.has(v.toLowerCase());
+  const unknownFolder = (v: string) =>
+    !isSvgPath(v) && v.toLowerCase() !== 'root' && !folders.has(folderIconName(v));
   for (const [k, v] of Object.entries(config.files.associations)) {
-    if (!files.has(v.toLowerCase())) problems.push(`files.associations["${k}"]: "${v}"`);
+    if (unknownFile(v)) problems.push(`files.associations["${k}"]: "${v}"`);
   }
   for (const [k, v] of Object.entries(config.languages.associations)) {
-    if (!files.has(v.toLowerCase())) problems.push(`languages.associations["${k}"]: "${v}"`);
+    if (unknownFile(v)) problems.push(`languages.associations["${k}"]: "${v}"`);
   }
   for (const [k, v] of Object.entries(config.folders.associations)) {
-    if (!folders.has(folderIconName(v))) problems.push(`folders.associations["${k}"]: "${v}"`);
+    if (unknownFolder(v)) problems.push(`folders.associations["${k}"]: "${v}"`);
+  }
+  for (const [k, v] of Object.entries(config.rootFolders.associations)) {
+    if (unknownFolder(v)) problems.push(`rootFolders.associations["${k}"]: "${v}"`);
   }
   return problems;
 };

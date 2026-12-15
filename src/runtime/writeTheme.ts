@@ -8,19 +8,73 @@
  */
 import { existsSync } from 'node:fs';
 import { mkdir, readdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
-import { type Config, hash, isDefaultSvgOptions, svgOptions } from '../core/config';
-import { iconPathPrefix, lightSuffix, manifestFileName } from '../core/constants';
+import { homedir } from 'node:os';
+import { isAbsolute, join } from 'node:path';
+import { type Config, hash, isDefaultSvgOptions, isSvgPath, svgOptions, userIconName } from '../core/config';
+import { iconPathPrefix, lightSuffix, manifestFileName, openSuffix } from '../core/constants';
 import { generateManifest } from '../core/generateManifest';
 import { customizeIcons } from './customize';
 
 const CUSTOM_PREFIX = 'custom-';
+const USER_PREFIX = 'user-';
+/** Larger files are not icons: they would slow down every VS Code window. */
+const MAX_USER_SVG_BYTES = 256 * 1024;
 
 export type WriteResult = {
   /** Whether the manifest file was rewritten. */
   manifestChanged: boolean;
   /** Icons folder in use (relative to the manifest). */
   iconBase: string;
+  /** User SVG files that could not be used, with the reason. */
+  problems: string[];
+};
+
+/** `~/icons/a.svg` → absolute path; relative paths are not allowed (relative to what?). */
+const resolveUserPath = (value: string): string | undefined => {
+  const v = value.trim();
+  const p = v === '~' || v.startsWith('~/') || v.startsWith('~\\') ? join(homedir(), v.slice(1)) : v;
+  return isAbsolute(p) ? p : undefined;
+};
+
+const readUserSvg = async (path: string): Promise<string> => {
+  const text = (await readFile(path, 'utf8')).trim();
+  if (Buffer.byteLength(text) > MAX_USER_SVG_BYTES) throw new Error('larger than 256 KB');
+  if (!/<svg[\s>]/i.test(text)) throw new Error('not an SVG file');
+  return text;
+};
+
+/**
+ * The user's own SVG icons from the associations: name → SVG. A folder icon also gets its open
+ * variant, from `<name>-open.svg` next to it if that exists, otherwise the same picture.
+ */
+const collectUserIcons = async (config: Config, problems: string[]): Promise<Map<string, string>> => {
+  const icons = new Map<string, string>();
+  const sources: [string, boolean][] = [
+    ...Object.values(config.files.associations).map((v): [string, boolean] => [v, false]),
+    ...Object.values(config.languages.associations).map((v): [string, boolean] => [v, false]),
+    ...Object.values(config.folders.associations).map((v): [string, boolean] => [v, true]),
+    ...Object.values(config.rootFolders.associations).map((v): [string, boolean] => [v, true]),
+  ];
+  for (const [value, folder] of sources) {
+    if (!isSvgPath(value)) continue;
+    const name = userIconName(value, folder);
+    if (icons.has(name)) continue;
+    const path = resolveUserPath(value);
+    if (!path) {
+      problems.push(`"${value}": use an absolute path or one starting with ~/`);
+      continue;
+    }
+    try {
+      icons.set(name, await readUserSvg(path));
+      if (folder) {
+        const openPath = path.replace(/\.svg$/i, '-open.svg');
+        icons.set(name + openSuffix, existsSync(openPath) ? await readUserSvg(openPath) : icons.get(name)!);
+      }
+    } catch (error) {
+      problems.push(`"${value}": ${error instanceof Error ? error.message : String(error)}`);
+    }
+  }
+  return icons;
 };
 
 /** Runs `task` for every item, at most `limit` at a time (thousands of small files). */
@@ -69,9 +123,33 @@ export const writeTheme = async (extensionRoot: string, config: Config): Promise
     customIcons = new Set((await readdir(target)).map((f) => f.replace(/\.svg$/, '')));
   }
 
+  // The user's own SVGs: copied into a folder named after their content, so an edited file
+  // gets a new path and VS Code shows it instead of a cached copy
+  const problems: string[] = [];
+  const userIcons = await collectUserIcons(config, problems);
+  let userDir: string | undefined;
+  if (userIcons.size) {
+    userDir = `${USER_PREFIX}${hash(JSON.stringify([...userIcons].sort()))}`;
+    const target = join(distDir, userDir);
+    if (!existsSync(target)) {
+      const tmp = `${target}.tmp-${process.pid}`;
+      await rm(tmp, { recursive: true, force: true });
+      await mkdir(tmp, { recursive: true });
+      for (const [name, svg] of userIcons) await writeFile(join(tmp, `${name}.svg`), svg + '\n', 'utf8');
+      await rename(tmp, target);
+    }
+  }
+
   const names = (await readdir(join(extensionRoot, 'icons'))).map((f) => f.replace(/\.svg$/, ''));
   const lightVariants = new Set([...names, ...(customIcons ?? [])].filter((n) => n.endsWith(lightSuffix)));
-  const manifest = generateManifest({ config, iconBase, customIcons, lightVariants });
+  const manifest = generateManifest({
+    config,
+    iconBase,
+    customIcons,
+    lightVariants,
+    userIcons: new Set(userIcons.keys()),
+    userIconBase: userDir ? `./${userDir}/` : undefined,
+  });
   const json = JSON.stringify(manifest) + '\n';
   const manifestPath = join(distDir, manifestFileName);
   const current = existsSync(manifestPath) ? await readFile(manifestPath, 'utf8') : '';
@@ -82,10 +160,10 @@ export const writeTheme = async (extensionRoot: string, config: Config): Promise
 
   // Remove old custom folders only AFTER the manifest has been updated
   for (const entry of await readdir(distDir)) {
-    if (entry.startsWith(CUSTOM_PREFIX) && entry !== keepDir) {
+    if ((entry.startsWith(CUSTOM_PREFIX) && entry !== keepDir) || (entry.startsWith(USER_PREFIX) && entry !== userDir)) {
       await rm(join(distDir, entry), { recursive: true, force: true });
     }
   }
 
-  return { manifestChanged, iconBase };
+  return { manifestChanged, iconBase, problems };
 };

@@ -8,6 +8,7 @@ import {
   MIN_CONTRAST_LIGHT,
   readableOn,
   themedColors,
+  toPalette,
 } from '../src/vector/color';
 import { loadGlyph, monogramPath } from '../src/vector/glyphs';
 import { paletteOf, readIconMeta, recolorSvg, renderFile, renderFolder, renderMonogram } from '../src/vector/render';
@@ -62,13 +63,20 @@ describe('rendering', () => {
     }
   });
 
-  it('folder symbols get a transparent gap (mask) and a contrasting color', () => {
+  it('folder symbols are drawn over the folder in a light tint of its color', () => {
     const svg = renderFolder('#4caf50', code, false);
-    expect(svg).toContain('<mask id="m">');
-    expect(svg).toContain('mask="url(#m)"');
+    expect(svg).not.toContain('mask');
     const [, symbol] = paletteOf('folder', '#4caf50');
+    expect(symbol).not.toBe('#4caf50');
     expect(svg).toContain(`fill="${symbol}"`);
-    expect(renderFolder('#4caf50', undefined, false)).not.toContain('mask');
+  });
+
+  it('open folders are one color, the front flap set off by a transparent gap', () => {
+    const svg = renderFolder('#4caf50', undefined, true);
+    expect(svg).toContain('mask="url(#f)"');
+    expect(new Set([...svg.matchAll(/fill="(#[0-9a-f]{6})"/g)].map((m) => m[1]).filter((c) => c !== '#ffffff' && c !== '#000000'))).toEqual(
+      new Set(['#4caf50']),
+    );
   });
 });
 
@@ -95,5 +103,26 @@ describe('recoloring', () => {
       const { color } = readIconMeta(svg)!;
       expect(recolorSvg(recolorSvg(svg, '#123456'), color)).toBe(svg);
     }
+  });
+});
+
+describe('palette colors', () => {
+  const sat = (hex: string) => {
+    const [r, g, b] = [1, 3, 5].map((i) => Number.parseInt(hex.slice(i, i + 2), 16) / 255);
+    return Math.max(r, g, b) - Math.min(r, g, b);
+  };
+
+  it('snaps colors to the nearest Material Design color', () => {
+    for (const c of ['#4caf50', '#2196f3', '#ffca28', '#90a4ae', '#8d6e63']) expect(toPalette(c)).toBe(c);
+    expect(toPalette('#3572a5')).toMatch(/^#(1976d2|1565c0|1e88e5|0277bd|0288d1)$/); // Linguist's Python blue → a Material blue
+    expect(toPalette('#f7df1e')).toMatch(/^#(ffeb3b|fdd835|ffee58|ffea00|ffd600)$/); // JavaScript yellow → a Material yellow
+    expect(toPalette('#a0a0a0')).toBe('#9e9e9e');
+    expect(toPalette('#ffffff')).toBe('#ffffff');
+  });
+
+  it('only moves the lightness when fixing contrast (no washed-out pastel)', () => {
+    const fixed = readableOn('#0d47a1', DARK_BG); // deep blue on a dark background
+    expect(contrast(fixed, DARK_BG)).toBeGreaterThanOrEqual(MIN_CONTRAST_DARK);
+    expect(sat(fixed)).toBeGreaterThan(0.5);
   });
 });

@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.1.0
+
+- New look, closer to Material Design:
+  - Every color comes from the Material Design palette (each color is snapped to its nearest palette color), so the icons look clear, bright and like one family. Contrast fixes only change lightness instead of mixing in white.
+  - Flat logos: gradient and multi-color logos are replaced by flat one-color shapes; only 28 simple two-color logos stay (Python is now two-tone).
+  - Folders: a new flat shape; open folders are one color with a thin gap instead of a darker back wall; folder symbols are smaller, bolder light tints drawn over the corner, without the dark cut-out around them.
+- Your own SVG icons: any file, folder, language or root folder association can point at an SVG file (`"~/icons/acme.svg"`), with an optional `-open.svg` for folders.
+- Root folder associations (`filigree-icons.rootFolders.associations`): icons for workspace root folders by name.
+- Project detection: suggests the icon packs of the frameworks a project uses (Next.js, Nuxt, SvelteKit, Astro, Angular, NestJS, React, Vue, Redux, Django, Rails, Laravel, Spring, Flutter). Nothing changes without your confirmation; `filigree-icons.projectDetection` turns it off.
+- Works in the browser (vscode.dev, github.dev) with the default look and project detection.
+
 ## 1.0.1
 
 - A one-time, polite request to rate the extension, shown only after a week and five sessions with the theme active. "No, thanks" or closing it means it never appears again, on any synced machine.

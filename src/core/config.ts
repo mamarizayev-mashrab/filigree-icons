@@ -21,15 +21,24 @@ export type FolderClone = { name: string; base: string; color: string; folderNam
 export const fileCloneIconName = (name: string) => `clone-${name}`;
 export const folderCloneIconName = (name: string) => `folder-clone-${name}`;
 
+/** An association value that points at the user's own SVG file instead of naming an icon. */
+export const isSvgPath = (value: string): boolean => /\.svg$/i.test(value.trim());
+
+/** Icon name of a user SVG (stable for the same path). Folder icons keep the `folder-` prefix. */
+export const userIconName = (path: string, folder: boolean): string =>
+  `${folder ? 'folder-user-' : 'user-'}${hash(path.trim())}`;
+
 export type Config = {
   folders: { theme: FolderTheme; color: string; associations: Associations; customClones: FolderClone[] };
-  rootFolders: { color: string };
+  rootFolders: { color: string; associations: Associations };
   files: { color: string; associations: Associations; customClones: FileClone[] };
   activeIconPacks: IconPack[];
   languages: { associations: Associations };
   opacity: number;
   saturation: number;
   hidesExplorerArrows: boolean;
+  /** Suggest the icon packs of the frameworks found in the opened project. */
+  projectDetection: boolean;
 };
 
 export const DEFAULT_FILE_COLOR = '#90a4ae'; // blue-grey 300
@@ -38,13 +47,14 @@ export const DEFAULT_ROOT_FOLDER_COLOR = '#78909c'; // blue-grey 400
 
 export const getDefaultConfig = (): Config => ({
   folders: { theme: 'specific', color: DEFAULT_FOLDER_COLOR, associations: {}, customClones: [] },
-  rootFolders: { color: DEFAULT_ROOT_FOLDER_COLOR },
+  rootFolders: { color: DEFAULT_ROOT_FOLDER_COLOR, associations: {} },
   files: { color: DEFAULT_FILE_COLOR, associations: {}, customClones: [] },
   activeIconPacks: [],
   languages: { associations: {} },
   opacity: 1,
   saturation: 1,
   hidesExplorerArrows: false,
+  projectDetection: true,
 });
 
 const HEX = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i;
@@ -128,7 +138,10 @@ export const normalizeConfig = (raw: Partial<Record<string, unknown>> = {}): Con
       associations: associations(get('folders.associations')),
       customClones: folderClones(get('folders.customClones')),
     },
-    rootFolders: { color: color(get('rootFolders.color'), d.rootFolders.color) },
+    rootFolders: {
+      color: color(get('rootFolders.color'), d.rootFolders.color),
+      associations: associations(get('rootFolders.associations')),
+    },
     files: {
       color: color(get('files.color'), d.files.color),
       associations: associations(get('files.associations')),
@@ -139,6 +152,7 @@ export const normalizeConfig = (raw: Partial<Record<string, unknown>> = {}): Con
     opacity: unit(get('opacity'), d.opacity),
     saturation: unit(get('saturation'), d.saturation),
     hidesExplorerArrows: get('hidesExplorerArrows') === true,
+    projectDetection: get('projectDetection') !== false,
   };
 };
 
@@ -148,6 +162,7 @@ export const configKeys = [
   'folders.color',
   'folders.associations',
   'rootFolders.color',
+  'rootFolders.associations',
   'files.color',
   'files.associations',
   'languages.associations',
@@ -157,6 +172,7 @@ export const configKeys = [
   'opacity',
   'saturation',
   'hidesExplorerArrows',
+  'projectDetection',
 ] as const;
 
 /** The part that affects how SVGs look (colors, opacity, saturation, clones). */
