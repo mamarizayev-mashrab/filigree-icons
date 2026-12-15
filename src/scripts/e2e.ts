@@ -38,6 +38,8 @@ const run = spawnSync(
     '--disable-workspace-trust',
     '--skip-welcome',
     '--skip-release-notes',
+    // Ubuntu 24.04 (GitHub runners) blocks the Chromium sandbox via AppArmor; Electron then dies with SIGTRAP
+    ...(process.platform === 'linux' ? ['--no-sandbox', '--disable-gpu-sandbox'] : []),
   ],
   { env: { ...process.env, PIKSEL_E2E_OUT: out }, timeout: 180_000, encoding: 'utf8' }
 );
@@ -49,7 +51,12 @@ if (run.status === 0 && result && !result.includes('✖')) {
   console.log(result.trimEnd());
   console.log('✔ E2E test passed');
 } else {
-  console.error(result || 'No result: the test did not start (check the VS Code log)');
+  if (!result) {
+    console.error('No result: the test did not start. Last VS Code output:');
+    console.error(`${run.stdout ?? ''}${run.stderr ?? ''}`.trim().split('\n').slice(-25).join('\n'));
+  } else {
+    console.error(result);
+  }
   console.error(`✖ E2E test failed (exit: ${run.status ?? run.signal})`);
   process.exit(1);
 }
