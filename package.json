@@ -1,0 +1,59 @@
+{
+  "name": "piksel-icon-theme",
+  "displayName": "Piksel Icon Theme",
+  "description": "Pixel-perfect file and folder icons for Visual Studio Code",
+  "version": "0.0.1",
+  "publisher": "mamarizayev-mashrab",
+  "license": "MIT",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "icons",
+    "icon-theme",
+    "pixel",
+    "file-icons",
+    "folder-icons"
+  ],
+  "extensionKind": [
+    "ui",
+    "workspace"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "iconThemes": [
+      {
+        "id": "piksel-icon-theme",
+        "label": "Piksel Icon Theme",
+        "path": "./dist/piksel-icon-theme.json"
+      }
+    ]
+  },
+  "scripts": {
+    "draw": "tsx src/scripts/drawIcons.ts",
+    "generate": "tsx src/scripts/generateJson.ts",
+    "build": "npm run draw && npm run generate",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "preview": "tsx src/scripts/preview.ts",
+    "package": "vsce package",
+    "vscode:prepublish": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@vscode/vsce": "^4.1.1",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
