@@ -1,0 +1,35 @@
+name: Bug report
+description: Something does not work or an icon looks wrong
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you expected, what you saw, and a screenshot if it helps.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. Open a folder with a file named ...\n2. ..."
+  - type: input
+    id: version
+    attributes:
+      label: Filigree Icons version
+      placeholder: "0.4.0"
+    validations:
+      required: true
+  - type: input
+    id: vscode
+    attributes:
+      label: VS Code version and OS
+      placeholder: "1.100.0, Windows 11"
+    validations:
+      required: true
+  - type: textarea
+    id: settings
+    attributes:
+      label: Your filigree-icons.* settings (if any)
+      render: json

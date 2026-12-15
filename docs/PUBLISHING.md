@@ -38,12 +38,12 @@ later versions are published by the workflow.
 1. Sign in at <https://marketplace.visualstudio.com/manage> with a Microsoft account and
    **Create publisher**. The publisher **ID** must be exactly `mamarizayev-mashrab` (the `publisher`
    field in `package.json`); it cannot be changed later.
-2. Push the first tag (see above) and download `piksel-icon-theme.vsix` from the GitHub Release.
+2. Push the first tag (see above) and download `filigree-icons.vsix` from the GitHub Release.
 3. On the manage page: **New extension → Visual Studio Code** → upload the `.vsix`.
    Verification takes a few minutes.
 4. On the publisher page open **Trusted Publishing → Create** and fill in:
    - repository owner: `mamarizayev-mashrab`
-   - repository: `piksel-icon-theme`
+   - repository: `filigree-icons`
    - workflow file: `publish.yml`
    - environment: `release`
 5. In GitHub: **Settings → Secrets and variables → Actions → Variables** → add
@@ -65,7 +65,7 @@ later versions are published by the workflow.
 5. Publish the first version with the token, either locally:
 
    ```sh
-   npx ovsx publish piksel-icon-theme.vsix -p <token>
+   npx ovsx publish filigree-icons.vsix -p <token>
    ```
 
    or by adding the token as the repository secret `OVSX_PAT`, setting the variable
@@ -73,7 +73,7 @@ later versions are published by the workflow.
 6. Ask for namespace ownership (removes the "unverified" badge):
    <https://github.com/EclipseFdn/open-vsx.org/issues/new/choose>.
 7. Register a trusted publisher at <https://open-vsx.org/user-settings/trusted-publishers>
-   (repository `mamarizayev-mashrab/piksel-icon-theme`, workflow `publish.yml`, environment
+   (repository `mamarizayev-mashrab/filigree-icons`, workflow `publish.yml`, environment
    `release`), then delete the `OVSX_PAT` secret. Make sure `OPENVSX_PUBLISH` = `true`.
 
 ## After the first release

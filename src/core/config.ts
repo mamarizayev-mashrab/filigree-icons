@@ -1,4 +1,4 @@
-/** User settings (`piksel-icon-theme.*`). Independent of the vscode API. */
+/** User settings (`filigree-icons.*`). Independent of the vscode API. */
 
 import { type IconPack, iconPacks } from './models';
 
@@ -142,7 +142,7 @@ export const normalizeConfig = (raw: Partial<Record<string, unknown>> = {}): Con
   };
 };
 
-/** Setting keys (the part after `piksel-icon-theme.` in package.json). */
+/** Setting keys (the part after `filigree-icons.` in package.json). */
 export const configKeys = [
   'folders.theme',
   'folders.color',

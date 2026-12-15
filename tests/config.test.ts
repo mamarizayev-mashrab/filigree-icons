@@ -31,7 +31,7 @@ describe('normalizeConfig', () => {
 
   it('package.json settings match configKeys', () => {
     const props = Object.keys(pkg.contributes.configuration.properties).map((k: string) =>
-      k.replace('piksel-icon-theme.', '')
+      k.replace('filigree-icons.', '')
     );
     expect(props.sort()).toEqual([...configKeys].sort());
   });
@@ -39,16 +39,16 @@ describe('normalizeConfig', () => {
   it('package.json default colors match the code', () => {
     const p = pkg.contributes.configuration.properties;
     const d = getDefaultConfig();
-    expect(p['piksel-icon-theme.folders.color'].default).toBe(d.folders.color);
-    expect(p['piksel-icon-theme.rootFolders.color'].default).toBe(d.rootFolders.color);
-    expect(p['piksel-icon-theme.files.color'].default).toBe(d.files.color);
+    expect(p['filigree-icons.folders.color'].default).toBe(d.folders.color);
+    expect(p['filigree-icons.rootFolders.color'].default).toBe(d.rootFolders.color);
+    expect(p['filigree-icons.files.color'].default).toBe(d.files.color);
   });
 
   it('package.json commands match the handlers in commands.ts', () => {
     const source = readFileSync('src/extension/commands.ts', 'utf8');
     const handlerBlock = source.slice(source.indexOf('const handlers'), source.indexOf('export const commandNames'));
     const inCode = [...handlerBlock.matchAll(/^ {2}(\w+): async/gm)].map((m) => m[1]).sort();
-    const inPkg = pkg.contributes.commands.map((c: { command: string }) => c.command.replace('piksel-icon-theme.', '')).sort();
+    const inPkg = pkg.contributes.commands.map((c: { command: string }) => c.command.replace('filigree-icons.', '')).sort();
     expect(inCode).toEqual(inPkg);
   });
 

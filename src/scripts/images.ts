@@ -1,13 +1,12 @@
 /**
- * Generates `images/icon.png` (Marketplace icon, 128×128) and `images/preview.png` (for the README)
+ * Generates `images/icon.png` (Marketplace icon, 256×256, from the official logo `images/logo.svg`)
+ * and `images/preview.png` (for the README)
  * from the vector icons, rasterized with resvg (deterministic on every platform).
  */
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { Resvg } from '@resvg/resvg-js';
 import { lightSuffix } from '../core/constants';
-import { loadGlyph } from '../vector/glyphs';
-import { renderFolder } from '../vector/render';
 
 const outDir = join(process.cwd(), 'images');
 await mkdir(outDir, { recursive: true });
@@ -15,8 +14,8 @@ await mkdir(outDir, { recursive: true });
 const png = (svg: string, width: number) =>
   new Resvg(svg, { fitTo: { mode: 'width', value: width }, shapeRendering: 2 }).render().asPng();
 
-// --- Marketplace icon: an open folder with the theme's symbol ---
-await writeFile(join(outDir, 'icon.png'), png(renderFolder('#42a5f5', loadGlyph('ms:category'), true), 128));
+// --- Marketplace icon: the official logo ---
+await writeFile(join(outDir, 'icon.png'), png(await readFile(join(outDir, 'logo.svg'), 'utf8'), 256));
 
 // --- Preview: the same icons on a dark and a light explorer background ---
 const iconsDir = join(process.cwd(), 'icons');

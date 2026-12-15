@@ -1,4 +1,4 @@
-/** Builds the `dist/piksel-icon-theme.json` manifest from the icon lists. */
+/** Builds the `dist/filigree-icons.json` manifest from the icon lists. */
 import { mkdir, readdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { lightSuffix, manifestFileName } from '../core/constants';

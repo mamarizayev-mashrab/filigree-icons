@@ -7,7 +7,7 @@ import { activateTheme, isThemeActive, readConfig, section } from './settings';
 const WELCOME_KEY = 'welcomeShown';
 
 export const activate = async (context: ExtensionContext) => {
-  const log = window.createOutputChannel('Piksel Icon Theme', { log: true });
+  const log = window.createOutputChannel('Filigree Icons', { log: true });
   context.subscriptions.push(log, ...registerCommands());
 
   // Settings may change in quick succession: serialize writes through a queue
@@ -42,7 +42,7 @@ export const activate = async (context: ExtensionContext) => {
     void context.globalState.update(WELCOME_KEY, true);
     const activate = 'Activate';
     void window
-      .showInformationMessage('Piksel Icon Theme is installed. Activate it as your file icon theme?', activate)
+      .showInformationMessage('Filigree Icons is installed. Activate it as your file icon theme?', activate)
       .then((answer) => (answer === activate ? activateTheme() : undefined));
   }
 };

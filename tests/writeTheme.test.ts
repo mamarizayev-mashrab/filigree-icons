@@ -10,7 +10,7 @@ import { writeTheme } from '../src/runtime/writeTheme';
 
 let root: string;
 beforeEach(async () => {
-  root = await mkdtemp(join(tmpdir(), 'piksel-'));
+  root = await mkdtemp(join(tmpdir(), 'filigree-'));
   // Custom icons are made from the shipped ones, as in the installed extension
   cpSync('icons', join(root, 'icons'), { recursive: true });
 });

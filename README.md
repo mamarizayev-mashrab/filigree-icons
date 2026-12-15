@@ -1,6 +1,8 @@
-# Piksel Icon Theme
+<p align="center"><img src="https://raw.githubusercontent.com/mamarizayev-mashrab/filigree-icons/main/images/icon.png" width="128" alt="Filigree Icons logo"></p>
 
-[![CI](https://github.com/mamarizayev-mashrab/piksel-icon-theme/actions/workflows/ci.yml/badge.svg)](https://github.com/mamarizayev-mashrab/piksel-icon-theme/actions/workflows/ci.yml)
+# Filigree Icons
+
+[![CI](https://github.com/mamarizayev-mashrab/filigree-icons/actions/workflows/ci.yml/badge.svg)](https://github.com/mamarizayev-mashrab/filigree-icons/actions/workflows/ci.yml)
 
 Clean, flat file and folder icons for Visual Studio Code, built for the size VS Code actually draws them: 16×16 pixels.
 
@@ -11,54 +13,56 @@ Clean, flat file and folder icons for Visual Studio Code, built for the size VS 
 - **Readable on every theme.** Each icon color is checked against dark and light backgrounds. Logos that would disappear (black on dark, white or pale yellow on light) get an adjusted variant automatically.
 - **Made for 16 px.** Shapes sit on whole pixels, folder symbols are cut out of the folder with a transparent gap, and lettered tiles use whole-pixel cap heights.
 
-![Preview](https://raw.githubusercontent.com/mamarizayev-mashrab/piksel-icon-theme/main/images/preview.png)
+![Filigree Icons in VS Code](https://raw.githubusercontent.com/mamarizayev-mashrab/filigree-icons/main/images/screenshot.png)
+
+![All icons on dark and light themes](https://raw.githubusercontent.com/mamarizayev-mashrab/filigree-icons/main/images/preview.png)
 
 ## Usage
 
 1. Install the extension.
-2. Open the Command Palette (`Ctrl+Shift+P`) → **Preferences: File Icon Theme** → **Piksel Icon Theme**
-   (or run **Piksel Icons: Activate Icon Theme**).
+2. Open the Command Palette (`Ctrl+Shift+P`) → **Preferences: File Icon Theme** → **Filigree Icons**
+   (or run **Filigree Icons: Activate Icon Theme**).
 
 ## Settings
 
 | Setting | Default | Description |
 |---|---|---|
-| `piksel-icon-theme.folders.theme` | `specific` | `specific`: distinct icons for known folders · `classic`: one icon for all folders · `none`: no folder icons |
-| `piksel-icon-theme.folders.color` | `#90a4ae` | Color of the default folder icon |
-| `piksel-icon-theme.rootFolders.color` | `#78909c` | Color of the workspace root folder icon |
-| `piksel-icon-theme.files.color` | `#90a4ae` | Color of the default file icon |
-| `piksel-icon-theme.opacity` | `1` | Icon opacity, 0–1 |
-| `piksel-icon-theme.saturation` | `1` | Color saturation, 0 (grayscale) – 1 |
-| `piksel-icon-theme.hidesExplorerArrows` | `false` | Hide the arrows next to folders |
-| `piksel-icon-theme.files.associations` | `{}` | Assign icons to files |
-| `piksel-icon-theme.folders.associations` | `{}` | Assign icons to folders |
-| `piksel-icon-theme.languages.associations` | `{}` | Assign icons to language IDs |
-| `piksel-icon-theme.activeIconPacks` | `[]` | Framework icon packs: `angular`, `nest`, `react`, `vue`, `next`, `nuxt`, `svelte`, `astro`, `django`, `rails`, `laravel`, `spring`, `flutter`, `redux` |
-| `piksel-icon-theme.files.customClones` | `[]` | New file icons made by recoloring existing ones |
-| `piksel-icon-theme.folders.customClones` | `[]` | New folder icons made by recoloring existing ones |
+| `filigree-icons.folders.theme` | `specific` | `specific`: distinct icons for known folders · `classic`: one icon for all folders · `none`: no folder icons |
+| `filigree-icons.folders.color` | `#90a4ae` | Color of the default folder icon |
+| `filigree-icons.rootFolders.color` | `#78909c` | Color of the workspace root folder icon |
+| `filigree-icons.files.color` | `#90a4ae` | Color of the default file icon |
+| `filigree-icons.opacity` | `1` | Icon opacity, 0–1 |
+| `filigree-icons.saturation` | `1` | Color saturation, 0 (grayscale) – 1 |
+| `filigree-icons.hidesExplorerArrows` | `false` | Hide the arrows next to folders |
+| `filigree-icons.files.associations` | `{}` | Assign icons to files |
+| `filigree-icons.folders.associations` | `{}` | Assign icons to folders |
+| `filigree-icons.languages.associations` | `{}` | Assign icons to language IDs |
+| `filigree-icons.activeIconPacks` | `[]` | Framework icon packs: `angular`, `nest`, `react`, `vue`, `next`, `nuxt`, `svelte`, `astro`, `django`, `rails`, `laravel`, `spring`, `flutter`, `redux` |
+| `filigree-icons.files.customClones` | `[]` | New file icons made by recoloring existing ones |
+| `filigree-icons.folders.customClones` | `[]` | New folder icons made by recoloring existing ones |
 
 ### Associations
 
 ```jsonc
 {
   // key: file name or "*.extension" — value: icon name
-  "piksel-icon-theme.files.associations": {
+  "filigree-icons.files.associations": {
     "*.mdx": "markdown",
     "Makefile": "toml"
   },
   // key: folder name — value: folder icon name without the "folder-" prefix
-  "piksel-icon-theme.folders.associations": {
+  "filigree-icons.folders.associations": {
     "packages": "node",
     "backend": "server"
   },
   // key: language ID — value: icon name
-  "piksel-icon-theme.languages.associations": {
+  "filigree-icons.languages.associations": {
     "jsonc": "json"
   }
 }
 ```
 
-Icon names are the file names in the `icons/` folder without `.svg` (for folders, also without the `folder-` prefix). Unknown names are ignored and reported in the **Piksel Icon Theme** output channel.
+Icon names are the file names in the `icons/` folder without `.svg` (for folders, also without the `folder-` prefix). Unknown names are ignored and reported in the **Filigree Icons** output channel.
 
 Changes apply immediately, no reload needed.
 
@@ -84,7 +88,7 @@ Packs add framework-specific icons and override the defaults for the same names.
 | `redux` | `*.slice.ts`, `*.store.ts`, `*.reducer.ts`, `*.actions.ts`, `*.selectors.ts`, `*.saga.ts`, `*.epic.ts` (and `.js`) | `redux`, `store`, `slices`, `reducers`, `actions`, `selectors`, `sagas`, `epics`, `features` |
 
 ```jsonc
-"piksel-icon-theme.activeIconPacks": ["react"]
+"filigree-icons.activeIconPacks": ["react"]
 ```
 
 ### Custom clones
@@ -93,10 +97,10 @@ Copy any icon in a new color. The new icon is named `clone-<name>` and can also 
 
 ```jsonc
 {
-  "piksel-icon-theme.files.customClones": [
+  "filigree-icons.files.customClones": [
     { "name": "report", "base": "pdf", "color": "#43a047", "fileExtensions": ["report.pdf"] }
   ],
-  "piksel-icon-theme.folders.customClones": [
+  "filigree-icons.folders.customClones": [
     { "name": "infra", "base": "server", "color": "#ff7043", "folderNames": ["infra", "terraform"] }
   ]
 }
@@ -104,20 +108,20 @@ Copy any icon in a new color. The new icon is named `clone-<name>` and can also 
 
 ## Commands
 
-All commands are under **Piksel Icons:** in the Command Palette:
+All commands are under **Filigree Icons:** in the Command Palette:
 Activate Icon Theme · Choose Icon Packs · Change Folder Theme · Change Folder Color · Change Root Folder Color · Change Default File Color · Change Opacity · Change Saturation · Toggle Grayscale · Toggle Explorer Arrows · Restore Default Settings.
 
 ## Development
 
 ```sh
 npm install
-npm run build      # icons/*.svg + images/*.png + dist/piksel-icon-theme.json + dist/extension.cjs
+npm run build      # icons/*.svg + images/*.png + dist/filigree-icons.json + dist/extension.cjs
 npm test           # unit tests
 npm run test:e2e   # end-to-end test inside VS Code (isolated profile)
 npm run preview    # preview.html — all icons on dark and light backgrounds
 ```
 
-Press `F5` in VS Code to try the theme in an Extension Development Host. Releases: see [docs/PUBLISHING.md](https://github.com/mamarizayev-mashrab/piksel-icon-theme/blob/main/docs/PUBLISHING.md).
+Press `F5` in VS Code to try the theme in an Extension Development Host. Releases: see [docs/PUBLISHING.md](https://github.com/mamarizayev-mashrab/filigree-icons/blob/main/docs/PUBLISHING.md).
 
 - The catalogs live in `src/core/icons/`: `files.ts` (tools and file types), `folders.ts`, `packs.ts` (framework packs), `colorLogos.ts` (full-color Devicon logos, vendored in `vendor/devicon/`), and `languageOverrides.ts` (logos, colors, VS Code language IDs and tie-breaks for the Linguist languages). `npm run languages` regenerates `languages.generated.json` from Linguist.
 - An icon is a glyph and a color: `si:<slug>` (a [Simple Icons](https://simpleicons.org) logo), `ms:<name>` (a [Material Symbol](https://fonts.google.com/icons)) or `tx:<text>` (a lettered tile). `src/vector/` renders them on the 16×16 canvas.
@@ -125,6 +129,14 @@ Press `F5` in VS Code to try the theme in an Extension Development Host. Release
 - `images/*.png` are rasterized from the SVGs with resvg by `npm run images`.
 - When colors, opacity or saturation change, the extension writes only the affected icons into `dist/custom-<hash>/` and rewrites the manifest; VS Code reloads it automatically.
 
+## Contributing
+
+Bug reports and icon requests are welcome: [open an issue](https://github.com/mamarizayev-mashrab/filigree-icons/issues/new/choose). Please follow the [Code of Conduct](https://github.com/mamarizayev-mashrab/filigree-icons/blob/main/CODE_OF_CONDUCT.md). See [CONTRIBUTING.md](https://github.com/mamarizayev-mashrab/filigree-icons/blob/main/CONTRIBUTING.md) for how to add an icon, and [SECURITY.md](https://github.com/mamarizayev-mashrab/filigree-icons/blob/main/SECURITY.md) to report a vulnerability privately.
+
 ## License
 
-MIT — see the `LICENSE` file. Logos, symbols and language data come from open sources; see `THIRD_PARTY_NOTICES.md`.
+Filigree Icons is developed and maintained by **Mashrab Mamarizayev**.
+
+- The source code and the icons drawn for this project are released under the [MIT License](https://github.com/mamarizayev-mashrab/filigree-icons/blob/main/LICENSE). Copyright © 2026 Mashrab Mamarizayev.
+- Brand logos are trademarks of their respective owners. They come from open sources (Devicon, Simple Icons, Material Symbols) and are used only to show which technology a file belongs to; this does not imply endorsement. See [THIRD_PARTY_NOTICES.md](https://github.com/mamarizayev-mashrab/filigree-icons/blob/main/THIRD_PARTY_NOTICES.md).
+- The name "Filigree Icons" and the Filigree Icons logo identify this project and are not licensed under MIT: forks must use a different name and logo.

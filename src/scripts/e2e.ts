@@ -24,7 +24,7 @@ const findCode = async (): Promise<string> => {
 };
 
 const root = process.cwd();
-const tmp = mkdtempSync(join(tmpdir(), 'piksel-e2e-'));
+const tmp = mkdtempSync(join(tmpdir(), 'filigree-e2e-'));
 const out = join(tmp, 'result.txt');
 
 const run = spawnSync(
@@ -41,7 +41,7 @@ const run = spawnSync(
     // Ubuntu 24.04 (GitHub runners) blocks the Chromium sandbox via AppArmor; Electron then dies with SIGTRAP
     ...(process.platform === 'linux' ? ['--no-sandbox', '--disable-gpu-sandbox'] : []),
   ],
-  { env: { ...process.env, PIKSEL_E2E_OUT: out }, timeout: 180_000, encoding: 'utf8' }
+  { env: { ...process.env, FILIGREE_E2E_OUT: out }, timeout: 180_000, encoding: 'utf8' }
 );
 
 const result = existsSync(out) ? readFileSync(out, 'utf8') : '';

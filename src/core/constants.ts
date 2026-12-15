@@ -1,4 +1,4 @@
-export const themeId = 'piksel-icon-theme';
+export const themeId = 'filigree-icons';
 
 /** Manifest file name (`*icon-theme.json` gets schema validation in VS Code). */
 export const manifestFileName = `${themeId}.json`;

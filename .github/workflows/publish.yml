@@ -47,13 +47,13 @@ jobs:
       - run: npm test
 
       - name: Package
-        run: npx vsce package --out piksel-icon-theme.vsix
+        run: npx vsce package --out filigree-icons.vsix
 
       - uses: actions/upload-artifact@v7
         with:
           name: release
           path: |
-            piksel-icon-theme.vsix
+            filigree-icons.vsix
             release-notes.md
 
   github-release:
@@ -70,7 +70,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" piksel-icon-theme.vsix \
+          gh release create "$GITHUB_REF_NAME" filigree-icons.vsix \
             --repo "$GITHUB_REPOSITORY" \
             --title "$GITHUB_REF_NAME" \
             --notes-file release-notes.md
@@ -98,7 +98,7 @@ jobs:
           name: release
 
       - name: Publish to VS Marketplace (trusted publishing)
-        run: npx vsce publish --oidc --packagePath piksel-icon-theme.vsix
+        run: npx vsce publish --oidc --packagePath filigree-icons.vsix
 
   openvsx:
     needs: package
@@ -129,7 +129,7 @@ jobs:
           OVSX_PAT: ${{ secrets.OVSX_PAT }}
         run: |
           if [ -n "$OVSX_PAT" ]; then
-            npx ovsx publish piksel-icon-theme.vsix
+            npx ovsx publish filigree-icons.vsix
           else
-            npx ovsx publish piksel-icon-theme.vsix --trusted-publishing
+            npx ovsx publish filigree-icons.vsix --trusted-publishing
           fi

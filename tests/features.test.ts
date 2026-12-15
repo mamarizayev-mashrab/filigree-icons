@@ -173,10 +173,10 @@ describe('images', () => {
     expect(bad).toEqual([]);
   }, 60_000);
 
-  it('PNGs in images/ exist and icon.png is 128×128', () => {
+  it('PNGs in images/ exist and icon.png is 256×256 (from the official logo)', () => {
     const icon = readFileSync('images/icon.png');
-    expect(icon.readUInt32BE(16)).toBe(128);
-    expect(icon.readUInt32BE(20)).toBe(128);
+    expect(icon.readUInt32BE(16)).toBe(256);
+    expect(icon.readUInt32BE(20)).toBe(256);
     expect(readFileSync('images/preview.png').length).toBeGreaterThan(1000);
   });
 });

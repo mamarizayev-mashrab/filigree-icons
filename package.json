@@ -1,18 +1,22 @@
 {
-  "name": "piksel-icon-theme",
-  "displayName": "Piksel Icon Theme",
-  "description": "Clean, flat file and folder icons for every language GitHub knows, readable on dark and light themes",
-  "version": "0.4.0",
+  "name": "filigree-icons",
+  "displayName": "Filigree Icons",
+  "description": "File and folder icons for every language GitHub knows: full-color logos, 14 framework packs, crisp at 16 px on dark and light themes",
+  "version": "1.0.0",
   "publisher": "mamarizayev-mashrab",
+  "author": {
+    "name": "Mashrab Mamarizayev",
+    "url": "https://github.com/mamarizayev-mashrab"
+  },
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/mamarizayev-mashrab/piksel-icon-theme.git"
+    "url": "https://github.com/mamarizayev-mashrab/filigree-icons.git"
   },
   "bugs": {
-    "url": "https://github.com/mamarizayev-mashrab/piksel-icon-theme/issues"
+    "url": "https://github.com/mamarizayev-mashrab/filigree-icons/issues"
   },
-  "homepage": "https://github.com/mamarizayev-mashrab/piksel-icon-theme#readme",
+  "homepage": "https://github.com/mamarizayev-mashrab/filigree-icons#readme",
   "type": "module",
   "private": true,
   "engines": {
@@ -24,16 +28,22 @@
   "pricing": "Free",
   "keywords": [
     "icons",
-    "icon-theme",
-    "file-icons",
-    "folder-icons",
-    "material",
-    "vscode-icons",
+    "icon theme",
+    "file icons",
+    "folder icons",
+    "logos",
     "languages",
+    "frameworks",
+    "dark",
+    "light",
     "react",
     "angular",
     "vue",
-    "nestjs"
+    "nextjs",
+    "svelte",
+    "django",
+    "laravel",
+    "flutter"
   ],
   "extensionKind": [
     "ui",
@@ -52,85 +62,85 @@
   "contributes": {
     "iconThemes": [
       {
-        "id": "piksel-icon-theme",
-        "label": "Piksel Icon Theme",
-        "path": "./dist/piksel-icon-theme.json",
+        "id": "filigree-icons",
+        "label": "Filigree Icons",
+        "path": "./dist/filigree-icons.json",
         "_watch": true
       }
     ],
     "commands": [
       {
-        "command": "piksel-icon-theme.activateIcons",
+        "command": "filigree-icons.activateIcons",
         "title": "Activate Icon Theme",
-        "category": "Piksel Icons",
+        "category": "Filigree Icons",
         "enablement": "!isWeb"
       },
       {
-        "command": "piksel-icon-theme.changeFolderTheme",
+        "command": "filigree-icons.changeFolderTheme",
         "title": "Change Folder Theme",
-        "category": "Piksel Icons",
+        "category": "Filigree Icons",
         "enablement": "!isWeb"
       },
       {
-        "command": "piksel-icon-theme.changeFolderColor",
+        "command": "filigree-icons.changeFolderColor",
         "title": "Change Folder Color",
-        "category": "Piksel Icons",
+        "category": "Filigree Icons",
         "enablement": "!isWeb"
       },
       {
-        "command": "piksel-icon-theme.changeRootFolderColor",
+        "command": "filigree-icons.changeRootFolderColor",
         "title": "Change Root Folder Color",
-        "category": "Piksel Icons",
+        "category": "Filigree Icons",
         "enablement": "!isWeb"
       },
       {
-        "command": "piksel-icon-theme.changeFileColor",
+        "command": "filigree-icons.changeFileColor",
         "title": "Change Default File Color",
-        "category": "Piksel Icons",
+        "category": "Filigree Icons",
         "enablement": "!isWeb"
       },
       {
-        "command": "piksel-icon-theme.changeOpacity",
+        "command": "filigree-icons.changeOpacity",
         "title": "Change Opacity",
-        "category": "Piksel Icons",
+        "category": "Filigree Icons",
         "enablement": "!isWeb"
       },
       {
-        "command": "piksel-icon-theme.changeSaturation",
+        "command": "filigree-icons.changeSaturation",
         "title": "Change Saturation",
-        "category": "Piksel Icons",
+        "category": "Filigree Icons",
         "enablement": "!isWeb"
       },
       {
-        "command": "piksel-icon-theme.toggleGrayscale",
+        "command": "filigree-icons.toggleGrayscale",
         "title": "Toggle Grayscale",
-        "category": "Piksel Icons",
+        "category": "Filigree Icons",
         "enablement": "!isWeb"
       },
       {
-        "command": "piksel-icon-theme.toggleExplorerArrows",
+        "command": "filigree-icons.toggleExplorerArrows",
         "title": "Toggle Explorer Arrows",
-        "category": "Piksel Icons",
+        "category": "Filigree Icons",
         "enablement": "!isWeb"
       },
       {
-        "command": "piksel-icon-theme.changeIconPacks",
+        "command": "filigree-icons.changeIconPacks",
         "title": "Choose Icon Packs",
-        "category": "Piksel Icons",
+        "category": "Filigree Icons",
         "enablement": "!isWeb"
       },
       {
-        "command": "piksel-icon-theme.restoreDefaultConfig",
+        "command": "filigree-icons.restoreDefaultConfig",
         "title": "Restore Default Settings",
-        "category": "Piksel Icons",
+        "category": "Filigree Icons",
         "enablement": "!isWeb"
       }
     ],
     "configuration": {
       "type": "object",
-      "title": "Piksel Icon Theme",
+      "title": "Filigree Icons",
       "properties": {
-        "piksel-icon-theme.folders.theme": {
+        "filigree-icons.folders.theme": {
           "type": "string",
           "default": "specific",
           "enum": [
@@ -145,28 +155,28 @@
           ],
           "description": "Folder icon style."
         },
-        "piksel-icon-theme.folders.color": {
+        "filigree-icons.folders.color": {
           "type": "string",
           "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$",
           "format": "color-hex",
           "default": "#90a4ae",
           "description": "Color of the default folder icon."
         },
-        "piksel-icon-theme.rootFolders.color": {
+        "filigree-icons.rootFolders.color": {
           "type": "string",
           "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$",
           "format": "color-hex",
           "default": "#78909c",
           "description": "Color of the workspace root folder icon."
         },
-        "piksel-icon-theme.files.color": {
+        "filigree-icons.files.color": {
           "type": "string",
           "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$",
           "format": "color-hex",
           "default": "#90a4ae",
           "description": "Color of the default file icon."
         },
-        "piksel-icon-theme.files.associations": {
+        "filigree-icons.files.associations": {
           "type": "object",
           "default": {},
           "additionalProperties": {
@@ -174,7 +184,7 @@
           },
           "markdownDescription": "Assign icons to files. Key: a file name (`build.config`) or an extension pattern (`*.mdx`). Value: an icon name, e.g. `{ \"*.mdx\": \"markdown\", \"Makefile\": \"settings\" }`."
         },
-        "piksel-icon-theme.folders.associations": {
+        "filigree-icons.folders.associations": {
           "type": "object",
           "default": {},
           "additionalProperties": {
@@ -182,7 +192,7 @@
           },
           "markdownDescription": "Assign icons to folders. Key: folder name. Value: folder icon name without the `folder-` prefix, e.g. `{ \"packages\": \"node\", \"backend\": \"server\" }`."
         },
-        "piksel-icon-theme.languages.associations": {
+        "filigree-icons.languages.associations": {
           "type": "object",
           "default": {},
           "additionalProperties": {
@@ -190,7 +200,7 @@
           },
           "markdownDescription": "Assign icons to language IDs, e.g. `{ \"jsonc\": \"settings\" }`."
         },
-        "piksel-icon-theme.files.customClones": {
+        "filigree-icons.files.customClones": {
           "type": "array",
           "default": [],
           "items": {
@@ -233,7 +243,7 @@
           },
           "markdownDescription": "Create new file icons by recoloring existing ones. The new icon is available as `clone-<name>`, e.g. `[{ \"name\": \"report\", \"base\": \"pdf\", \"color\": \"#43a047\", \"fileExtensions\": [\"report.pdf\"] }]`."
         },
-        "piksel-icon-theme.folders.customClones": {
+        "filigree-icons.folders.customClones": {
           "type": "array",
           "default": [],
           "items": {
@@ -271,7 +281,7 @@
           },
           "markdownDescription": "Create new folder icons by recoloring existing ones. The new icon is available as `clone-<name>`, e.g. `[{ \"name\": \"infra\", \"base\": \"server\", \"color\": \"#ff7043\", \"folderNames\": [\"infra\", \"terraform\"] }]`."
         },
-        "piksel-icon-theme.activeIconPacks": {
+        "filigree-icons.activeIconPacks": {
           "type": "array",
           "default": [],
           "uniqueItems": true,
@@ -296,21 +306,21 @@
           },
           "markdownDescription": "Framework icon packs. Their icons override the defaults, e.g. `components` gets a React icon when `react` is enabled."
         },
-        "piksel-icon-theme.opacity": {
+        "filigree-icons.opacity": {
           "type": "number",
           "default": 1,
           "minimum": 0,
           "maximum": 1,
           "description": "Icon opacity (0–1)."
         },
-        "piksel-icon-theme.saturation": {
+        "filigree-icons.saturation": {
           "type": "number",
           "default": 1,
           "minimum": 0,
           "maximum": 1,
           "description": "Icon color saturation (0 = grayscale, 1 = full color)."
         },
-        "piksel-icon-theme.hidesExplorerArrows": {
+        "filigree-icons.hidesExplorerArrows": {
           "type": "boolean",
           "default": false,
           "description": "Hide the arrows next to folders in the Explorer."
@@ -353,5 +363,6 @@
   "galleryBanner": {
     "color": "#1e1e1e",
     "theme": "dark"
-  }
+  },
+  "qna": "marketplace"
 }

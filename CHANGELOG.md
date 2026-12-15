@@ -1,7 +1,11 @@
 # Changelog
 
-## 0.4.0
+## 1.0.0
 
+First public release.
+
+- New name: **Filigree Icons** (was Piksel Icon Theme), with a new official logo. Settings moved from `piksel-icon-theme.*` to `filigree-icons.*`.
+- Contribution guide, security policy and issue forms.
 - Full-color logos (Devicon) for 220+ popular languages and tools: Python, Java, Go, Kotlin, Docker, Vite, Firebase, Kubernetes and more. Colors too dark for dark themes are lightened automatically; the original colors are used on light themes.
 - 10 new icon packs: Next.js, Nuxt, SvelteKit, Astro, Django, Rails, Laravel, Spring, Flutter, Redux (14 in all). Pack icons for each framework's file roles (pages, layouts, routes, middleware, models, migrations, ...).
 - Redux icons are also part of the React pack.
@@ -26,7 +30,7 @@
 
 - Settings: folder theme (`specific` / `classic` / `none`), folder, root folder and file colors, opacity, saturation, hide Explorer arrows.
 - File, folder and language associations.
-- 10 commands (Command Palette → "Piksel Icons").
+- 10 commands (Command Palette → "Filigree Icons").
 - Changes apply instantly: icons are re-rendered and the theme reloads without restarting VS Code.
 
 ## 0.0.1

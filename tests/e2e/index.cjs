@@ -4,8 +4,8 @@ const vscode = require('vscode');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const ID = 'mamarizayev-mashrab.piksel-icon-theme';
-const SECTION = 'piksel-icon-theme';
+const ID = 'mamarizayev-mashrab.filigree-icons';
+const SECTION = 'filigree-icons';
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -24,14 +24,14 @@ exports.run = async function run() {
   try {
     await steps();
   } catch (error) {
-    if (process.env.PIKSEL_E2E_OUT) fs.appendFileSync(process.env.PIKSEL_E2E_OUT, `✖ ${error && error.message}\n`, "utf8");
+    if (process.env.FILIGREE_E2E_OUT) fs.appendFileSync(process.env.FILIGREE_E2E_OUT, `✖ ${error && error.message}\n`, "utf8");
     throw error;
   }
 };
 
 async function steps() {
   const ok = (name) => {
-    if (process.env.PIKSEL_E2E_OUT) fs.appendFileSync(process.env.PIKSEL_E2E_OUT, `✔ ${name}\n`, 'utf8');
+    if (process.env.FILIGREE_E2E_OUT) fs.appendFileSync(process.env.FILIGREE_E2E_OUT, `✔ ${name}\n`, 'utf8');
   };
   const ext = vscode.extensions.getExtension(ID);
   if (!ext) throw new Error('Extension not found');
@@ -39,7 +39,7 @@ async function steps() {
   ok('extension activated');
 
   const dist = path.join(ext.extensionPath, 'dist');
-  const manifestPath = path.join(dist, 'piksel-icon-theme.json');
+  const manifestPath = path.join(dist, 'filigree-icons.json');
   const manifest = () => JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
   const cfg = () => vscode.workspace.getConfiguration(SECTION);
   const G = vscode.ConfigurationTarget.Global;
@@ -106,8 +106,8 @@ async function steps() {
   // 8. Activate the theme
   await vscode.commands.executeCommand(`${SECTION}.activateIcons`);
   await waitFor(
-    () => vscode.workspace.getConfiguration('workbench').get('iconTheme') === 'piksel-icon-theme',
+    () => vscode.workspace.getConfiguration('workbench').get('iconTheme') === 'filigree-icons',
     'iconTheme'
   );
-  ok('activateIcons → workbench.iconTheme = piksel-icon-theme');
+  ok('activateIcons → workbench.iconTheme = filigree-icons');
 }

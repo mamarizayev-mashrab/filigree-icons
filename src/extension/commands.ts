@@ -131,7 +131,7 @@ const handlers: Record<string, () => Promise<unknown>> = {
   restoreDefaultConfig: async () => {
     const reset = 'Reset';
     const answer = await window.showWarningMessage(
-      'Reset all Piksel Icon Theme settings to defaults?',
+      'Reset all Filigree Icons settings to defaults?',
       { modal: true },
       reset
     );
@@ -148,7 +148,7 @@ export const registerCommands = (): Disposable[] =>
       try {
         await run();
       } catch (error) {
-        window.showErrorMessage(`Piksel Icon Theme: ${error instanceof Error ? error.message : String(error)}`);
+        window.showErrorMessage(`Filigree Icons: ${error instanceof Error ? error.message : String(error)}`);
       }
     })
   );
