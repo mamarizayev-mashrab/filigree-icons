@@ -52,6 +52,10 @@ describe('normalizeConfig', () => {
     }
   });
 
+  it('the browser entry does not suggest icon packs (they cannot be applied there)', () => {
+    expect(readFileSync('src/extension/web.ts', 'utf8')).not.toMatch(/suggestIconPacks|detectProject/);
+  });
+
   it('package.json engine supports rootFolderNames (VS Code 1.84)', () => {
     const [major, minor] = pkg.engines.vscode.replace(/^[~^]/, '').split('.').map(Number);
     expect(major > 1 || minor >= 84).toBe(true);

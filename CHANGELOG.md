@@ -7,7 +7,7 @@
 - When two enabled packs claim the same name, a fixed rule decides: the framework beats the one it builds on (Next.js over React, Nuxt over Vue, Redux over React), whatever order the packs are listed in.
 - Several windows starting at once no longer break each other's custom icons: a window no longer deletes an icon folder another window is still writing, and two windows building the same folder both succeed.
 - Restore Default Settings also clears the workspace value of `filigree-icons.projectDetection`.
-- Activate Icon Theme also works in the browser (vscode.dev, github.dev).
+- In the browser (vscode.dev, github.dev): Activate Icon Theme works, and the icon pack suggestion is no longer shown, since packs only apply in desktop VS Code. Tested on vscode.dev.
 - The rating request counts windows opened within an hour of each other as one session.
 - Requires VS Code 1.84 or later (root folder icons need it).
 

@@ -94,7 +94,7 @@ When you open a project, Filigree Icons looks at its root files (`package.json`,
 
 ### In the browser
 
-Filigree Icons also works on [vscode.dev](https://vscode.dev) and [github.dev](https://github.dev) with its default look and project detection. Colors, clones, associations and icon packs need desktop VS Code, which re-renders the theme.
+Filigree Icons also works on [vscode.dev](https://vscode.dev) and [github.dev](https://github.dev) with its default look. Colors, clones, associations and icon packs need desktop VS Code, which re-renders the theme. Project detection, which suggests icon packs, also runs only there.
 
 ### Icon packs
 

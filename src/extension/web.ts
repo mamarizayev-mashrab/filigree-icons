@@ -1,11 +1,11 @@
 /**
  * Entry point in the browser (vscode.dev, github.dev). The extension folder is read-only there,
  * so the theme shows the shipped icons with the default settings; colors, clones, associations and
- * packs need desktop VS Code, which re-renders the theme. Project detection works in both.
+ * packs need desktop VS Code, which re-renders the theme. For the same reason project detection
+ * does not run here: it would offer icon packs that cannot be applied in the browser.
  */
-import { type ExtensionContext, ExtensionMode, window, workspace } from 'vscode';
+import { type ExtensionContext, window, workspace } from 'vscode';
 import { registerCommands } from './commands';
-import { suggestIconPacks } from './detectProject';
 import { activateTheme, isThemeActive, section } from './settings';
 
 const WELCOME_KEY = 'welcomeShown';
@@ -31,8 +31,6 @@ export const activate = (context: ExtensionContext) => {
     void window
       .showInformationMessage('Filigree Icons is installed. Activate it as your file icon theme?', activate)
       .then((answer) => (answer === activate ? activateTheme() : undefined));
-  } else if (isThemeActive() && context.extensionMode !== ExtensionMode.Test) {
-    void suggestIconPacks(context);
   }
 };
 

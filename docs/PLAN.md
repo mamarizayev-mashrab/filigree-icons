@@ -94,12 +94,12 @@ Extinsion/
 - [ ] Create a Marketplace publisher → upload v1 manually
 - [ ] Open VSX: account, agreement, namespace, v1 with a token
 - [x] GitHub Actions release workflow: `vsce publish --oidc` + Open VSX trusted publishing (`publish.yml`, see [PUBLISHING.md](./PUBLISHING.md))
-- [ ] First tag `v0.2.0` → GitHub Release with the `.vsix`
+- [x] First release tag (`v1.0.0`) → GitHub Release with the `.vsix`
 
 ### Phase 5: growth
 
 - [ ] Grow the icon count into the hundreds
-- [ ] Web (vscode.dev) support
+- [x] Web (vscode.dev) support
 - [ ] (optional) Product icon theme, npm package
 
 ## 3. Icon source: options
