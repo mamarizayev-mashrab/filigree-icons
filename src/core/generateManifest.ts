@@ -17,7 +17,7 @@ import {
   rootFolderIcon,
 } from './constants';
 import { defaultIconSet, type IconSet } from './icons';
-import type { FileIcon, FolderIcon, IconPack, Manifest, ManifestMaps } from './models';
+import { type FileIcon, type FolderIcon, type IconPack, iconPacks, type Manifest, type ManifestMaps } from './models';
 import { expandPatterns } from './patterns';
 
 export { defaultIconSet, type IconSet };
@@ -74,10 +74,19 @@ export const folderIconName = (value: string): string => {
 const isActive = (icon: { enabledFor?: IconPack[] }, packs: IconPack[]) =>
   !icon.enabledFor || icon.enabledFor.some((p) => packs.includes(p));
 
-/** Regular icons first, pack icons after — so packs override the defaults. */
+/**
+ * Precedence of an active pack icon: the position in `iconPacks` of the latest active pack it
+ * belongs to. When two enabled packs claim the same name, the later pack wins, so a framework
+ * beats the one it builds on (Next.js over React, Nuxt over Vue, Redux over React).
+ */
+const packRank = (icon: { enabledFor?: IconPack[] }, packs: IconPack[]) =>
+  Math.max(...(icon.enabledFor ?? []).filter((p) => packs.includes(p)).map((p) => iconPacks.indexOf(p)));
+
+/** Regular icons first, then pack icons by `packRank`: packs override the defaults and each other. */
 const ordered = <T extends { enabledFor?: IconPack[] }>(icons: T[], packs: IconPack[]): T[] => [
   ...icons.filter((i) => !i.enabledFor),
-  ...icons.filter((i) => i.enabledFor && isActive(i, packs)),
+  // Array.prototype.sort is stable: within one pack, the catalog order is kept
+  ...icons.filter((i) => i.enabledFor && isActive(i, packs)).sort((a, b) => packRank(a, packs) - packRank(b, packs)),
 ];
 
 const fileIconNameSet = (icons: IconSet) => new Set([defaultFileIcon, ...icons.files.map((i) => i.name)]);

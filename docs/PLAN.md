@@ -34,7 +34,7 @@ Extinsion/
 
 > Note: the latest `typescript` on npm is 7.0.2 (native compiler). Material type-checks with TS 7 and aliases TS 6 for tools that need the old JS API. If we only use esbuild, vitest and Biome, TS 7 should be enough. We will verify this while building the skeleton.
 
-> We set `engines.vscode` lower (e.g. `^1.80.0`) so the theme also works in VS Code forks like Cursor and Windsurf. The `@types/vscode` version must not be higher than `engines`.
+> We set `engines.vscode` as low as the features allow (`^1.84.0`, needed for `rootFolderNames`) so the theme also works in VS Code forks like Cursor and Windsurf. The `@types/vscode` version must not be higher than `engines`.
 
 ## 2. Phases
 

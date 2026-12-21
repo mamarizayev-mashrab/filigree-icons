@@ -2,7 +2,9 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { Resvg } from '@resvg/resvg-js';
 import { describe, expect, it } from 'vitest';
 import { normalizeConfig, svgOptions } from '../src/core/config';
-import { findConfigProblems, generateManifest } from '../src/core/generateManifest';
+import { fileNamesOf, findConfigProblems, generateManifest } from '../src/core/generateManifest';
+import { packFiles, packFolders } from '../src/core/icons/packs';
+import { type IconPack, iconPacks } from '../src/core/models';
 import { expandPattern } from '../src/core/patterns';
 import { customizeIcons } from '../src/runtime/customize';
 import { buildIcons } from '../src/vector/buildIcons';
@@ -72,6 +74,53 @@ describe('icon packs', () => {
     expect(withPacks(['angular']).fileExtensions['service.ts']).toBe('service');
     expect(withPacks(['nest']).fileExtensions['service.ts']).toBe('service');
     expect(withPacks(['nest']).fileExtensions['controller.ts']).toBe('nest-controller');
+  });
+
+  it('two enabled packs claiming a name: the later pack in iconPacks wins, whatever the catalog order', () => {
+    // Frameworks beat the ones they build on
+    expect(withPacks(['react', 'next']).folderNames['app']).toBe(withPacks(['next']).folderNames['app']);
+    expect(withPacks(['vue', 'nuxt']).folderNames['components']).toBe(withPacks(['nuxt']).folderNames['components']);
+    expect(withPacks(['vue', 'nuxt']).fileNames['app.vue']).toBe(withPacks(['nuxt']).fileNames['app.vue']);
+    expect(withPacks(['vue', 'redux']).fileExtensions['store.ts']).toBe('redux-store');
+    // The order the packs are listed in the setting does not matter
+    expect(withPacks(['nuxt', 'vue'])).toEqual(withPacks(['vue', 'nuxt']));
+    expect(withPacks(['redux', 'vue'])).toEqual(withPacks(['vue', 'redux']));
+  });
+
+  it('every conflict between packs is decided by iconPacks order', () => {
+    const m = withPacks([...iconPacks]);
+    const claims = new Map<string, { pack: number; icon: string }[]>();
+    const claim = (key: string, icon: string, packs: IconPack[] = []) => {
+      const pack = Math.max(...packs.map((p) => iconPacks.indexOf(p)));
+      claims.set(key, [...(claims.get(key) ?? []), { pack, icon }]);
+    };
+    for (const icon of packFiles) {
+      for (const ext of icon.fileExtensions ?? []) claim(`ext:${ext.toLowerCase()}`, icon.name, icon.enabledFor);
+      for (const name of fileNamesOf(icon)) claim(`name:${name.toLowerCase()}`, icon.name, icon.enabledFor);
+    }
+    for (const icon of packFolders) {
+      for (const name of icon.folderNames) claim(`folder:${name.toLowerCase()}`, icon.name, icon.enabledFor);
+    }
+    const actual = (key: string) => {
+      const [kind, name] = [key.slice(0, key.indexOf(':')), key.slice(key.indexOf(':') + 1)];
+      return kind === 'ext' ? m.fileExtensions[name] : kind === 'name' ? m.fileNames[name] : m.folderNames[name];
+    };
+    let conflicts = 0;
+    for (const [key, list] of claims) {
+      if (new Set(list.map((c) => c.icon)).size < 2) continue;
+      conflicts++;
+      const top = Math.max(...list.map((c) => c.pack));
+      const winners = list.filter((c) => c.pack === top).map((c) => c.icon);
+      expect(winners, key).toContain(actual(key));
+    }
+    expect(conflicts).toBeGreaterThan(0);
+  });
+
+  it('the README pack table lists the packs in precedence order', () => {
+    const readme = readFileSync('README.md', 'utf8');
+    const table = readme.slice(readme.indexOf('| Pack | Files | Folders |'));
+    const rows = [...table.matchAll(/^\| `([a-z]+)` \|/gm)].map((m) => m[1]);
+    expect(rows).toEqual([...iconPacks]);
   });
 
   it('unknown pack names are ignored', () => {

@@ -1,4 +1,4 @@
-import { cpSync, existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, utimesSync, writeFileSync } from 'node:fs';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -73,6 +73,32 @@ describe('writeTheme', { timeout: 30_000 }, () => {
     const m = readManifest();
     expect(m.fileExtensions['rep']).toBe('clone-report');
     expect(existsSync(join(root, 'dist', m.iconDefinitions['clone-report'].iconPath))).toBe(true);
+  });
+
+  it('temp folders another window may still be writing are kept; stale ones (a crashed window) are removed', async () => {
+    const dist = join(root, 'dist');
+    mkdirSync(dist, { recursive: true });
+    const fresh = 'custom-11111111.tmp-4242-abcd0123';
+    const stale = 'custom-22222222.tmp-4242-abcd0123';
+    const staleUser = 'user-33333333.tmp-4243-abcd0123';
+    for (const d of [fresh, stale, staleUser]) mkdirSync(join(dist, d));
+    const old = new Date(Date.now() - 60 * 60 * 1000);
+    utimesSync(join(dist, stale), old, old);
+    utimesSync(join(dist, staleUser), old, old);
+    await writeTheme(root, normalizeConfig({}));
+    expect(existsSync(join(dist, fresh))).toBe(true);
+    expect(existsSync(join(dist, stale))).toBe(false);
+    expect(existsSync(join(dist, staleUser))).toBe(false);
+  });
+
+  it('two windows writing the same custom folder at once both succeed', async () => {
+    const config = normalizeConfig({ 'folders.color': '#26a69a' });
+    const results = await Promise.all([writeTheme(root, config), writeTheme(root, config)]);
+    expect(results[0].iconBase).toBe(results[1].iconBase);
+    expect(customDirs()).toHaveLength(1);
+    for (const def of Object.values(readManifest().iconDefinitions)) {
+      expect(existsSync(join(root, 'dist', def.iconPath)), def.iconPath).toBe(true);
+    }
   });
 
   it("the user's own SVG files become icons: files, folders (with open state) and root folders", async () => {

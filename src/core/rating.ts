@@ -23,6 +23,18 @@ export const shouldAskForRating = (state: RatingState, now: number, themeActive:
   now - state.firstUseAt >= RATING_MIN_DAYS * DAY &&
   state.sessions >= RATING_MIN_SESSIONS;
 
+/** Activations closer together than this are one session (several windows opened at once). */
+export const SESSION_GAP_MS = 60 * 60 * 1000;
+
+/**
+ * Session count after an activation at `now`. Every VS Code window activates the extension, so
+ * activations within `SESSION_GAP_MS` of the last counted one do not count again.
+ */
+export const countSession = (sessions: number, lastSessionAt: number | undefined, now: number) =>
+  lastSessionAt !== undefined && now - lastSessionAt >= 0 && now - lastSessionAt < SESSION_GAP_MS
+    ? { sessions, counted: false }
+    : { sessions: sessions + 1, counted: true };
+
 export const EXTENSION_ID = 'mamarizayev-mashrab.filigree-icons';
 
 /**

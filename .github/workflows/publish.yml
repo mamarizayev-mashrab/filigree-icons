@@ -46,6 +46,9 @@ jobs:
       - run: npm run build
       - run: npm test
 
+      - name: End-to-end test in VS Code
+        run: xvfb-run -a npx tsx src/scripts/e2e.ts
+
       - name: Package
         run: npx vsce package --out filigree-icons.vsix
 

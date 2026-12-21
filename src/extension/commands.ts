@@ -2,7 +2,7 @@ import { commands, type Disposable, window } from 'vscode';
 import { configKeys, type FolderTheme, folderThemes, getDefaultConfig, isHexColor, normalizeHex } from '../core/config';
 import { themeId } from '../core/constants';
 import { iconPacks } from '../core/models';
-import { activateTheme, readConfig, updateSetting } from './settings';
+import { activateTheme, readConfig, resetSetting, updateSetting } from './settings';
 
 /** Quick-pick colors (Material Design palette). */
 const presetColors = (): { label: string; hex: string }[] => [
@@ -136,7 +136,7 @@ const handlers: Record<string, () => Promise<unknown>> = {
       reset
     );
     if (answer !== reset) return;
-    for (const key of configKeys) await updateSetting(key, undefined);
+    for (const key of configKeys) await resetSetting(key);
   },
 };
 

@@ -114,6 +114,30 @@ describe('generateManifest', () => {
     expect(manifest.languageIds['typescript']).toBe('typescript');
   });
 
+  it('wherever a Linguist language and a hand-made icon claim the same name, the hand-made icon wins', () => {
+    const generatedNames = new Set(
+      JSON.parse(readFileSync('src/core/icons/languages.generated.json', 'utf8')).icons.map((i: { name: string }) => i.name),
+    );
+    const handMade = defaultIconSet.files.filter((i) => !i.enabledFor && !generatedNames.has(i.name));
+    const generated = defaultIconSet.files.filter((i) => generatedNames.has(i.name));
+    const generatedExts = new Set(generated.flatMap((i) => (i.fileExtensions ?? []).map((e) => e.toLowerCase())));
+    const generatedFiles = new Set(generated.flatMap((i) => fileNamesOf(i).map((n) => n.toLowerCase())));
+    let shared = 0;
+    for (const icon of handMade) {
+      for (const ext of (icon.fileExtensions ?? []).map((e) => e.toLowerCase())) {
+        if (!generatedExts.has(ext)) continue;
+        shared++;
+        expect(manifest.fileExtensions[ext], `*.${ext}`).toBe(icon.name);
+      }
+      for (const name of fileNamesOf(icon).map((n) => n.toLowerCase())) {
+        if (!generatedFiles.has(name)) continue;
+        shared++;
+        expect(manifest.fileNames[name], name).toBe(icon.name);
+      }
+    }
+    expect(shared).toBeGreaterThan(0);
+  });
+
   it('multi-dot extensions get their own icon', () => {
     expect(manifest.fileExtensions['d.ts']).toBe('typescript-def');
     expect(manifest.fileExtensions['spec.ts']).toBe('test');

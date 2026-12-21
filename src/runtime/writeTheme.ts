@@ -6,8 +6,9 @@
  *   so VS Code shows the new icons instead of stale cached ones.
  * - The manifest is only written when it changed; thanks to `_watch: true` VS Code reloads it itself.
  */
+import { randomBytes } from 'node:crypto';
 import { existsSync } from 'node:fs';
-import { mkdir, readdir, readFile, rename, rm, writeFile } from 'node:fs/promises';
+import { mkdir, readdir, readFile, rename, rm, stat, writeFile } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { isAbsolute, join } from 'node:path';
 import { type Config, hash, isDefaultSvgOptions, isSvgPath, svgOptions, userIconName } from '../core/config';
@@ -86,6 +87,42 @@ const eachLimited = async <T>(items: T[], limit: number, task: (item: T) => Prom
   await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker));
 };
 
+const TMP_MARKER = '.tmp-';
+/** A temp folder older than this belongs to a window that crashed mid-write: safe to remove. */
+const STALE_TMP_MS = 10 * 60 * 1000;
+
+/**
+ * Creates `target` with the files `fill` writes, atomically: written into a temp folder first, then
+ * renamed, so no half-written folder is ever visible. Several windows may build the same folder at
+ * once; when another one wins the rename, its (identical, content-addressed) folder is kept.
+ */
+const writeDirAtomically = async (target: string, fill: (dir: string) => Promise<void>) => {
+  if (existsSync(target)) return;
+  const tmp = `${target}${TMP_MARKER}${process.pid}-${randomBytes(4).toString('hex')}`;
+  await mkdir(tmp, { recursive: true });
+  try {
+    await fill(tmp);
+    await rename(tmp, target);
+  } catch (error) {
+    await rm(tmp, { recursive: true, force: true });
+    if (!existsSync(target)) throw error;
+  }
+};
+
+/**
+ * Whether a `dist/` entry is an old icons folder to delete. Temp folders may still be written by
+ * another window (or another write in this one), so only stale ones go.
+ */
+const isObsolete = async (distDir: string, entry: string, keep: (string | undefined)[]): Promise<boolean> => {
+  if (!entry.startsWith(CUSTOM_PREFIX) && !entry.startsWith(USER_PREFIX)) return false;
+  if (!entry.includes(TMP_MARKER)) return !keep.includes(entry);
+  try {
+    return Date.now() - (await stat(join(distDir, entry))).mtimeMs > STALE_TMP_MS;
+  } catch {
+    return false;
+  }
+};
+
 /** All shipped icons: name → SVG. */
 const readIcons = async (dir: string): Promise<Map<string, string>> => {
   const icons = new Map<string, string>();
@@ -109,17 +146,12 @@ export const writeTheme = async (extensionRoot: string, config: Config): Promise
     keepDir = `${CUSTOM_PREFIX}${hash(JSON.stringify(options))}`;
     iconBase = `./${keepDir}/`;
     const target = join(distDir, keepDir);
-    if (!existsSync(target)) {
-      // Write to a temp folder first, then rename: no half-written folder is ever visible
-      const tmp = `${target}.tmp-${process.pid}`;
-      await rm(tmp, { recursive: true, force: true });
-      await mkdir(tmp, { recursive: true });
+    await writeDirAtomically(target, async (tmp) => {
       // Only icons that differ from the shipped ones are written; the rest stay in icons/
       const shipped = await readIcons(join(extensionRoot, 'icons'));
       const changed = [...customizeIcons(shipped, options)].filter(([name, svg]) => shipped.get(name) !== svg);
       await eachLimited(changed, 64, ([name, svg]) => writeFile(join(tmp, `${name}.svg`), svg + '\n', 'utf8'));
-      await rename(tmp, target);
-    }
+    });
     customIcons = new Set((await readdir(target)).map((f) => f.replace(/\.svg$/, '')));
   }
 
@@ -130,14 +162,9 @@ export const writeTheme = async (extensionRoot: string, config: Config): Promise
   let userDir: string | undefined;
   if (userIcons.size) {
     userDir = `${USER_PREFIX}${hash(JSON.stringify([...userIcons].sort()))}`;
-    const target = join(distDir, userDir);
-    if (!existsSync(target)) {
-      const tmp = `${target}.tmp-${process.pid}`;
-      await rm(tmp, { recursive: true, force: true });
-      await mkdir(tmp, { recursive: true });
+    await writeDirAtomically(join(distDir, userDir), async (tmp) => {
       for (const [name, svg] of userIcons) await writeFile(join(tmp, `${name}.svg`), svg + '\n', 'utf8');
-      await rename(tmp, target);
-    }
+    });
   }
 
   const names = (await readdir(join(extensionRoot, 'icons'))).map((f) => f.replace(/\.svg$/, ''));
@@ -160,7 +187,7 @@ export const writeTheme = async (extensionRoot: string, config: Config): Promise
 
   // Remove old custom folders only AFTER the manifest has been updated
   for (const entry of await readdir(distDir)) {
-    if ((entry.startsWith(CUSTOM_PREFIX) && entry !== keepDir) || (entry.startsWith(USER_PREFIX) && entry !== userDir)) {
+    if (await isObsolete(distDir, entry, [keepDir, userDir])) {
       await rm(join(distDir, entry), { recursive: true, force: true });
     }
   }

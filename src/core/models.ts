@@ -1,6 +1,10 @@
 import type { FileNamePattern } from './patterns';
 
-/** Framework packs: their icons only apply when the pack is enabled. */
+/**
+ * Framework packs: their icons only apply when the pack is enabled. The order is the precedence:
+ * when two enabled packs claim the same name, the later one wins (keep frameworks after the ones
+ * they build on).
+ */
 export const iconPacks = [
   'angular',
   'nest',

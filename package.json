@@ -2,7 +2,7 @@
   "name": "filigree-icons",
   "displayName": "Filigree Icons",
   "description": "File and folder icons for every language GitHub knows: flat Material-style colors, 14 framework packs, crisp at 16 px on dark and light themes",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "publisher": "mamarizayev-mashrab",
   "author": {
     "name": "Mashrab Mamarizayev",
@@ -20,7 +20,7 @@
   "type": "module",
   "private": true,
   "engines": {
-    "vscode": "^1.80.0"
+    "vscode": "^1.84.0"
   },
   "categories": [
     "Themes"
@@ -73,8 +73,7 @@
       {
         "command": "filigree-icons.activateIcons",
         "title": "Activate Icon Theme",
-        "category": "Filigree Icons",
-        "enablement": "!isWeb"
+        "category": "Filigree Icons"
       },
       {
         "command": "filigree-icons.changeFolderTheme",
@@ -143,6 +142,7 @@
       "properties": {
         "filigree-icons.folders.theme": {
           "type": "string",
+          "scope": "application",
           "default": "specific",
           "enum": [
             "specific",
@@ -158,6 +158,7 @@
         },
         "filigree-icons.folders.color": {
           "type": "string",
+          "scope": "application",
           "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$",
           "format": "color-hex",
           "default": "#90a4ae",
@@ -165,6 +166,7 @@
         },
         "filigree-icons.rootFolders.color": {
           "type": "string",
+          "scope": "application",
           "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$",
           "format": "color-hex",
           "default": "#78909c",
@@ -172,6 +174,7 @@
         },
         "filigree-icons.rootFolders.associations": {
           "type": "object",
+          "scope": "application",
           "default": {},
           "additionalProperties": {
             "type": "string"
@@ -180,6 +183,7 @@
         },
         "filigree-icons.files.color": {
           "type": "string",
+          "scope": "application",
           "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$",
           "format": "color-hex",
           "default": "#90a4ae",
@@ -187,6 +191,7 @@
         },
         "filigree-icons.files.associations": {
           "type": "object",
+          "scope": "application",
           "default": {},
           "additionalProperties": {
             "type": "string"
@@ -195,6 +200,7 @@
         },
         "filigree-icons.folders.associations": {
           "type": "object",
+          "scope": "application",
           "default": {},
           "additionalProperties": {
             "type": "string"
@@ -203,6 +209,7 @@
         },
         "filigree-icons.languages.associations": {
           "type": "object",
+          "scope": "application",
           "default": {},
           "additionalProperties": {
             "type": "string"
@@ -211,6 +218,7 @@
         },
         "filigree-icons.files.customClones": {
           "type": "array",
+          "scope": "application",
           "default": [],
           "items": {
             "type": "object",
@@ -254,6 +262,7 @@
         },
         "filigree-icons.folders.customClones": {
           "type": "array",
+          "scope": "application",
           "default": [],
           "items": {
             "type": "object",
@@ -292,6 +301,7 @@
         },
         "filigree-icons.activeIconPacks": {
           "type": "array",
+          "scope": "application",
           "default": [],
           "uniqueItems": true,
           "items": {
@@ -317,6 +327,7 @@
         },
         "filigree-icons.opacity": {
           "type": "number",
+          "scope": "application",
           "default": 1,
           "minimum": 0,
           "maximum": 1,
@@ -324,6 +335,7 @@
         },
         "filigree-icons.saturation": {
           "type": "number",
+          "scope": "application",
           "default": 1,
           "minimum": 0,
           "maximum": 1,
@@ -331,11 +343,13 @@
         },
         "filigree-icons.hidesExplorerArrows": {
           "type": "boolean",
+          "scope": "application",
           "default": false,
           "description": "Hide the arrows next to folders in the Explorer."
         },
         "filigree-icons.projectDetection": {
           "type": "boolean",
+          "scope": "window",
           "default": true,
           "markdownDescription": "Suggest the icon packs of the frameworks found in the opened project (Next.js, Django, Flutter, ...). Nothing changes without your confirmation."
         }
@@ -361,8 +375,8 @@
     "@material-symbols/svg-400": "^0.51.0",
     "@resvg/resvg-js": "^2.6.2",
     "@types/node": "^24.0.0",
-    "@types/vscode": "~1.80.0",
-    "@vscode/test-electron": "^3.1.0",
+    "@types/vscode": "~1.84.0",
+    "@vscode/test-electron": "^4.0.0",
     "@vscode/vsce": "^4.1.1",
     "esbuild": "^0.28.2",
     "linguist-languages": "^9.6.0",
@@ -370,7 +384,7 @@
     "ovsx": "^1.5.0",
     "simple-icons": "^16.41.0",
     "tsx": "^4.23.16",
-    "typescript": "^7.0.2",
+    "typescript": "^7.1.2",
     "vitest": "^5.1.2"
   },
   "icon": "images/icon.png",
@@ -378,5 +392,10 @@
     "color": "#1e1e1e",
     "theme": "dark"
   },
-  "qna": "marketplace"
+  "qna": "marketplace",
+  "overrides": {
+    "@vscode/vsce": {
+      "minimatch": "^11.0.8"
+    }
+  }
 }

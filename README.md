@@ -43,6 +43,8 @@ Clean, flat file and folder icons for Visual Studio Code, built for the size VS 
 | `filigree-icons.files.customClones` | `[]` | New file icons made by recoloring existing ones |
 | `filigree-icons.folders.customClones` | `[]` | New folder icons made by recoloring existing ones |
 
+All settings except `filigree-icons.projectDetection` are user settings: the icon theme is shared by every VS Code window, so they cannot differ per workspace.
+
 ### Associations
 
 ```jsonc
@@ -96,7 +98,7 @@ Filigree Icons also works on [vscode.dev](https://vscode.dev) and [github.dev](h
 
 ### Icon packs
 
-Packs add framework-specific icons and override the defaults for the same names. VS Code only matches exact file names and extensions, so prefix conventions such as `useThing.ts` or `users_controller.rb` cannot get their own icon.
+Packs add framework-specific icons and override the defaults for the same names. When two enabled packs claim the same name, the framework beats the one it builds on (Next.js over React, Nuxt over Vue, Redux over React); in general, the pack listed later in the table below wins. VS Code only matches exact file names and extensions, so prefix conventions such as `useThing.ts` or `users_controller.rb` cannot get their own icon.
 
 | Pack | Files | Folders |
 |---|---|---|

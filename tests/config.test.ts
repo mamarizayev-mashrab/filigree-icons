@@ -1,6 +1,14 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { configKeys, getDefaultConfig, hash, isDefaultSvgOptions, normalizeConfig, svgOptions } from '../src/core/config';
+import {
+  configKeys,
+  getDefaultConfig,
+  hash,
+  isDefaultSvgOptions,
+  normalizeConfig,
+  svgOptions,
+  windowScopedKeys,
+} from '../src/core/config';
 import { findConfigProblems, generateManifest } from '../src/core/generateManifest';
 import { saturate } from '../src/vector/color';
 import { applySvgEffects } from '../src/runtime/customize';
@@ -34,6 +42,19 @@ describe('normalizeConfig', () => {
       k.replace('filigree-icons.', '')
     );
     expect(props.sort()).toEqual([...configKeys].sort());
+  });
+
+  it('package.json scopes: theme settings are user-level only, window-scoped ones match the code', () => {
+    // The theme files are shared by all windows: a per-workspace value would make windows overwrite each other
+    for (const key of configKeys) {
+      const scope = pkg.contributes.configuration.properties[`filigree-icons.${key}`].scope;
+      expect(scope, key).toBe(windowScopedKeys.includes(key) ? 'window' : 'application');
+    }
+  });
+
+  it('package.json engine supports rootFolderNames (VS Code 1.84)', () => {
+    const [major, minor] = pkg.engines.vscode.replace(/^[~^]/, '').split('.').map(Number);
+    expect(major > 1 || minor >= 84).toBe(true);
   });
 
   it('package.json default colors match the code', () => {

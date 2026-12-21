@@ -1,15 +1,16 @@
 import { env, type ExtensionContext, ExtensionMode, Uri, window, workspace } from 'vscode';
 import { findConfigProblems } from '../core/generateManifest';
-import { reviewUrl, shouldAskForRating } from '../core/rating';
+import { countSession, reviewUrl, shouldAskForRating } from '../core/rating';
 import { writeTheme } from '../runtime/writeTheme';
 import { registerCommands } from './commands';
 import { suggestIconPacks } from './detectProject';
-import { activateTheme, isThemeActive, readConfig, section } from './settings';
+import { activateTheme, ignoredWorkspaceSettings, isThemeActive, readConfig, section } from './settings';
 
 const WELCOME_KEY = 'welcomeShown';
 const FIRST_USE_KEY = 'firstUseAt';
 const SESSIONS_KEY = 'sessions';
 const RATING_KEY = 'ratingAsked';
+const LAST_SESSION_KEY = 'lastSessionAt';
 
 /**
  * Counts sessions and asks once for a Marketplace rating, after a week and a few sessions of real use.
@@ -20,8 +21,15 @@ const maybeAskForRating = (context: ExtensionContext, quiet: boolean) => {
   state.setKeysForSync([RATING_KEY]);
   const now = Date.now();
   if (state.get<number>(FIRST_USE_KEY) === undefined) void state.update(FIRST_USE_KEY, now);
-  const sessions = (state.get<number>(SESSIONS_KEY) ?? 0) + 1;
-  void state.update(SESSIONS_KEY, sessions);
+  const { sessions, counted } = countSession(
+    state.get<number>(SESSIONS_KEY) ?? 0,
+    state.get<number>(LAST_SESSION_KEY),
+    now,
+  );
+  if (counted) {
+    void state.update(SESSIONS_KEY, sessions);
+    void state.update(LAST_SESSION_KEY, now);
+  }
 
   if (quiet || context.extensionMode !== ExtensionMode.Production) return;
   const ask = shouldAskForRating(
@@ -46,10 +54,16 @@ export const activate = async (context: ExtensionContext) => {
 
   // Settings may change in quick succession: serialize writes through a queue
   let queue: Promise<void> = Promise.resolve();
+  const warnedWorkspaceKeys = new Set<string>();
   const apply = (reason: string) => {
     queue = queue.then(async () => {
       try {
         const config = readConfig();
+        for (const key of ignoredWorkspaceSettings()) {
+          if (warnedWorkspaceKeys.has(key)) continue;
+          warnedWorkspaceKeys.add(key);
+          log.warn(`Workspace value of ${section}.${key} ignored: this setting applies to all windows, set it in your user settings`);
+        }
         for (const problem of findConfigProblems(config)) {
           log.warn(`Unknown icon name, ignored: ${problem}`);
         }

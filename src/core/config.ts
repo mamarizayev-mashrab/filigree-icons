@@ -175,6 +175,13 @@ export const configKeys = [
   'projectDetection',
 ] as const;
 
+/**
+ * Settings a workspace may override. All others are user-level only (`"scope": "application"`):
+ * the generated theme is shared by every VS Code window, so a per-workspace value would make the
+ * windows overwrite each other's icons.
+ */
+export const windowScopedKeys: readonly (typeof configKeys)[number][] = ['projectDetection'];
+
 /** The part that affects how SVGs look (colors, opacity, saturation, clones). */
 export const svgOptions = (c: Config) => ({
   fileColor: c.files.color,
